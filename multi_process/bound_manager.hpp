@@ -124,7 +124,16 @@ class BoundManager {
 
     if (chosen.has_value()) {
       in_flight_.insert(*chosen);
-      (void)worker_id;
+      std::ostringstream extra;
+      extra << "mode=" << split_mode_name(active_mode) << " in_flight={";
+      bool first = true;
+      for (int h : in_flight_) {
+        if (!first) extra << ",";
+        extra << h;
+        first = false;
+      }
+      extra << "}";
+      log_event_locked(worker_id, "ASSIGN", *chosen, extra.str());
     }
     return chosen;
   }
