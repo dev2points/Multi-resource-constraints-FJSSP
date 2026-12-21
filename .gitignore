@@ -1,0 +1,8 @@
+*.pdf
+*.tex
+*.zip
+__pycache__/
+.github/
+*.exe
+cadical/
+Makefile
