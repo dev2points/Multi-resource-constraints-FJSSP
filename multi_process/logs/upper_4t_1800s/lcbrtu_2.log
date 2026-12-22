@@ -1,0 +1,75 @@
+# Command: /home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/rcfjssp_mt /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_2.fjs --threads 4 --mode upper --time-limit 1800 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/logs/upper_4t_1800s/lcbrtu_2.json --ub 405
+# Started: 2026-12-22T14:16:17
+# Greedy UB: 405 (12.70 ms)
+
+[INST] /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_2.fjs: 10 jobs, 99 ops, 8 machines, 3 tools, 1 utils, 2 wip, 8 resources
+Kissat version  : 4.0.5
+Initial bounds  : [255, 405]
+Threads         : 4
+Split mode      : upper
+Gap threshold   : 10%
+Transitive clos.: on
+Time limit      : 1800s
+[t=0.00s] [W0] ASSIGN H=329 -> [LB=255, UB=405] gap=58.82% mode=upper in_flight={329}
+[t=0.00s] [W1] ASSIGN H=367 -> [LB=255, UB=405] gap=58.82% mode=upper in_flight={329,367}
+[t=0.00s] [W2] ASSIGN H=386 -> [LB=255, UB=405] gap=58.82% mode=upper in_flight={329,367,386}
+[t=0.00s] [W3] ASSIGN H=395 -> [LB=255, UB=405] gap=58.82% mode=upper in_flight={329,367,386,395}
+[t=1.47s] [W0] SAT H=329 -> [LB=255, UB=329] gap=29.02% decoded=329 [NEW UB]
+[t=1.47s] [W1] ABORT H=367 -> [LB=255, UB=329] gap=29.02% terminated_early
+[t=1.47s] [W2] ABORT H=386 -> [LB=255, UB=329] gap=29.02% terminated_early
+[t=1.47s] [W3] ABORT H=395 -> [LB=255, UB=329] gap=29.02% terminated_early
+[t=1.48s] [W0] ASSIGN H=291 -> [LB=255, UB=329] gap=29.02% mode=upper in_flight={291}
+[t=1.48s] [W1] ASSIGN H=310 -> [LB=255, UB=329] gap=29.02% mode=upper in_flight={291,310}
+[t=1.48s] [W3] ASSIGN H=319 -> [LB=255, UB=329] gap=29.02% mode=upper in_flight={291,310,319}
+[t=1.48s] [W2] ASSIGN H=324 -> [LB=255, UB=329] gap=29.02% mode=upper in_flight={291,310,319,324}
+[t=2.53s] [W1] SAT H=310 -> [LB=255, UB=310] gap=21.57% decoded=310 [NEW UB]
+[t=2.53s] [W2] ABORT H=324 -> [LB=255, UB=310] gap=21.57% terminated_early
+[t=2.53s] [W3] ABORT H=319 -> [LB=255, UB=310] gap=21.57% terminated_early
+[t=2.54s] [W3] ASSIGN H=300 -> [LB=255, UB=310] gap=21.57% mode=upper in_flight={291,300}
+[t=2.54s] [W1] ASSIGN H=305 -> [LB=255, UB=310] gap=21.57% mode=upper in_flight={291,300,305}
+[t=2.54s] [W2] ASSIGN H=307 -> [LB=255, UB=310] gap=21.57% mode=upper in_flight={291,300,305,307}
+[t=3.45s] [W1] SAT H=305 -> [LB=255, UB=305] gap=19.61% decoded=305 [NEW UB]
+[t=3.45s] [W2] ABORT H=307 -> [LB=255, UB=305] gap=19.61% terminated_early
+[t=3.46s] [W2] ASSIGN H=302 -> [LB=255, UB=305] gap=19.61% mode=upper in_flight={291,300,302}
+[t=3.46s] [W1] ASSIGN H=303 -> [LB=255, UB=305] gap=19.61% mode=upper in_flight={291,300,302,303}
+[t=3.51s] [W3] SAT H=300 -> [LB=255, UB=300] gap=17.65% decoded=300 [NEW UB]
+[t=3.51s] [W3] ASSIGN H=295 -> [LB=255, UB=300] gap=17.65% mode=upper in_flight={291,295}
+[t=3.60s] [W2] ABORT H=302 -> [LB=255, UB=300] gap=17.65% terminated_early
+[t=3.61s] [W2] ASSIGN H=297 -> [LB=255, UB=300] gap=17.65% mode=upper in_flight={291,295,297}
+[t=3.62s] [W1] ABORT H=303 -> [LB=255, UB=300] gap=17.65% terminated_early
+[t=3.62s] [W1] ASSIGN H=298 -> [LB=255, UB=300] gap=17.65% mode=upper in_flight={291,295,297,298}
+[t=4.51s] [W0] SAT H=291 -> [LB=255, UB=291] gap=14.12% decoded=291 [NEW UB]
+[t=4.51s] [W2] ABORT H=297 -> [LB=255, UB=291] gap=14.12% terminated_early
+[t=4.51s] [W0] ASSIGN H=272 -> [LB=255, UB=291] gap=14.12% mode=upper in_flight={272}
+[t=4.51s] [W2] ASSIGN H=281 -> [LB=255, UB=291] gap=14.12% mode=upper in_flight={272,281}
+[t=4.53s] [W3] ABORT H=295 -> [LB=255, UB=291] gap=14.12% terminated_early
+[t=4.53s] [W3] ASSIGN H=286 -> [LB=255, UB=291] gap=14.12% mode=upper in_flight={272,281,286}
+[t=4.54s] [W1] ABORT H=298 -> [LB=255, UB=291] gap=14.12% terminated_early
+[t=4.55s] [W1] ASSIGN H=288 -> [LB=255, UB=291] gap=14.12% mode=upper in_flight={272,281,286,288}
+[t=6.64s] [W3] SAT H=286 -> [LB=255, UB=286] gap=12.16% decoded=286 [NEW UB]
+[t=6.64s] [W1] ABORT H=288 -> [LB=255, UB=286] gap=12.16% terminated_early
+[t=6.64s] [W3] ASSIGN H=283 -> [LB=255, UB=286] gap=12.16% mode=upper in_flight={272,281,283}
+[t=6.65s] [W1] ASSIGN H=284 -> [LB=255, UB=286] gap=12.16% mode=upper in_flight={272,281,283,284}
+[t=8.25s] [W0] UNSAT H=272 -> [LB=273, UB=286] gap=4.76% [NEW LB]
+[t=8.25s] [W0] ASSIGN H=285 -> [LB=273, UB=286] gap=4.76% mode=upper in_flight={281,283,284,285}
+[t=12.30s] [W2] SAT H=281 -> [LB=273, UB=281] gap=2.93% decoded=281 [NEW UB]
+[t=12.30s] [W0] ABORT H=285 -> [LB=273, UB=281] gap=2.93% terminated_early
+[t=12.30s] [W2] ASSIGN H=276 -> [LB=273, UB=281] gap=2.93% mode=upper in_flight={276}
+[t=12.30s] [W0] ASSIGN H=278 -> [LB=273, UB=281] gap=2.93% mode=upper in_flight={276,278}
+[t=12.31s] [W3] ABORT H=283 -> [LB=273, UB=281] gap=2.93% terminated_early
+[t=12.31s] [W3] ASSIGN H=279 -> [LB=273, UB=281] gap=2.93% mode=upper in_flight={276,278,279}
+[t=12.31s] [W1] ABORT H=284 -> [LB=273, UB=281] gap=2.93% terminated_early
+[t=12.32s] [W1] ASSIGN H=280 -> [LB=273, UB=281] gap=2.93% mode=upper in_flight={276,278,279,280}
+[t=16.32s] [W3] SAT H=279 -> [LB=273, UB=279] gap=2.20% decoded=279 [NEW UB]
+[t=16.33s] [W1] ABORT H=280 -> [LB=273, UB=279] gap=2.20% terminated_early
+[t=16.33s] [W3] ASSIGN H=277 -> [LB=273, UB=279] gap=2.20% mode=upper in_flight={276,277,278}
+[t=16.33s] [W1] ASSIGN H=274 -> [LB=273, UB=279] gap=2.20% mode=upper in_flight={274,276,277,278}
+[t=21.80s] [W2] UNSAT H=276 -> [LB=277, UB=279] gap=0.72% [NEW LB]
+[t=21.82s] [W1] ABORT H=274 -> [LB=277, UB=279] gap=0.72% terminated_early
+[t=22.08s] [W0] SAT H=278 -> [LB=277, UB=278] gap=0.36% decoded=278 [NEW UB]
+[t=24.62s] [W3] SAT H=277 -> [LB=277, UB=277] gap=0.00% decoded=277 [NEW UB]
+[RESULT] Cmax=277 | LB=277 | OPTIMAL=true | gap=0% | elapsed=24.6242s
+[OUT] Saved best schedule to /home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/logs/upper_4t_1800s/lcbrtu_2.json
+
+# Finished: 2026-12-22T14:16:42
+# Wall time: 24.63s | Exit code: 0

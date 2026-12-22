@@ -3,29 +3,32 @@
 #include <algorithm>
 #include <cstdint>
 #include <map>
+#include <memory>
+#include <mutex>
 #include <tuple>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
-#include "cadical.hpp"
 #include "instance.hpp"
+#include "kissat_solver.hpp"
+#include "pblib/pb2cnf.h"
 
 namespace rcfjssp {
 
 /**
- * Bộ mã hoá SAT đầy đủ cho RCFJSSP trên CaDiCaL::Solver.
+ * Bộ mã hoá SAT đầy đủ cho RCFJSSP trên KissatSolver + PBLib.
  * Triển khai đúng theo encoding.tex & main.py:
  *  - Ordering (x, s, xf, f)
- *  - Mode selection (EXACTLYONE ladder)
+ *  - Mode selection (ALO + PBLib AMO)
  *  - Start-Finish link (Cách 2, phủ cả miền finish)
  *  - Precedence & Transitive closure
  *  - Active state (1 chiều: x & ~xf -> e, m & e -> a)
- *  - Machine No-Overlap (Cách 2: AMO ladder)
- *  - Family G: Tools Capacity (sequential counter, sau bộ lọc)
- *  - Family H: Utilities Capacity (Cách 1: PB BDD, sau bộ lọc)
- *  - Family I: Machine Buffers & Blocking (Cách 1: busy + totalizer)
- *  - Non-renewable & WIP Buffers (PB BDD + chuẩn hoá GCD)
+ *  - Machine No-Overlap (PBLib AMO::BEST)
+ *  - Family G: Tools Capacity (PBLib AMK::BEST, sau bộ lọc)
+ *  - Family H: Utilities Capacity (PBLib PB::BEST + chuẩn hoá GCD, sau bộ lọc)
+ *  - Family I: Machine Buffers & Blocking (busy + PBLib AMK::BEST với conditional)
+ *  - Non-renewable & WIP Buffers (PBLib PB::BEST + chuẩn hoá GCD)
  */
 class SATEncoder {
  public:
@@ -36,8 +39,20 @@ class SATEncoder {
   SATEncoder(const Instance& inst,
              const TimeWindow& window,
              const Rules& rules,
-             CaDiCaL::Solver& solver)
-      : inst_(inst), w_(window), H_(window.H), rules_(rules), solver_(solver) {}
+             KissatSolver& solver,
+             bool use_transitive_closure = true)
+      : inst_(inst),
+        w_(window),
+        H_(window.H),
+        rules_(rules),
+        solver_(solver),
+        use_transitive_closure_(use_transitive_closure),
+        pb_config_(make_pb_config()),
+        pb2cnf_(pb_config_),
+        aux_vars_(1) {
+    std::lock_guard<std::mutex> lk(pblib_mutex());
+    clause_db_ = std::make_unique<KissatClauseDB>(pb_config_, solver_, n_clauses_);
+  }
 
   bool build() {
     if (!check_wip_feasibility()) return false;
@@ -45,7 +60,7 @@ class SATEncoder {
     encode_mode_selection();
     encode_start_finish_link();
     encode_precedence();
-    encode_transitive_closure();
+    if (use_transitive_closure_) encode_transitive_closure();
     encode_active_state();
     encode_machine_no_overlap();
     if (!encode_tools()) return false;
@@ -103,13 +118,39 @@ class SATEncoder {
       return h;
     }
   };
-  struct BDDKeyHash {
-    size_t operator()(const std::pair<int, int64_t>& p) const noexcept {
-      size_t h1 = std::hash<int>{}(p.first);
-      size_t h2 = std::hash<int64_t>{}(p.second);
-      return h1 ^ (h2 + 0x9e3779b97f4a7c15ULL + (h1 << 6) + (h1 >> 2));
+  class KissatClauseDB : public ClauseDatabase {
+   public:
+    KissatClauseDB(PBConfig cfg, KissatSolver& solver, int64_t& n_clauses)
+        : ClauseDatabase(std::move(cfg)), solver_(solver), n_clauses_(n_clauses) {}
+
+   protected:
+    void addClauseIntern(const std::vector<int32_t>& cl) override {
+      for (int32_t lit : cl) solver_.add(lit);
+      solver_.add(0);
+      ++n_clauses_;
     }
+
+   private:
+    KissatSolver& solver_;
+  bool use_transitive_closure_;
+    int64_t& n_clauses_;
   };
+
+  // PBLib uses static mutable globals (FormulaClass::*, Sorting::*),
+  // so all PBLib construction/encode calls must be serialized across threads.
+  static std::mutex& pblib_mutex() {
+    static std::mutex mu;
+    return mu;
+  }
+
+  static PBConfig make_pb_config() {
+    PBConfig cfg = std::make_shared<PBConfigClass>();
+    cfg->amo_encoder = AMO_ENCODER::BEST;
+    cfg->amk_encoder = AMK_ENCODER::BEST;
+    cfg->pb_encoder = PB_ENCODER::BEST;
+    cfg->print_used_encodings = false;
+    return cfg;
+  }
 
   int new_var() { return ++top_var_; }
 
@@ -203,103 +244,81 @@ class SATEncoder {
     return xf_var(i, t);
   }
 
-  // Ladder AMO: sum(lits) <= 1
-  void encode_amo_ladder(const std::vector<int>& lits) {
-    int n = static_cast<int>(lits.size());
-    if (n <= 1) return;
-    if (n == 2) {
-      add_clause({-lits[0], -lits[1]});
-      return;
+  // Gọi PBLib cho ràng buộc sum(w_i * lit_i) <= bound (có thể gắn conditional lit)
+  bool encode_pb_constraint_pblib(const std::vector<PBLib::WeightedLit>& wlits,
+                                  int64_t bound,
+                                  int cond_lit = 0) {
+    PBLib::PBConstraint con(wlits, PBLib::LEQ, bound);
+    if (cond_lit != 0) con.addConditional(cond_lit);
+
+    std::lock_guard<std::mutex> lk(pblib_mutex());
+    clause_db_->deleteIsSetToUnsatFlag();
+    aux_vars_.resetAuxVarsTo(top_var_ + 1);
+    pb2cnf_.encode(con, *clause_db_, aux_vars_);
+    int biggest = aux_vars_.getBiggestReturnedAuxVar();
+    if (biggest > top_var_) top_var_ = biggest;
+
+    if (cond_lit == 0 && clause_db_->isSetToUnsat()) {
+      infeasible_ = true;
+      return false;
     }
-    std::vector<int> aux(n - 1);
-    for (int i = 0; i < n - 1; ++i) aux[i] = new_var();
-    add_clause({-lits[0], aux[0]});
-    for (int i = 1; i < n - 1; ++i) {
-      add_clause({-aux[i - 1], aux[i]});
-      add_clause({-lits[i], -aux[i - 1]});
-      add_clause({-lits[i], aux[i]});
-    }
-    add_clause({-lits[n - 1], -aux[n - 2]});
+    return true;
   }
 
-  // EXACTLYONE: ladder AMO + ALO
-  void encode_exactly_one_ladder(const std::vector<int>& lits) {
+  // AMO qua PBLib (AMO_ENCODER::BEST)
+  void encode_amo_pblib(const std::vector<int>& lits) {
+    if (lits.size() <= 1) return;
+    std::vector<PBLib::WeightedLit> wlits;
+    wlits.reserve(lits.size());
+    for (int lit : lits) wlits.emplace_back(lit, 1);
+    encode_pb_constraint_pblib(wlits, 1);
+  }
+
+  // EXACTLYONE: ALO + PBLib AMO
+  void encode_exactly_one_pblib(const std::vector<int>& lits) {
     if (lits.size() == 1) {
       add_clause({lits[0]});
       return;
     }
     add_clause_vec(lits);
-    encode_amo_ladder(lits);
+    encode_amo_pblib(lits);
   }
 
-  // Sequential counter AtMostK: sum(lits) <= k
-  void encode_atmost_seqcounter(const std::vector<int>& lits, int k) {
-    int n = static_cast<int>(lits.size());
+  // AtMostK qua PBLib (AMK_ENCODER::BEST), hỗ trợ guard cond_lit: cond_lit -> sum(lits) <= k
+  bool encode_atmost_pblib(const std::vector<int>& lits, int k, int cond_lit = 0) {
     if (k < 0) {
-      infeasible_ = true;
-      return;
+      if (cond_lit == 0) {
+        infeasible_ = true;
+        return false;
+      }
+      add_clause({-cond_lit});
+      return true;
     }
-    if (n <= k) return;
+    if (static_cast<int>(lits.size()) <= k) return true;
     if (k == 0) {
-      for (int lit : lits) add_clause({-lit});
-      return;
-    }
-    if (k == 1) {
-      encode_amo_ladder(lits);
-      return;
-    }
-    // s[i][j] = (sum_{0..i} lits >= j + 1), for i in [0..n-2], j in [0..k-1]
-    std::vector<std::vector<int>> s(n - 1, std::vector<int>(k));
-    for (int i = 0; i < n - 1; ++i) {
-      for (int j = 0; j < k; ++j) s[i][j] = new_var();
-    }
-    add_clause({-lits[0], s[0][0]});
-    for (int j = 1; j < k; ++j) add_clause({-s[0][j]});
-    for (int i = 1; i < n - 1; ++i) {
-      add_clause({-lits[i], s[i][0]});
-      add_clause({-s[i - 1][0], s[i][0]});
-      for (int j = 1; j < k; ++j) {
-        add_clause({-lits[i], -s[i - 1][j - 1], s[i][j]});
-        add_clause({-s[i - 1][j], s[i][j]});
+      for (int lit : lits) {
+        if (cond_lit != 0) add_clause({-cond_lit, -lit});
+        else add_clause({-lit});
       }
-      add_clause({-lits[i], -s[i - 1][k - 1]});
+      return true;
     }
-    add_clause({-lits[n - 1], -s[n - 2][k - 1]});
+    if (static_cast<int>(lits.size()) == k + 1) {
+      std::vector<int> cl;
+      cl.reserve(lits.size() + (cond_lit != 0 ? 1 : 0));
+      if (cond_lit != 0) cl.push_back(-cond_lit);
+      for (int lit : lits) cl.push_back(-lit);
+      add_clause_vec(cl);
+      return true;
+    }
+    std::vector<PBLib::WeightedLit> wlits;
+    wlits.reserve(lits.size());
+    for (int lit : lits) wlits.emplace_back(lit, 1);
+    return encode_pb_constraint_pblib(wlits, k, cond_lit);
   }
 
-  // Totalizer output vector (length min(lits.size(), ubound))
-  // out[j] <-> (sum(lits) >= j + 1) (1-directional -> đủ cho ràng buộc <=)
-  std::vector<int> build_totalizer(const std::vector<int>& lits, int ubound) {
-    int n = static_cast<int>(lits.size());
-    if (n <= 1) return lits;
-    int mid = n / 2;
-    std::vector<int> left(lits.begin(), lits.begin() + mid);
-    std::vector<int> right(lits.begin() + mid, lits.end());
-    auto L = build_totalizer(left, ubound);
-    auto R = build_totalizer(right, ubound);
-    int out_len = std::min(static_cast<int>(L.size() + R.size()), ubound);
-    std::vector<int> O(out_len);
-    for (int i = 0; i < out_len; ++i) O[i] = new_var();
-
-    for (size_t a = 0; a <= L.size(); ++a) {
-      for (size_t b = 0; b <= R.size(); ++b) {
-        size_t s = a + b;
-        if (s == 0 || static_cast<int>(s) > out_len) continue;
-        if (a == 0) {
-          add_clause({-R[b - 1], O[s - 1]});
-        } else if (b == 0) {
-          add_clause({-L[a - 1], O[s - 1]});
-        } else {
-          add_clause({-L[a - 1], -R[b - 1], O[s - 1]});
-        }
-      }
-    }
-    return O;
-  }
-
-  // Memoized BDD cho sum(w_i * lit_i) <= bound (tự cấp phát biến mới, không trùng ID)
-  bool encode_pb_leq_bdd(std::vector<std::pair<int64_t, int>>& terms,
-                         int64_t bound) {
+  // PB <= qua PBLib (PB_ENCODER::BEST) + chuẩn hoá GCD trước khi gọi thư viện
+  bool encode_pb_leq_pblib(std::vector<std::pair<int64_t, int>>& terms,
+                           int64_t bound) {
     gcd_normalize_pb(terms, bound);
     if (bound < 0) return false;
     if (terms.empty()) return true;
@@ -307,49 +326,10 @@ class SATEncoder {
     for (const auto& t : terms) total += t.first;
     if (total <= bound) return true;
 
-    std::sort(terms.begin(), terms.end(),
-              [](const auto& a, const auto& b) { return a.first > b.first; });
-    int n = static_cast<int>(terms.size());
-    std::vector<int64_t> suf(n + 1, 0);
-    for (int i = n - 1; i >= 0; --i) suf[i] = suf[i + 1] + terms[i].first;
-
-    // kTrue = luôn thoả, kFalse = luôn sai
-    std::unordered_map<std::pair<int, int64_t>, int, BDDKeyHash> memo;
-    auto build_node = [&](auto&& self, int i, int64_t rem) -> int {
-      if (rem < 0) return kFalse;
-      if (i == n || suf[i] <= rem) return kTrue;
-      auto key = std::make_pair(i, rem);
-      auto it = memo.find(key);
-      if (it != memo.end()) return it->second;
-
-      int64_t w = terms[i].first;
-      int lit = terms[i].second;
-      int low = self(self, i + 1, rem);
-      int high = self(self, i + 1, rem - w);
-      if (low == high) {
-        memo.emplace(key, low);
-        return low;
-      }
-
-      int z = new_var();
-      if (low == kFalse) {
-        add_clause({-z});
-      } else if (low != kTrue) {
-        add_clause({-z, low});
-      }
-      if (high == kFalse) {
-        add_clause({-z, -lit});
-      } else if (high != kTrue) {
-        add_clause({-z, -lit, high});
-      }
-      memo.emplace(key, z);
-      return z;
-    };
-
-    int root = build_node(build_node, 0, bound);
-    if (root == kFalse) return false;
-    if (root != kTrue) add_clause({root});
-    return true;
+    std::vector<PBLib::WeightedLit> wlits;
+    wlits.reserve(terms.size());
+    for (const auto& t : terms) wlits.emplace_back(t.second, t.first);
+    return encode_pb_constraint_pblib(wlits, bound);
   }
 
   bool check_wip_feasibility() {
@@ -414,7 +394,7 @@ class SATEncoder {
       std::vector<int> lits;
       lits.reserve(o.modes.size());
       for (const auto& md : o.modes) lits.push_back(m_var(o.op_id, md.machine));
-      encode_exactly_one_ladder(lits);
+      encode_exactly_one_pblib(lits);
     }
   }
 
@@ -510,7 +490,7 @@ class SATEncoder {
         for (int i : ok) {
           if (w_.ES[i] <= t && t < w_.LF[i]) lits.push_back(a_var(i, k, t));
         }
-        if (lits.size() >= 2) encode_amo_ladder(lits);
+        if (lits.size() >= 2) encode_amo_pblib(lits);
       }
     }
   }
@@ -534,7 +514,7 @@ class SATEncoder {
           if (w_.ES[i] <= t && t < w_.LF[i]) lits.push_back(e_var(i, t));
         }
         if (static_cast<int>(lits.size()) > cap) {
-          encode_atmost_seqcounter(lits, cap);
+          if (!encode_atmost_pblib(lits, cap)) return false;
         }
       }
     }
@@ -565,7 +545,7 @@ class SATEncoder {
           }
         }
         if (!terms.empty() && sum_w > cap) {
-          if (!encode_pb_leq_bdd(terms, cap)) {
+          if (!encode_pb_leq_pblib(terms, cap)) {
             infeasible_ = true;
             return false;
           }
@@ -617,14 +597,7 @@ class SATEncoder {
         if (act_lits.empty()) continue;
         int busy_kt = busy_var(k, t);
         for (int ait : act_lits) add_clause({-ait, busy_kt});
-        if (yk == 0) {
-          for (int bv : it->second) add_clause({-busy_kt, -bv});
-        } else {
-          auto out = build_totalizer(it->second, yk + 1);
-          if (static_cast<int>(out.size()) >= yk + 1) {
-            add_clause({-busy_kt, -out[yk]});
-          }
-        }
+        encode_atmost_pblib(it->second, yk, busy_kt);
       }
     }
   }
@@ -661,7 +634,7 @@ class SATEncoder {
           if (lit == kTrue) rhs -= P;
           else if (lit != kFalse) terms.emplace_back(P, lit);
         }
-        if (!encode_pb_leq_bdd(terms, rhs)) {
+        if (!encode_pb_leq_pblib(terms, rhs)) {
           infeasible_ = true;
           return false;
         }
@@ -713,7 +686,7 @@ class SATEncoder {
           if (lit == kTrue) rhs -= cw;
           else if (lit != kFalse) terms.emplace_back(cw, lit);
         }
-        if (!encode_pb_leq_bdd(terms, rhs)) {
+        if (!encode_pb_leq_pblib(terms, rhs)) {
           infeasible_ = true;
           return false;
         }
@@ -726,7 +699,12 @@ class SATEncoder {
   const TimeWindow& w_;
   int H_;
   const Rules& rules_;
-  CaDiCaL::Solver& solver_;
+  KissatSolver& solver_;
+  bool use_transitive_closure_;
+  PBConfig pb_config_;
+  PB2CNF pb2cnf_;
+  std::unique_ptr<KissatClauseDB> clause_db_;
+  AuxVarManager aux_vars_;
 
   int top_var_ = 0;
   int64_t n_clauses_ = 0;

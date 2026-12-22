@@ -202,7 +202,7 @@ def main():
         description="Chạy benchmark rcfjssp_mt trên các instance trong Experiment/, ghi log và tổng hợp."
     )
     parser.add_argument("--mode", default="upper", choices=["equidistant", "bisect", "upper", "linear", "hybrid"])
-    parser.add_argument("--threads", type=int, default=4, help="Số luồng SAT cho mỗi instance (mặc định: 4)")
+    parser.add_argument("--threads", type=int, default=12, help="Số luồng SAT cho mỗi instance (mặc định: 4)")
     parser.add_argument("--time-limit", type=int, default=1800, help="Giới hạn thời gian mỗi instance, giây (mặc định: 1800)")
     parser.add_argument("--gap-threshold", type=float, default=None, help="Tuỳ chọn --gap-threshold truyền cho rcfjssp_mt")
     parser.add_argument("--jobs", type=int, default=1, help="Số instance chạy đồng thời (mặc định: 1 = tuần tự)")
