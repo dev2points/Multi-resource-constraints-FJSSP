@@ -1,0 +1,6 @@
+# Command: /home/ap/Research/venv/bin/python3 /home/ap/Research/Multi-resource-constraints-FJSSP/cp/cp-sat.py /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_0.fjs --workers 4 --time-limit 1800 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/cp/logs/cpsat_4w_1800s/lcbrtu_0.json
+# Started: 2026-12-22T17:45:44
+
+
+# Finished: 2026-12-22T17:45:44
+# Wall time: 0.16s | Exit code: -15

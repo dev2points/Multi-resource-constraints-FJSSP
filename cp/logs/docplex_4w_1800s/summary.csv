@@ -1,0 +1,5 @@
+instance,status,lb,cmax,optimal,gap_pct,elapsed_s,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,Feasible,293.00,341,false,16.38,1800.05,ACCEPTED,293,352,345,0
+lcbrtu_1,Optimal,312.00,312,true,0.00,8.03,ACCEPTED,299,312,312,0
+lcbrtu_2,Optimal,277.00,277,true,0.00,46.81,ACCEPTED,258,280,278,0
+lcbrtu_3,UNKNOWN,-,-,false,-,1271.91,N/A (no schedule),297,411,405,-15

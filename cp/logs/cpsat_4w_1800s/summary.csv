@@ -1,0 +1,2 @@
+instance,status,lb,cmax,optimal,gap_pct,elapsed_s,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,UNKNOWN,-,-,false,-,0.16,N/A (no schedule),293,352,345,-15

@@ -1,0 +1,2 @@
+instance,lb,cmax,optimal,gap_pct,iters,elapsed_s,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,-,-,false,-,0,0.91,ACCEPTED,293,352,345,-15

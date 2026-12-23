@@ -1,0 +1,78 @@
+# Command: /home/ap/Research/venv/bin/python3 /home/ap/Research/Multi-resource-constraints-FJSSP/cp/cp.py /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_1.fjs --workers 4 --time-limit 1800 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/cp/logs/docplex_4w_1800s/lcbrtu_1.json
+# Started: 2026-12-22T17:23:37
+
+[INST] /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_1.fjs: 10 jobs, 105 ops, 7 machines, 1 tools, 1 utils, 2 wip, 8 resources
+Solver          : docplex.cp (IBM ILOG CP Optimizer)
+Initial bounds  : [LB_base=132, H=3466]
+Workers         : 4
+Time limit      : 1800.0s
+ ! --------------------------------------------------- CP Optimizer 22.2.0.0 --
+ ! Minimization problem - 718 variables, 1401 constraints
+ ! Presolve      : 289 extractables eliminated
+ ! TimeLimit            = 1800
+ ! Workers              = 4
+ ! LogVerbosity         = Terse
+ ! Initial process time : 0.00s (0.00s extraction + 0.00s propagation)
+ !  . Log search space  : 6352.0 (before), 6352.0 (after)
+ !  . Memory usage      : 3.5 MB (before), 3.5 MB (after)
+ ! Using parallel search with 4 workers.
+ ! ----------------------------------------------------------------------------
+ !          Best Branches  Non-fixed    W       Branch decision
+                        0        718                 -
+ + New bound is 290
+ *           610      496  0.08s        1      (gap is 52.46%)
+ *           520     1173  0.08s        1      (gap is 44.23%)
+ *           408     1873  0.08s        1      (gap is 28.92%)
+ *           379     2186  0.11s        1      (gap is 23.48%)
+ *           343     3413  0.11s        1      (gap is 15.45%)
+ *           340     4061  0.11s        3      (gap is 14.71%)
+ *           337     3554  0.14s        2      (gap is 13.95%)
+ *           333     6398  0.29s        3      (gap is 12.91%)
+ *           332     7321  0.33s        2      (gap is 12.65%)
+ *           326     8256  0.36s        3      (gap is 11.04%)
+             326     8740          5    3   F        -
+ + New bound is 299 (gap is 8.28%)
+ *           325     5913  0.41s        4      (gap is 8.00%)
+ ! Using failure-directed search.
+ *           324     9638  0.51s        2      (gap is 7.72%)
+ *           322     9516  0.55s        1      (gap is 7.14%)
+ *           321    11662  0.66s        1      (gap is 6.85%)
+ *           320    12961  0.70s        1      (gap is 6.56%)
+ *           317    20056  1.00s        3      (gap is 5.68%)
+ *           315    25375  1.45s        3      (gap is 5.08%)
+ *           314    27896  1.67s        3      (gap is 4.78%)
+ ! Time = 1.67s, Average fail depth = 51, Memory usage = 23.5 MB
+ ! Current bound is 299 (gap is 4.78%)
+ !          Best Branches  Non-fixed    W       Branch decision
+ *           313    28465  1.74s        3      (gap is 4.47%)
+ *           312    40199  5.41s        1      (gap is 4.17%)
+             312    43637          3    1   F   140 <= startOf(op_69)
+ + New bound is 302 (gap is 3.21%)
+             312    48215        374    1   F   178 <= startOf(op_42)
+ + New bound is 306 (gap is 1.92%)
+             312    51464        272    1       229 >= startOf(op_94)
+ + New bound is 307 (gap is 1.60%)
+             312    51726        186    1       191 >= startOf(buf_52_1)
+ + New bound is 309 (gap is 0.96%)
+             312    52672        292    1   F         !presenceOf(buf_45_1)
+ + New bound is 310 (gap is 0.64%)
+             312    53498        266    1       179 <= startOf(buf_72_4)
+ + New bound is 311 (gap is 0.32%)
+             312    53502        266    1   F         !presenceOf(buf_45_1)
+ + New bound is 312 (gap is 0.00%)
+ ! ----------------------------------------------------------------------------
+ ! Search completed, 20 solutions found.
+ ! Best objective         : 312 (optimal - effective tol. is 0)
+ ! Best bound             : 312
+ ! ----------------------------------------------------------------------------
+ ! Number of branches     : 391781
+ ! Number of fails        : 192282
+ ! Total memory usage     : 24.0 MB (23.6 MB CP Optimizer + 0.4 MB Concert)
+ ! Time spent in solve    : 8.00s (8.00s engine + 0.00s extraction)
+ ! Search speed (br. / s) : 48972.6
+ ! ----------------------------------------------------------------------------
+[RESULT] STATUS=Optimal | Cmax=312 | LB=312.00 | OPTIMAL=true | gap=0.00% | elapsed=8.03s
+[OUT] Saved best schedule to /home/ap/Research/Multi-resource-constraints-FJSSP/cp/logs/docplex_4w_1800s/lcbrtu_1.json
+
+# Finished: 2026-12-22T17:23:45
+# Wall time: 8.34s | Exit code: 0

@@ -1,0 +1,100 @@
+# Command: /home/ap/Research/venv/bin/python3 /home/ap/Research/Multi-resource-constraints-FJSSP/cp/cp.py /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_2.fjs --workers 4 --time-limit 1800 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/cp/logs/docplex_4w_1800s/lcbrtu_2.json
+# Started: 2026-12-22T17:23:45
+
+[INST] /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_2.fjs: 10 jobs, 99 ops, 8 machines, 3 tools, 1 utils, 2 wip, 8 resources
+Solver          : docplex.cp (IBM ILOG CP Optimizer)
+Initial bounds  : [LB_base=111, H=3232]
+Workers         : 4
+Time limit      : 1800.0s
+ ! --------------------------------------------------- CP Optimizer 22.2.0.0 --
+ ! Minimization problem - 691 variables, 1344 constraints
+ ! Presolve      : 277 extractables eliminated
+ ! TimeLimit            = 1800
+ ! Workers              = 4
+ ! LogVerbosity         = Terse
+ ! Initial process time : 0.01s (0.01s extraction + 0.00s propagation)
+ !  . Log search space  : 6036.9 (before), 6036.9 (after)
+ !  . Memory usage      : 3.5 MB (before), 3.5 MB (after)
+ ! Using parallel search with 4 workers.
+ ! ----------------------------------------------------------------------------
+ !          Best Branches  Non-fixed    W       Branch decision
+                        0        691                 -
+ + New bound is 240
+ *           573      868  0.09s        1      (gap is 58.12%)
+ *           572     1701  0.09s        1      (gap is 58.04%)
+ *           507      868  0.09s        2      (gap is 52.66%)
+ *           506     1333  0.09s        2      (gap is 52.57%)
+ *           505     1772  0.09s        2      (gap is 52.48%)
+ *           394     1887  0.12s        1      (gap is 39.09%)
+ *           393     2357  0.12s        1      (gap is 38.93%)
+ *           358     3044  0.12s        1      (gap is 32.96%)
+ *           354     1919  0.12s        2      (gap is 32.20%)
+ *           347     1675  0.12s        3      (gap is 30.84%)
+ *           342     2083  0.12s        3      (gap is 29.82%)
+ *           333     1789  0.17s        4      (gap is 27.93%)
+ *           331     4855  0.21s        2      (gap is 27.49%)
+ *           314     4102  0.21s        3      (gap is 23.57%)
+             314     7569        182    2   F        -
+ + New bound is 258 (gap is 17.83%)
+ *           312     8616  0.50s        2      (gap is 17.31%)
+ ! Using failure-directed search.
+ *           311    18921  1.13s        3      (gap is 17.04%)
+ *           310    19727  1.29s        2      (gap is 16.77%)
+ *           308    22838  1.38s        2      (gap is 16.23%)
+ ! Time = 1.38s, Average fail depth = 45, Memory usage = 23.6 MB
+ ! Current bound is 258 (gap is 16.23%)
+ !          Best Branches  Non-fixed    W       Branch decision
+ *           306    23012  1.38s        2      (gap is 15.69%)
+ *           305    24665  1.46s        2      (gap is 15.41%)
+ *           304    27229  1.57s        2      (gap is 15.13%)
+ *           303    42225  2.33s        2      (gap is 14.85%)
+ *           302    42766  2.37s        2      (gap is 14.57%)
+ *           301    43015  2.37s        2      (gap is 14.29%)
+ *           297    43223  2.37s        2      (gap is 13.13%)
+ *           295    43547  2.40s        2      (gap is 12.54%)
+ *           294    44239  2.40s        2      (gap is 12.24%)
+ *           293    25526  2.55s        1      (gap is 11.95%)
+ *           292    32724  2.59s        4      (gap is 11.64%)
+ *           291    32988  2.63s        4      (gap is 11.34%)
+ *           289    34091  2.63s        4      (gap is 10.73%)
+ *           284    34287  2.67s        4      (gap is 9.15%)
+ *           283    60016  3.19s        2      (gap is 8.83%)
+ *           282     162k  23.37s       1      (gap is 8.51%)
+ *           280     505k  24.44s       3      (gap is 7.86%)
+ *           278     509k  24.59s       3      (gap is 7.19%)
+             278     174k          3    1       253 >= startOf(buf_97_1)
+ + New bound is 259 (gap is 6.83%)
+             278     174k          3    1       254 >= endOf(buf_97_1)
+ + New bound is 260 (gap is 6.47%)
+ ! Time = 25.38s, Average fail depth = 36, Memory usage = 24.2 MB
+ ! Current bound is 260 (gap is 6.47%)
+ !          Best Branches  Non-fixed    W       Branch decision
+ *           277     531k  26.25s       3      (gap is 6.14%)
+             277     220k        222    1       256 >= endOf(buf_97_1)
+ + New bound is 262 (gap is 5.42%)
+             277     243k        250    1       257 >= endOf(buf_97_1)
+ + New bound is 263 (gap is 5.05%)
+             277     250k          3    1   F   205 >= startOf(op_78)
+ + New bound is 264 (gap is 4.69%)
+             277     279k        171    1       127 >= startOf(buf_71_8)
+ + New bound is 272 (gap is 1.81%)
+             277     283k        243    1   F         !presenceOf(buf_42_2)
+ + New bound is 276 (gap is 0.36%)
+             277     315k        171    1   F   175 >= startOf(buf_53_3)
+ + New bound is 277 (gap is 0.00%)
+ ! ----------------------------------------------------------------------------
+ ! Search completed, 37 solutions found.
+ ! Best objective         : 277 (optimal - effective tol. is 0)
+ ! Best bound             : 277
+ ! ----------------------------------------------------------------------------
+ ! Number of branches     : 3141187
+ ! Number of fails        : 1454360
+ ! Total memory usage     : 24.9 MB (24.6 MB CP Optimizer + 0.4 MB Concert)
+ ! Time spent in solve    : 46.79s (46.78s engine + 0.01s extraction)
+ ! Search speed (br. / s) : 67162.4
+ ! ----------------------------------------------------------------------------
+[RESULT] STATUS=Optimal | Cmax=277 | LB=277.00 | OPTIMAL=true | gap=0.00% | elapsed=46.81s
+[OUT] Saved best schedule to /home/ap/Research/Multi-resource-constraints-FJSSP/cp/logs/docplex_4w_1800s/lcbrtu_2.json
+
+# Finished: 2026-12-22T17:24:32
+# Wall time: 47.15s | Exit code: 0

@@ -1,0 +1,12 @@
+# Command: /home/ap/Research/venv/bin/python3 /home/ap/Research/Multi-resource-constraints-FJSSP/alns_cp/alns_cp.py /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_0.fjs --workers 4 --time-limit 1000 --runs 10 --NE 200 --NT 25 --G 50 --delta 0.1 --gamma 20 --lam 0.5 --init-rho 0.2 --init-theta 10.0 --seed 42 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/alns_cp/logs/paper_4w_10r_1000s/lcbrtu_0.json
+# Started: 2026-12-22T17:45:44
+
+[INST] /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_0.fjs: 13 jobs, 136 ops, 5 machines, flex=3.04, 4 tools, 2 utils, 2 wip, 8 resources
+Algorithm       : ALNS-CP (Kasapidis et al., EJOR 2025)
+Params (5.2)    : NE=200, NT=25, G=50, delta=0.1, gamma=20, lam=0.5
+Initial bounds  : [LB_base=231, H=4416] | workers=4 | runs=10 | limit=1000.0s/run
+
+--- RUN 1/10 (seed=42) ---
+
+# Finished: 2026-12-22T17:45:45
+# Wall time: 0.91s | Exit code: -15

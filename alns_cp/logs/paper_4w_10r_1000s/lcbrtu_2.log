@@ -1,0 +1,13 @@
+# Command: /usr/bin/python3 /home/ap/Research/Multi-resource-constraints-FJSSP/alns_cp/alns_cp.py /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_2.fjs --workers 4 --time-limit 1000 --runs 10 --NE 200 --NT 25 --G 50 --delta 0.1 --gamma 20 --lam 0.5 --init-rho 0.2 --init-theta 10.0 --seed 42 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/alns_cp/logs/paper_4w_10r_1000s/lcbrtu_2.json
+# Started: 2026-12-22T16:15:20
+
+Traceback (most recent call last):
+  File "/home/ap/Research/Multi-resource-constraints-FJSSP/alns_cp/alns_cp.py", line 53, in <module>
+    import cp as cp_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/ap/Research/Multi-resource-constraints-FJSSP/cp/cp.py", line 43, in <module>
+    from docplex.cp.model import CpoModel
+ModuleNotFoundError: No module named 'docplex'
+
+# Finished: 2026-12-22T16:15:20
+# Wall time: 0.08s | Exit code: 1
