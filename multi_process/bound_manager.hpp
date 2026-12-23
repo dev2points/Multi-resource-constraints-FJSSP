@@ -14,6 +14,8 @@
 #include <string>
 #include <vector>
 
+#include "cadical.hpp"
+
 namespace rcfjssp {
 
 enum class SplitMode {
@@ -343,22 +345,18 @@ class BoundManager {
 };
 
 /**
- * Terminator tích hợp trực tiếp với SAT solver (callback kiểu C cho Kissat).
- * Cho phép solver tự dừng sớm ngay khi luồng khác đã làm lỗi thời horizon H
- * hoặc khi hết time limit (không cần thread phụ hay signal).
+ * Terminator tích hợp trực tiếp với CaDiCaL::Solver.
+ * Cho phép CaDiCaL tự dừng sớm ngay khi luồng khác đã làm lỗi thời horizon H
+ * hoặc khi hết time limit mà vẫn giữ nguyên toàn bộ learnt clauses.
  */
-class BoundTerminator {
+class BoundTerminator : public CaDiCaL::Terminator {
  public:
   BoundTerminator(const BoundManager& mgr, int horizon)
       : mgr_(mgr), horizon_(horizon) {}
 
-  bool terminate() {
+  bool terminate() override {
     if ((++checks_ & 1023) != 0) return false; // giảm chi phí kiểm tra atomic
     return mgr_.should_abort_horizon(horizon_);
-  }
-
-  static int callback(void* state) {
-    return static_cast<BoundTerminator*>(state)->terminate() ? 1 : 0;
   }
 
  private:

@@ -1,15 +1,14 @@
-#include <chrono>
-#include <condition_variable>
 #include <cstdlib>
 #include <iostream>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
 
 #include "bound_manager.hpp"
+#include "cadical.hpp"
 #include "instance.hpp"
-#include "kissat_solver.hpp"
 #include "sat_encoder.hpp"
 
 namespace {
@@ -120,7 +119,8 @@ int main(int argc, char** argv) {
             << inst.n_mach << " machines, " << inst.n_tool << " tools, "
             << inst.n_util << " utils, " << inst.n_wip << " wip, "
             << inst.n_arb << " resources\n"
-            << "Kissat version  : " << rcfjssp::KissatSolver::version() << "\n"
+            << "CaDiCaL version : " << CaDiCaL::Solver::version() << "\n"
+            << "Incremental SAT : on (per-worker CDCL reuse)\n"
             << "Initial bounds  : [" << init_lb << ", " << init_ub << "]\n"
             << "Threads         : " << cfg.threads << "\n"
             << "Split mode      : " << rcfjssp::split_mode_name(cfg.mode) << "\n"
@@ -135,121 +135,106 @@ int main(int argc, char** argv) {
   std::mutex out_mu;
   int best_saved_cmax = init_ub;
 
-  // Registry các KissatSolver đang chạy solve() để gọi kissat_terminate() từ
-  // luồng khác (Kissat 4.0.5 không gọi callback của kissat_set_terminate).
-  struct ActiveSolver {
-    int horizon;
-    rcfjssp::KissatSolver* solver;
-  };
-  std::mutex active_mu;
-  std::vector<ActiveSolver> active_solvers;
-
-  auto terminate_obsolete = [&]() {
-    std::lock_guard<std::mutex> lk(active_mu);
-    for (auto& entry : active_solvers) {
-      if (mgr.should_abort_horizon(entry.horizon)) {
-        entry.solver->terminate();
-      }
-    }
-  };
-
-  std::mutex stop_mu;
-  std::condition_variable stop_cv;
-  bool all_workers_done = false;
-  std::thread watchdog;
-  if (cfg.time_limit > 0.0) {
-    watchdog = std::thread([&]() {
-      std::unique_lock<std::mutex> lk(stop_mu);
-      while (!all_workers_done) {
-        if (mgr.is_time_exceeded()) {
-          mgr.request_stop();
-          lk.unlock();
-          terminate_obsolete();
-          return;
-        }
-        stop_cv.wait_for(lk, std::chrono::milliseconds(50));
-      }
-    });
+  // Tiền xử lý cửa sổ tại cận trên ban đầu init_ub để mỗi worker chỉ build
+  // công thức SAT đúng một lần, sau đó tái sử dụng incremental (giữ nguyên
+  // toàn bộ learnt clauses kể cả khi bị interrupt bởi BoundTerminator).
+  auto base_win = rcfjssp::preprocess_windows(inst, init_ub, cfg.rules);
+  if (!base_win.has_value()) {
+    std::cout << "[RESULT] Cmax=" << init_ub
+              << " | LB=" << init_lb
+              << " | OPTIMAL=true"
+              << " | gap=0%"
+              << " | elapsed=" << mgr.elapsed_sec() << "s\n";
+    return 0;
   }
 
   std::vector<std::thread> workers;
   workers.reserve(cfg.threads);
   for (int wid = 0; wid < cfg.threads; ++wid) {
     workers.emplace_back([&, wid]() {
-      while (auto h_opt = mgr.claim_next(wid)) {
+      auto first_h = mgr.claim_next(wid);
+      if (!first_h.has_value()) return;
+
+      CaDiCaL::Solver solver;
+      rcfjssp::SATEncoder enc(inst, *base_win, cfg.rules, solver, cfg.transitive_closure);
+      if (!enc.build()) {
+        mgr.report_unsat(init_ub, wid);
+        return;
+      }
+      int last_perm_ub = init_ub;
+
+      std::optional<int> h_opt = first_h;
+      while (h_opt.has_value()) {
         int H = *h_opt;
-        auto win = rcfjssp::preprocess_windows(inst, H, cfg.rules);
-        if (!win.has_value()) {
+
+        // Cắt tỉa nhanh nếu tiền xử lý riêng cho H đã chứng minh vô nghiệm
+        if (!rcfjssp::preprocess_windows(inst, H, cfg.rules).has_value()) {
           mgr.report_unsat(H, wid);
-          terminate_obsolete();
+          h_opt = mgr.claim_next(wid);
           continue;
         }
 
-        rcfjssp::KissatSolver solver;
-        rcfjssp::SATEncoder enc(inst, *win, cfg.rules, solver, cfg.transitive_closure);
-        if (!enc.build()) {
-          mgr.report_unsat(H, wid);
-          terminate_obsolete();
-          continue;
-        }
-
-        bool obsolete_before_solve = false;
-        {
-          std::lock_guard<std::mutex> lk(active_mu);
-          if (mgr.should_abort_horizon(H)) {
-            obsolete_before_solve = true;
-          } else {
-            active_solvers.push_back({H, &solver});
+        // Bơm unit clause vĩnh viễn cho incumbent UB mới nhất (an toàn vì UB chỉ giảm)
+        int cur_ub = mgr.snapshot().ub;
+        if (cur_ub < last_perm_ub) {
+          auto ub_assumps = enc.makespan_assumptions(cur_ub - 1);
+          if (!ub_assumps.has_value()) {
+            mgr.report_unsat(cur_ub - 1, wid);
+            break;
           }
+          for (int lit : *ub_assumps) {
+            solver.add(lit);
+            solver.add(0);
+          }
+          last_perm_ub = cur_ub;
         }
-        if (obsolete_before_solve) {
+
+        // Nếu H đã lỗi thời trước khi vào solve(), không cần giải
+        if (mgr.should_abort_horizon(H)) {
           mgr.report_aborted(H, wid, "terminated_early");
+          h_opt = mgr.claim_next(wid);
           continue;
         }
 
-        int res = solver.solve();
-        {
-          std::lock_guard<std::mutex> lk(active_mu);
-          active_solvers.erase(
-              std::remove_if(active_solvers.begin(), active_solvers.end(),
-                             [&](const ActiveSolver& e) { return e.solver == &solver; }),
-              active_solvers.end());
+        // Dùng assumption cho horizon H hiện tại -> giữ nguyên toàn bộ learnt clauses
+        auto assumps = enc.makespan_assumptions(H);
+        if (!assumps.has_value()) {
+          mgr.report_unsat(H, wid);
+          h_opt = mgr.claim_next(wid);
+          continue;
         }
+        for (int lit : *assumps) {
+          solver.assume(lit);
+        }
+
+        rcfjssp::BoundTerminator term(mgr, H);
+        solver.connect_terminator(&term);
+        int res = solver.solve();
+        solver.disconnect_terminator();
 
         if (res == 10) {
           auto [decoded_cmax, sched] = enc.decode();
           bool improved = mgr.report_sat(H, decoded_cmax, wid);
-          if (improved) {
-            terminate_obsolete();
-            if (!cfg.schedule_output.empty()) {
-              std::lock_guard<std::mutex> lk(out_mu);
-              if (decoded_cmax < best_saved_cmax) {
-                best_saved_cmax = decoded_cmax;
-                rcfjssp::export_schedule_json(inst, sched, cfg.rules, cfg.schedule_output);
-              }
+          if (improved && !cfg.schedule_output.empty()) {
+            std::lock_guard<std::mutex> lk(out_mu);
+            if (decoded_cmax < best_saved_cmax) {
+              best_saved_cmax = decoded_cmax;
+              rcfjssp::export_schedule_json(inst, sched, cfg.rules, cfg.schedule_output);
             }
           }
         } else if (res == 20) {
-          if (mgr.report_unsat(H, wid)) {
-            terminate_obsolete();
-          }
+          mgr.report_unsat(H, wid);
         } else {
           mgr.report_aborted(H, wid, "terminated_early");
         }
+
+        h_opt = mgr.claim_next(wid);
       }
     });
   }
 
   for (auto& th : workers) {
     th.join();
-  }
-  if (watchdog.joinable()) {
-    {
-      std::lock_guard<std::mutex> lk(stop_mu);
-      all_workers_done = true;
-    }
-    stop_cv.notify_all();
-    watchdog.join();
   }
 
   auto snap = mgr.snapshot();

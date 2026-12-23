@@ -5,19 +5,20 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <tuple>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
+#include "cadical.hpp"
 #include "instance.hpp"
-#include "kissat_solver.hpp"
 #include "pblib/pb2cnf.h"
 
 namespace rcfjssp {
 
 /**
- * Bộ mã hoá SAT đầy đủ cho RCFJSSP trên KissatSolver + PBLib.
+ * Bộ mã hoá SAT đầy đủ cho RCFJSSP trên CaDiCaL::Solver (incremental) + PBLib.
  * Triển khai đúng theo encoding.tex & main.py:
  *  - Ordering (x, s, xf, f)
  *  - Mode selection (ALO + PBLib AMO)
@@ -39,7 +40,7 @@ class SATEncoder {
   SATEncoder(const Instance& inst,
              const TimeWindow& window,
              const Rules& rules,
-             KissatSolver& solver,
+             CaDiCaL::Solver& solver,
              bool use_transitive_closure = true)
       : inst_(inst),
         w_(window),
@@ -51,7 +52,7 @@ class SATEncoder {
         pb2cnf_(pb_config_),
         aux_vars_(1) {
     std::lock_guard<std::mutex> lk(pblib_mutex());
-    clause_db_ = std::make_unique<KissatClauseDB>(pb_config_, solver_, n_clauses_);
+    clause_db_ = std::make_unique<SolverClauseDB>(pb_config_, solver_, n_clauses_);
   }
 
   bool build() {
@@ -100,6 +101,25 @@ class SATEncoder {
     return {cmax, sched};
   }
 
+  // Trả về danh sách assumption literals đảm bảo Cmax <= target_H.
+  // Trả về std::nullopt nếu target_H < EF[last_op] với bất kỳ job nào (UNSAT tức thì).
+  std::optional<std::vector<int>> makespan_assumptions(int target_H) const {
+    if (target_H < 0) return std::nullopt;
+    std::vector<int> assumps;
+    assumps.reserve(inst_.jobs.size());
+    for (const auto& j : inst_.jobs) {
+      int last = j.last_op();
+      if (target_H < w_.EF[last]) return std::nullopt;
+      if (target_H >= w_.LF[last]) continue;
+      auto it = xf_vars_.find({last, target_H});
+      if (it == xf_vars_.end()) {
+        return std::nullopt;
+      }
+      assumps.push_back(it->second);
+    }
+    return assumps;
+  }
+
   int num_vars() const { return top_var_; }
   int64_t num_clauses() const { return n_clauses_; }
 
@@ -118,9 +138,9 @@ class SATEncoder {
       return h;
     }
   };
-  class KissatClauseDB : public ClauseDatabase {
+  class SolverClauseDB : public ClauseDatabase {
    public:
-    KissatClauseDB(PBConfig cfg, KissatSolver& solver, int64_t& n_clauses)
+    SolverClauseDB(PBConfig cfg, CaDiCaL::Solver& solver, int64_t& n_clauses)
         : ClauseDatabase(std::move(cfg)), solver_(solver), n_clauses_(n_clauses) {}
 
    protected:
@@ -131,8 +151,7 @@ class SATEncoder {
     }
 
    private:
-    KissatSolver& solver_;
-  bool use_transitive_closure_;
+    CaDiCaL::Solver& solver_;
     int64_t& n_clauses_;
   };
 
@@ -699,11 +718,11 @@ class SATEncoder {
   const TimeWindow& w_;
   int H_;
   const Rules& rules_;
-  KissatSolver& solver_;
+  CaDiCaL::Solver& solver_;
   bool use_transitive_closure_;
   PBConfig pb_config_;
   PB2CNF pb2cnf_;
-  std::unique_ptr<KissatClauseDB> clause_db_;
+  std::unique_ptr<SolverClauseDB> clause_db_;
   AuxVarManager aux_vars_;
 
   int top_var_ = 0;
