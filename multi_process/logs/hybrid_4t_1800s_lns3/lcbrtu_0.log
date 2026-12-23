@@ -83,3 +83,33 @@ SAT-LNS         : 3 threads, 10s/subproblem
 [t=37.16s] [W3] LNS-SAT H=346 -> [LB=288, UB=346] gap=20.14% decoded=346 [NEW UB] kind=jobs size=2 dt=0.3s
 [t=51.22s] [W3] LNS-SAT H=345 -> [LB=288, UB=345] gap=19.79% decoded=345 [NEW UB] kind=jobs size=3 dt=4.3s
 [t=54.87s] [W3] LNS-SAT H=344 -> [LB=288, UB=344] gap=19.44% decoded=344 [NEW UB] kind=span size=140 dt=2.2s
+[t=114.62s] [W3] LNS-SAT H=343 -> [LB=288, UB=343] gap=19.10% decoded=343 [NEW UB] kind=span size=101 dt=6.0s
+[t=128.27s] [W2] LNS-SAT H=342 -> [LB=288, UB=342] gap=18.75% decoded=342 [NEW UB] kind=span size=143 dt=6.9s
+[t=131.31s] [W1] LNS-SAT H=341 -> [LB=288, UB=341] gap=18.40% decoded=341 [NEW UB] kind=all size=12 dt=3.0s
+[t=373.20s] [W0] UNSAT H=320 -> [LB=321, UB=341] gap=6.23% [NEW LB]
+[t=373.20s] [W0] ASSIGN H=340 -> [LB=321, UB=341] gap=6.23% mode=linear in_flight={340}
+[t=568.68s] [W3] LNS-SAT H=340 -> [LB=321, UB=340] gap=5.92% decoded=340 [NEW UB] kind=jobs size=5 dt=9.1s
+[t=568.69s] [W0] ABORT H=340 -> [LB=321, UB=340] gap=5.92% terminated_early
+[t=568.69s] [W0] ASSIGN H=339 -> [LB=321, UB=340] gap=5.92% mode=linear in_flight={339}
+[t=569.21s] [W3] LNS-SAT H=339 -> [LB=321, UB=339] gap=5.61% decoded=339 [NEW UB] kind=span size=69 dt=0.5s
+[t=569.22s] [W0] ABORT H=339 -> [LB=321, UB=339] gap=5.61% terminated_early
+[t=569.22s] [W0] ASSIGN H=338 -> [LB=321, UB=339] gap=5.61% mode=linear in_flight={338}
+[t=569.55s] [W1] LNS-SAT H=338 -> [LB=321, UB=338] gap=5.30% decoded=338 [NEW UB] kind=span size=118 dt=0.3s
+[t=569.58s] [W0] ABORT H=338 -> [LB=321, UB=338] gap=5.30% terminated_early
+[t=569.58s] [W0] ASSIGN H=337 -> [LB=321, UB=338] gap=5.30% mode=linear in_flight={337}
+[t=572.24s] [W3] LNS-SAT H=337 -> [LB=321, UB=337] gap=4.98% decoded=337 [NEW UB] kind=jobs size=3 dt=1.6s
+[t=572.25s] [W0] ABORT H=337 -> [LB=321, UB=337] gap=4.98% terminated_early
+[t=572.25s] [W0] ASSIGN H=336 -> [LB=321, UB=337] gap=4.98% mode=linear in_flight={336}
+[t=572.33s] [W2] LNS-SAT H=336 -> [LB=321, UB=336] gap=4.67% decoded=336 [NEW UB] kind=span size=65 dt=0.1s
+[t=572.42s] [W0] ABORT H=336 -> [LB=321, UB=336] gap=4.67% terminated_early
+[t=572.42s] [W0] ASSIGN H=335 -> [LB=321, UB=336] gap=4.67% mode=linear in_flight={335}
+[t=622.52s] [W3] LNS-SAT H=335 -> [LB=321, UB=335] gap=4.36% decoded=335 [NEW UB] kind=jobs size=7 dt=9.9s
+[t=622.53s] [W0] ABORT H=335 -> [LB=321, UB=335] gap=4.36% terminated_early
+[t=622.53s] [W0] ASSIGN H=334 -> [LB=321, UB=335] gap=4.36% mode=linear in_flight={334}
+[t=1800.04s] [W0] ABORT H=334 -> [LB=321, UB=335] gap=4.36% terminated_early
+[LNS] all: 131 tried, 36 improved, 53 unsat, 1 timeout | jobs: 670 tried, 17 improved, 471 unsat, 155 timeout | span: 691 tried, 23 improved, 467 unsat, 182 timeout
+[RESULT] Cmax=335 | LB=321 | OPTIMAL=false | gap=4.36137% | elapsed=1800.04s
+[OUT] Saved best schedule to /home/user/Multi-resource-constraints-FJSSP/multi_process/logs/hybrid_4t_1800s_lns3/lcbrtu_0.json
+
+# Finished: 2026-12-23T22:48:57
+# Wall time: 1800.06s | Exit code: 0

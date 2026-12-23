@@ -7,12 +7,13 @@ SAT-LNS đã có trong mã (`lns.hpp`, tuỳ chọn `--lns-threads`, xem mục 8
 | Hạng | Việc | Tác dụng đo được | Công sức (ước lượng) |
 | :---: | :--- | :--- | :--- |
 | 1 | [Viết lại mã hoá](#1-viết-lại-mã-hoá) | Nhanh 5–6 lần khi chạy 1 luồng; bài toán con của SAT-LNS nhanh 2,5 lần | ~200 dòng `sat_encoder.hpp` |
-| 2 | [Cận dưới bằng LP năng lượng](#2-cận-dưới-bằng-lp-năng-lượng) | `lcbrtu_8`: 256 → 320; `lcbrtu_3`: 296 → 311; `lcbrtu_5`: 276 → 290 | ~70 dòng Python |
-| 3 | [Cấu hình `unsat` cho luồng chứng minh](#3-cấu-hình-unsat-cho-luồng-chứng-minh) | Nhanh khoảng 1,3 lần | Vài dòng |
+| 2 | [Thoát kẹt khi SAT-LNS chạy dài](#2-thoát-kẹt-khi-sat-lns-chạy-dài) | Chưa đo. Bằng chứng: ở `lcbrtu_3`, 1500 giây cuối của lượt 1800 giây không cải thiện gì | ~50 dòng `lns.hpp`, cần thử nghiệm |
+| 3 | [Cận dưới bằng LP năng lượng](#3-cận-dưới-bằng-lp-năng-lượng) | `lcbrtu_8`: 256 → 320; `lcbrtu_3`: 296 → 311; `lcbrtu_5`: 276 → 290 | ~70 dòng Python |
+| 4 | [Cấu hình `unsat` cho luồng chứng minh](#4-cấu-hình-unsat-cho-luồng-chứng-minh) | Nhanh khoảng 1,3 lần | Vài dòng |
 
-Bước "giải thô để lấy lịch xuất phát" từng được xếp hạng 3 nay **không còn cần**: SAT-LNS xuất phát từ greedy đã đạt cùng mức trong cùng thời gian (xem [mục 5](#5-đã-thử-không-đáng-làm)).
+Bước "giải thô để lấy lịch xuất phát" từng được xếp hạng 3 nay **không còn cần**: SAT-LNS xuất phát từ greedy đã đạt cùng mức trong cùng thời gian (xem [mục 6](#6-đã-thử-không-đáng-làm)).
 
-Ngoài ra còn [các lỗi nên sửa](#4-lỗi-nên-sửa), [các hướng đã thử và nên bỏ](#5-đã-thử-không-đáng-làm) và [lượt chạy ALNS-CP đang chờ](#6-đang-chờ-chạy-trên-máy-có-cp-optimizer).
+Ngoài ra còn [các lỗi nên sửa](#5-lỗi-nên-sửa), [các hướng đã thử và nên bỏ](#6-đã-thử-không-đáng-làm) và [lượt chạy ALNS-CP đang chờ](#7-đang-chờ-chạy-trên-máy-có-cp-optimizer).
 
 ---
 
@@ -59,7 +60,22 @@ Ngoài ra còn [các lỗi nên sửa](#4-lỗi-nên-sửa), [các hướng đã
 
 ---
 
-## 2. Cận dưới bằng LP năng lượng
+## 2. Thoát kẹt khi SAT-LNS chạy dài
+
+**Vì sao.** Mọi luồng LNS luôn bám lịch tốt nhất và chỉ nhận lịch tốt hơn hẳn. Khi mọi vùng giải được trong `--lns-time` quanh lịch đó đều rỗng, tìm kiếm đứng yên. Trong log `hybrid_4t_1800s_lns3`, lần cải thiện cuối của `lcbrtu_3` ở giây 287, của `lcbrtu_0` ở giây 623. Trong khi đó, các lượt thử khác từ điểm xuất phát khác từng đạt 378 ở `lcbrtu_3`, thấp hơn 381 của lượt này.
+
+**Hướng nên thử trước.** Khi một luồng không cải thiện sau một khoảng (ví dụ 60–120 giây):
+
+1. *Đá:* tìm một lịch khác trong vùng rất rộng (5–6 job tự do) với H = Cmax + 2–3%, rồi đi xuống lại từ đó. Luồng này tạm không bám lịch tốt nhất.
+2. *Chạy lại từ đầu* từ `greedy2.py` với seed khác. Một lượt đi xuống tới mức kẹt mất khoảng 5 phút với 3 luồng.
+
+Để một luồng theo lịch xấu hơn UB, `should_abort_horizon` phải bỏ qua điều kiện `H ≥ UB` cho bài toán con của luồng đó.
+
+**Đã thử và không ăn thua:** đi ngang (nhận lịch khác có cùng Cmax, xếp lại tự do vài job) trong 9 phút, 1 luồng, ở `lcbrtu_5` và `8`.
+
+---
+
+## 3. Cận dưới bằng LP năng lượng
 
 **Vì sao.** `compute_lb` chia tổng thời gian cho *tất cả* các máy (`instance.hpp`, `avg_lb`), kể cả máy không operation nào dùng được. Ở instance khó có tới 4 máy như vậy, nên cận dưới yếu và gap bị phóng đại.
 
@@ -80,13 +96,13 @@ Truyền qua `--lb` có sẵn. Không làm Cmax tốt hơn, chỉ siết gap. Đ
 
 ---
 
-## 3. Cấu hình `unsat` cho luồng chứng minh
+## 4. Cấu hình `unsat` cho luồng chứng minh
 
 Gọi `kissat_set_configuration(solver, "unsat")` ngay sau `kissat_init` cho luồng giải horizon đầy đủ. Nhanh khoảng 1,3 lần khi chứng minh UNSAT (3 instance, 1 seed). Không dùng `"sat"` cho luồng LNS: lúc nhanh lúc chậm.
 
 ---
 
-## 4. Lỗi nên sửa
+## 5. Lỗi nên sửa
 
 Các lỗi này chưa làm sai kết quả nào đã có.
 
@@ -101,7 +117,7 @@ Các lỗi này chưa làm sai kết quả nào đã có.
 
 ---
 
-## 5. Đã thử, không đáng làm
+## 6. Đã thử, không đáng làm
 
 - **Giải thô để lấy lịch xuất phát** (chia thời gian gia công cho 3, làm tròn lên, giải, rồi giữ máy và thứ tự, đặt lại thời gian thật bằng đường đi dài nhất): 45 giây với 4 luồng *và mã hoá mới* đạt 346/403/363/403 ở `lcbrtu_0`, `3`, `5`, `8`. SAT-LNS từ greedy, 3 luồng, mã hoá hiện tại, cũng 45 giây đạt 342/403/363/402. Nếu làm lại thì phải làm tròn **lên**; làm tròn gần nhất thất bại ở `lcbrtu_0` và `8`.
 - **Giải tăng dần bằng CaDiCaL:** chậm hơn Kissat dựng lại từ đầu 1,3–1,6 lần (1 luồng, 4 instance dễ).
@@ -114,7 +130,7 @@ Các lỗi này chưa làm sai kết quả nào đã có.
 
 ---
 
-## 6. Đang chờ chạy trên máy có CP Optimizer
+## 7. Đang chờ chạy trên máy có CP Optimizer
 
 So sánh công bằng với SAT-LNS: bốn instance khó, 4 luồng, một lượt 1800 giây mỗi instance. Dùng Python của venv có `docplex`:
 
