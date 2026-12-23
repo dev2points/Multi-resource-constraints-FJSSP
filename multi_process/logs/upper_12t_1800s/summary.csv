@@ -1,0 +1,2 @@
+instance,init_lb,init_ub,final_lb,final_ub,optimal,gap_pct,elapsed_s,sat_events,unsat_events,abort_events,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,288,554,288,554,false,92.36,10.13,0,0,0,N/A (no improvement),293,352,345,-2

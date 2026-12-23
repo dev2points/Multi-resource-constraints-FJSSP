@@ -1,0 +1,28 @@
+# Command: /home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/rcfjssp_mt /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_0.fjs --threads 12 --mode upper --time-limit 1800 --schedule-output /home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/logs/upper_12t_1800s/lcbrtu_0.json --ub 554
+# Started: 2026-12-23T21:53:55
+# Greedy UB: 554 (15.28 ms)
+
+[INST] /home/ap/Research/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_0.fjs: 13 jobs, 136 ops, 5 machines, 4 tools, 2 utils, 2 wip, 8 resources
+CaDiCaL version : 3.1.1
+Incremental SAT : on (per-worker CDCL reuse)
+Initial bounds  : [288, 554]
+Threads         : 12
+Split mode      : upper
+Gap threshold   : 10%
+Transitive clos.: on
+Time limit      : 1800s
+[t=0.00s] [W0] ASSIGN H=420 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420}
+[t=0.00s] [W1] ASSIGN H=487 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487}
+[t=0.00s] [W2] ASSIGN H=520 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520}
+[t=0.00s] [W3] ASSIGN H=537 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537}
+[t=0.00s] [W7] ASSIGN H=545 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545}
+[t=0.00s] [W4] ASSIGN H=549 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,549}
+[t=0.00s] [W6] ASSIGN H=551 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,549,551}
+[t=0.00s] [W8] ASSIGN H=552 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,549,551,552}
+[t=0.00s] [W5] ASSIGN H=553 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,549,551,552,553}
+[t=0.00s] [W9] ASSIGN H=550 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,549,550,551,552,553}
+[t=0.00s] [W10] ASSIGN H=547 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,547,549,550,551,552,553}
+[t=0.00s] [W11] ASSIGN H=548 -> [LB=288, UB=554] gap=92.36% mode=upper in_flight={420,487,520,537,545,547,548,549,550,551,552,553}
+
+# Finished: 2026-12-23T21:54:05
+# Wall time: 10.13s | Exit code: -2
