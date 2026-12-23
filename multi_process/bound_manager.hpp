@@ -177,6 +177,22 @@ class BoundManager {
   }
 
   /**
+   * Luồng LNS tìm được lịch có makespan `decoded_cmax`. Khác report_sat: LNS không
+   * giữ chỗ trong in_flight_, nên không được xoá horizon của luồng khác.
+   * Trả về true nếu cải thiện được UB.
+   */
+  bool report_lns(int horizon, int decoded_cmax, int worker_id, const std::string& extra) {
+    std::lock_guard<std::mutex> lk(mu_);
+    if (decoded_cmax >= ub_) return false;
+    ub_ = decoded_cmax;
+    ub_atomic_.store(ub_, std::memory_order_release);
+    prune_in_flight_locked();
+    log_event_locked(worker_id, "LNS-SAT", horizon,
+                     "decoded=" + std::to_string(decoded_cmax) + " [NEW UB] " + extra);
+    return true;
+  }
+
+  /**
    * Báo cáo horizon H bị ngắt giữa chừng (do timeout hoặc đã lỗi thời).
    */
   void report_aborted(int horizon, int worker_id, const std::string& reason) {
@@ -208,6 +224,9 @@ class BoundManager {
   }
 
   void request_stop() { global_stop_.store(true, std::memory_order_relaxed); }
+
+  int lower_bound() const { return lo_atomic_.load(std::memory_order_acquire); }
+  int upper_bound() const { return ub_atomic_.load(std::memory_order_acquire); }
 
   bool is_time_exceeded() const {
     if (time_limit_sec_ <= 0.0) return false;

@@ -50,6 +50,8 @@ class KissatSolver {
 
   void reserve(int max_var) { kissat_reserve(solver_, max_var); }
 
+  void set_seed(int seed) { kissat_set_option(solver_, "seed", seed); }
+
  private:
   kissat* solver_ = nullptr;
 };

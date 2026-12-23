@@ -12,6 +12,9 @@ Chạy tiếp nếu bị dừng giữa chừng:
 
 Tuỳ chỉnh:
     python3 multi_process/run_experiments.py --mode bisect --threads 4 --time-limit 600 --instances lcbrtu_0 lcbrtu_1
+
+SAT-LNS (3 trong 4 luồng cải thiện lịch, 1 luồng chứng minh cận dưới), xuất phát từ lịch của greedy2.py:
+    python3 multi_process/run_experiments.py --threads 4 --lns-threads 3
 """
 
 import argparse
@@ -56,9 +59,12 @@ def natural_key(p: Path):
     return (p.stem[: m.start()] if m else p.stem, int(m.group(1)) if m else -1)
 
 
-def get_greedy_ub(inst_path: Path):
+def get_greedy_ub(inst_path: Path, sched_out: Path = None):
+    cmd = [sys.executable, str(GREEDY), str(inst_path)]
+    if sched_out is not None:
+        cmd.extend(["--schedule-output", str(sched_out)])
     r = subprocess.run(
-        [sys.executable, str(GREEDY), str(inst_path)],
+        cmd,
         capture_output=True,
         text=True,
         cwd=str(ROOT),
@@ -115,6 +121,7 @@ def parse_log(full_text: str, name: str, fallback_ub: int, wall: float, exit_cod
     sat_cnt = len(re.findall(r"\[W\d+\]\s+SAT\s+H=", full_text))
     unsat_cnt = len(re.findall(r"\[W\d+\]\s+UNSAT\s+H=", full_text))
     abort_cnt = len(re.findall(r"\[W\d+\]\s+ABORT\s+H=", full_text))
+    lns_cnt = len(re.findall(r"\[W\d+\]\s+LNS-SAT\s+H=", full_text))
     p_lb, p_cp, p_alns = PAPER_REF.get(name, ("-", "-", "-"))
 
     return {
@@ -129,6 +136,7 @@ def parse_log(full_text: str, name: str, fallback_ub: int, wall: float, exit_cod
         "sat_events": sat_cnt,
         "unsat_events": unsat_cnt,
         "abort_events": abort_cnt,
+        "lns_events": lns_cnt,
         "checker": checker_status,
         "paper_lb": p_lb,
         "paper_cp_ub": p_cp,
@@ -154,6 +162,7 @@ def write_summary(rows, log_dir: Path, args):
         "sat_events",
         "unsat_events",
         "abort_events",
+        "lns_events",
         "checker",
         "paper_lb",
         "paper_cp_ub",
@@ -166,22 +175,25 @@ def write_summary(rows, log_dir: Path, args):
         w.writerows(rows_sorted)
 
     ub_src = "greedy2.py (deterministic, hợp lệ 100%)" if args.use_greedy_ub else "mặc định rcfjssp_mt (2 * sum(p_min))"
+    if args.lns_threads > 0 and args.use_greedy_ub:
+        ub_src = "lịch của greedy2.py (`--init-schedule`)"
+    lns_info = f", {args.lns_threads} luồng SAT-LNS" if args.lns_threads > 0 else ""
     lines = [
-        f"# Tổng hợp kết quả `rcfjssp_mt` (mode `{args.mode}`, {args.threads} threads, {args.time_limit}s)",
+        f"# Tổng hợp kết quả `rcfjssp_mt` (mode `{args.mode}`, {args.threads} threads{lns_info}, {args.time_limit}s)",
         "",
         f"- Cập nhật lần cuối: {datetime.datetime.now().isoformat(timespec='seconds')}",
         f"- Thư mục log: `{log_dir}`",
         f"- Strategy: `{args.mode}` | Threads/instance: `{args.threads}` | Time limit: `{args.time_limit}s` | Song song: `{args.jobs}` instance",
         f"- Cận trên ban đầu (`--ub`): {ub_src}",
         "",
-        "| Instance | Init LB | Init UB | Final LB | Final UB (Cmax) | Optimal | Gap (%) | Time (s) | SAT/UNSAT/ABORT | Checker | Paper LB | CP UB | ALNS-CP UB |",
+        "| Instance | Init LB | Init UB | Final LB | Final UB (Cmax) | Optimal | Gap (%) | Time (s) | SAT/UNSAT/ABORT/LNS | Checker | Paper LB | CP UB | ALNS-CP UB |",
         "| :--- | ---: | ---: | ---: | ---: | :---: | ---: | ---: | :---: | :---: | ---: | ---: | ---: |",
     ]
     for r in rows_sorted:
         lines.append(
             f"| `{r['instance']}` | {r['init_lb']} | {r['init_ub']} | {r['final_lb']} | {r['final_ub']} | "
             f"{r['optimal']} | {r['gap_pct']} | {r['elapsed_s']} | "
-            f"{r['sat_events']}/{r['unsat_events']}/{r['abort_events']} | {r['checker']} | "
+            f"{r['sat_events']}/{r['unsat_events']}/{r['abort_events']}/{r['lns_events']} | {r['checker']} | "
             f"{r['paper_lb']} | {r['paper_cp_ub']} | {r['paper_alns_ub']} |"
         )
     if rows_sorted:
@@ -201,9 +213,13 @@ def main():
     parser = argparse.ArgumentParser(
         description="Chạy benchmark rcfjssp_mt trên các instance trong Experiment/, ghi log và tổng hợp."
     )
-    parser.add_argument("--mode", default="upper", choices=["equidistant", "bisect", "upper", "linear", "hybrid"])
+    parser.add_argument("--mode", default=None, choices=["equidistant", "bisect", "upper", "linear", "hybrid"],
+                        help="Cách chọn horizon cho các luồng giải đầy đủ (mặc định: upper; hybrid khi có --lns-threads)")
     parser.add_argument("--threads", type=int, default=12, help="Số luồng SAT cho mỗi instance (mặc định: 4)")
     parser.add_argument("--time-limit", type=int, default=1800, help="Giới hạn thời gian mỗi instance, giây (mặc định: 1800)")
+    parser.add_argument("--lns-threads", type=int, default=0, help="Số luồng (trong --threads) chạy SAT-LNS; 0 = SAT thuần (mặc định: 0)")
+    parser.add_argument("--lns-time", type=float, default=None, help="Giới hạn thời gian mỗi bài toán con SAT-LNS, giây")
+    parser.add_argument("--seed", type=int, default=None, help="Seed cho Kissat và SAT-LNS")
     parser.add_argument("--gap-threshold", type=float, default=None, help="Tuỳ chọn --gap-threshold truyền cho rcfjssp_mt")
     parser.add_argument("--jobs", type=int, default=1, help="Số instance chạy đồng thời (mặc định: 1 = tuần tự)")
     parser.add_argument("--instances", nargs="*", help="Danh sách tên instance (vd: lcbrtu_0 lcbrtu_1). Mặc định: tất cả .fjs")
@@ -213,13 +229,16 @@ def main():
     parser.add_argument("--resume", action="store_true", help="Bỏ qua instance đã có kết quả [RESULT] trong log")
     parser.set_defaults(use_greedy_ub=True, use_checker=True)
     args = parser.parse_args()
+    if args.mode is None:
+        args.mode = "hybrid" if args.lns_threads > 0 else "upper"
 
     if not BIN.exists():
         print(f"Không tìm thấy binary {BIN}. Hãy biên dịch trước!", file=sys.stderr)
         sys.exit(1)
 
+    lns_suffix = f"_lns{args.lns_threads}" if args.lns_threads > 0 else ""
     log_dir = args.output_dir or (
-        ROOT / "multi_process" / "logs" / f"{args.mode}_{args.threads}t_{args.time_limit}s"
+        ROOT / "multi_process" / "logs" / f"{args.mode}_{args.threads}t_{args.time_limit}s{lns_suffix}"
     )
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -285,12 +304,23 @@ def main():
         ]
         if args.gap_threshold is not None:
             cmd.extend(["--gap-threshold", str(args.gap_threshold)])
+        if args.seed is not None:
+            cmd.extend(["--seed", str(args.seed)])
+        if args.lns_threads > 0:
+            cmd.extend(["--lns-threads", str(args.lns_threads)])
+            if args.lns_time is not None:
+                cmd.extend(["--lns-time", str(args.lns_time)])
 
         greedy_info = "N/A (mặc định)"
         fallback_ub = -1
         if args.use_greedy_ub:
-            init_ub, greedy_ms = get_greedy_ub(inst_path)
-            cmd.extend(["--ub", str(init_ub)])
+            if args.lns_threads > 0:
+                greedy_path = log_dir / f"{name}.greedy.json"
+                init_ub, greedy_ms = get_greedy_ub(inst_path, greedy_path)
+                cmd.extend(["--init-schedule", str(greedy_path)])
+            else:
+                init_ub, greedy_ms = get_greedy_ub(inst_path)
+                cmd.extend(["--ub", str(init_ub)])
             greedy_info = f"{init_ub} ({greedy_ms:.2f} ms)"
             fallback_ub = init_ub
 
@@ -342,13 +372,13 @@ def main():
         print(
             f"[{idx+1}/{len(instances)}] DONE  {name} | LB={row['final_lb']} UB={row['final_ub']} "
             f"opt={row['optimal']} gap={row['gap_pct']}% t={row['elapsed_s']}s "
-            f"events={row['sat_events']}/{row['unsat_events']}/{row['abort_events']} "
+            f"events={row['sat_events']}/{row['unsat_events']}/{row['abort_events']}/{row['lns_events']} "
             f"checker={checker_status} rc={exit_code}",
             flush=True,
         )
 
     print(
-        f"Chạy {len(instances)} instance | mode={args.mode} | threads={args.threads} | "
+        f"Chạy {len(instances)} instance | mode={args.mode} | threads={args.threads} | lns_threads={args.lns_threads} | "
         f"time_limit={args.time_limit}s | jobs={args.jobs} | greedy_ub={args.use_greedy_ub}\n"
         f"Lưu log & tổng hợp tại: {log_dir}",
         flush=True,

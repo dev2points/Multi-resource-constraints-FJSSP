@@ -443,10 +443,11 @@ inline std::optional<TimeWindow> stock_preprocess(const Instance& inst,
   return res;
 }
 
-inline std::optional<TimeWindow> preprocess_windows(const Instance& inst,
-                                                    int H,
-                                                    const Rules& rules) {
-  auto cur = oper_preprocess(inst, init_window(inst, H));
+// Lặp oper_preprocess / stock_preprocess từ cửa sổ `w` tới điểm bất động.
+inline std::optional<TimeWindow> propagate_windows(const Instance& inst,
+                                                   const TimeWindow& w,
+                                                   const Rules& rules) {
+  auto cur = oper_preprocess(inst, w);
   if (!cur.has_value()) return std::nullopt;
   while (true) {
     auto tmp = stock_preprocess(inst, *cur, rules);
@@ -455,6 +456,12 @@ inline std::optional<TimeWindow> preprocess_windows(const Instance& inst,
     cur = oper_preprocess(inst, *tmp);
     if (!cur.has_value()) return std::nullopt;
   }
+}
+
+inline std::optional<TimeWindow> preprocess_windows(const Instance& inst,
+                                                    int H,
+                                                    const Rules& rules) {
+  return propagate_windows(inst, init_window(inst, H), rules);
 }
 
 // ============================================================================

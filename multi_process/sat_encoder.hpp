@@ -48,7 +48,7 @@ class SATEncoder {
         solver_(solver),
         use_transitive_closure_(use_transitive_closure),
         pb_config_(make_pb_config()),
-        pb2cnf_(pb_config_),
+        pb2cnf_(make_pb2cnf(pb_config_)),
         aux_vars_(1) {
     std::lock_guard<std::mutex> lk(pblib_mutex());
     clause_db_ = std::make_unique<KissatClauseDB>(pb_config_, solver_, n_clauses_);
@@ -141,6 +141,12 @@ class SATEncoder {
   static std::mutex& pblib_mutex() {
     static std::mutex mu;
     return mu;
+  }
+
+  // Hàm dựng của PB2CNF cũng ghi vào FormulaClass::config nên phải giữ khoá.
+  static PB2CNF make_pb2cnf(PBConfig& cfg) {
+    std::lock_guard<std::mutex> lk(pblib_mutex());
+    return PB2CNF(cfg);
   }
 
   static PBConfig make_pb_config() {

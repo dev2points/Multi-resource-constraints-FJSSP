@@ -12,6 +12,7 @@ Tài liệu này tổng hợp toàn bộ kiến trúc, tiền xử lý, biến q
 | [sat_encoder.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/sat_encoder.hpp) | Toàn bộ bộ mã hoá SAT (order encoding, ladder AMO/EXACTLYONE, sequential counter, totalizer 1 chiều, memoized BDD cho PB) và hàm giải mã nghiệm `decode()`. |
 | [kissat_solver.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/kissat_solver.hpp) | Wrapper RAII tối giản cho C API của Kissat (`libkissat.a`), bật `quiet=1`, hỗ trợ `add`, `solve`, `val`, `terminate`, `reserve`, `version`. |
 | [bound_manager.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/bound_manager.hpp) | Bộ quản lý khoảng `[LB, UB - 1]` thread-safe, 5 chiến lược chia bound, theo dõi `in_flight`, ghi log `ASSIGN`/`SAT`/`UNSAT`/`ABORT`. |
+| [lns.hpp](lns.hpp) | SAT-LNS: thu hẹp cửa sổ quanh một lịch, chọn vùng lân cận, đọc và kiểm tra lịch JSON ban đầu (mục 8). |
 | [main.cpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/main.cpp) | CLI `rcfjssp_mt`, khởi tạo worker threads, registry `active_solvers` để gọi `kissat_terminate()` bất đồng bộ, watchdog thread cho `time_limit`. |
 | [run_experiments.py](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/run_experiments.py) | Script tự động chạy hàng loạt instance trong `Experiment/`, lấy `--ub` từ `greedy2.py`, stream log, verify bằng `checker.py`, xuất `summary.csv` & `summary.md`. |
 | [kissat/](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/kissat) | Mã nguồn & bản build Release của **Kissat 4.0.5** (`rel-4.0.5`, được ignore trong [.gitignore](file:///home/ap/Research/Multi-resource-constraints-FJSSP/.gitignore)). |
@@ -162,6 +163,9 @@ python3 multi_process/run_experiments.py
 # Chạy tiếp nếu bị dừng giữa chừng
 python3 multi_process/run_experiments.py --resume
 
+# SAT-LNS: 3 luồng cải thiện lịch, 1 luồng chứng minh cận dưới (mục 8)
+python3 multi_process/run_experiments.py --threads 4 --lns-threads 3
+
 # Tuỳ chỉnh chế độ, số luồng, số instance chạy đồng thời
 python3 multi_process/run_experiments.py --mode bisect --threads 4 --time-limit 600 --jobs 2 --instances lcbrtu_0 lcbrtu_1
 ```
@@ -192,3 +196,48 @@ Trên `Experiment/lcbrtu_9.fjs` (`10 jobs, 98 ops, 5 machines, 3 tools, 2 utils,
 
 - **`enc.build()` chưa kiểm tra dừng sớm:** Đối với các horizon rất lớn, nếu một worker khác đã cải thiện `UB` trong lúc `enc.build()` đang xây mệnh đề thì worker hiện tại vẫn hoàn tất `build()` rồi mới kiểm tra `should_abort_horizon(H)` và `ABORT`. Có thể thêm kiểm tra cờ dừng bên trong các vòng lặp `encode_*` lớn nếu chạy không có `--ub` chặt.
 - **Lớp `BoundTerminator` trong `bound_manager.hpp`:** hiện vẫn còn giữ lại (không còn được `main.cpp` gọi sau khi chuyển sang `kissat_terminate()`), có thể giữ nếu dự định hỗ trợ lại CaDiCaL bằng cờ biên dịch hoặc xoá để gọn mã.
+
+---
+
+## 8. SAT-LNS ([lns.hpp](lns.hpp))
+
+SAT thuần hỏi "có lịch nào Cmax ≤ H không?" trên toàn bài toán, và mỗi lần đổi H là giải lại từ đầu. SAT-LNS hỏi câu đó **trong một vùng quanh lịch tốt nhất đang có**. Vùng nhỏ làm công thức nhỏ đi nhiều lần, nên mỗi câu hỏi chỉ mất vài giây.
+
+### 8.1. Một bài toán con
+
+1. Lấy lịch hiện tại S (Cmax = UB) và chọn H < UB.
+2. Tính cửa sổ `[ES, LS]` của horizon H bằng `preprocess_windows` như SAT thuần.
+3. Giao với vùng: operation i chỉ được bắt đầu trong `[S_i − left_i, S_i + right_i]` (`restrict_windows`), rồi lan truyền lại tới điểm bất động.
+4. Mã hoá và giải bằng `SATEncoder` + Kissat như cũ. Máy và thứ tự vẫn tự do.
+
+**Ý nghĩa của câu trả lời:**
+
+- `SAT` cho một lịch khả thi, tức là cận trên mới đúng với toàn bài toán.
+- `UNSAT` chỉ đúng *trong vùng*. Nó **không** được dùng để nâng cận dưới, trừ khi vùng không cắt bớt gì so với cửa sổ đầy đủ của H.
+
+### 8.2. Chọn vùng (`LnsSearch`)
+
+| Kiểu | Phần được xếp lại tự do | Phần còn lại |
+| :--- | :--- | :--- |
+| `all` | Không có | Mọi operation dời tối đa ±delta (khoảng một lần thời gian gia công trung bình) |
+| `jobs` | Vài job chọn ngẫu nhiên (ban đầu 1–4 job) | Dời tối đa 0,6 lần delta gốc |
+| `span` | Các operation trong một đoạn thời gian ngẫu nhiên (ban đầu 8–30% Cmax), chỉ trong đoạn đó | Dời tối đa 0,6 lần delta gốc |
+
+`all` hạ Cmax nhanh nhất. `jobs` và `span` đổi được cấu trúc của lịch, nên thoát được chỗ mà `all` đã kẹt. Một nửa số lần thử dùng `all`; khi `all` đã thất bại với mức giảm 1 thì chỉ dùng hai kiểu kia cho tới khi có lịch mới.
+
+Mỗi luồng tự học hai đại lượng cho từng kiểu:
+
+- **Mức giảm đòi hỏi** (UB − H): thành công thì gấp đôi, thất bại thì chia đôi.
+- **Độ rộng vùng:** vùng rỗng thì nới, hết giờ hoặc giải chậm thì thu lại.
+
+Bước lớn hơn 1 chỉ được nửa giới hạn thời gian, vì nếu làm được thì thường ra ngay.
+
+### 8.3. Phối hợp luồng
+
+- `--lns-threads L`: L luồng cuối chạy LNS, các luồng còn lại giải horizon đầy đủ như SAT thuần, nhờ vậy vẫn **chứng minh được tối ưu**. Mặc định `0` = SAT thuần, không đổi so với trước.
+- Khi một luồng tìm được lịch tốt hơn, mọi luồng LNS chuyển sang lịch đó.
+- `--init-schedule FILE.json`: xuất phát từ một lịch có sẵn (định dạng của `checker.py`). Chương trình kiểm tính khả thi trước khi dùng. Không có tuỳ chọn này thì các luồng LNS giải như SAT thuần cho tới khi có lịch đầu tiên.
+- `--lns-time SEC`: giới hạn mỗi bài toán con (mặc định 10 giây). `--seed S`: seed cho Kissat và cho việc chọn vùng.
+- Trong log, dòng `LNS-SAT` là lịch mới do LNS tìm được; dòng `[LNS]` cuối log tổng kết số lần thử theo từng kiểu vùng.
+
+`run_experiments.py --lns-threads L` tự lấy lịch của `greedy2.py` làm lịch xuất phát, dùng `--mode hybrid` cho các luồng chứng minh, và ghi vào thư mục log riêng (hậu tố `_lnsL`).
