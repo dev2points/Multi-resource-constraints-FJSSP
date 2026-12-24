@@ -1,0 +1,5 @@
+instance,lb,cmax,optimal,gap_pct,iters,elapsed_s,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,293.00,343,false,17.06,524,1801.00,ACCEPTED,293,352,345,0
+lcbrtu_3,297.00,379,false,27.61,477,1799.55,ACCEPTED,297,411,405,0
+lcbrtu_5,276.00,349,false,26.45,451,1802.62,ACCEPTED,276,359,356,0
+lcbrtu_8,256.00,379,false,48.05,529,1799.49,ACCEPTED,256,406,390,0

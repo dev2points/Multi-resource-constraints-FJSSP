@@ -9,7 +9,7 @@ Tài liệu này tổng hợp toàn bộ kiến trúc, tiền xử lý, biến q
 | Tệp | Vai trò |
 | :--- | :--- |
 | [instance.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/instance.hpp) | Parser `.fjs`, scale số thực → nguyên, lọc `tools`/`utilities`, chuẩn hoá GCD, tiền xử lý cửa sổ thời gian & tồn kho, tính `LB`, xuất JSON lịch nguyên tử. |
-| [sat_encoder.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/sat_encoder.hpp) | Toàn bộ bộ mã hoá SAT (order encoding, ladder AMO/EXACTLYONE, sequential counter, totalizer 1 chiều, memoized BDD cho PB) và hàm giải mã nghiệm `decode()`. |
+| [sat_encoder.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/sat_encoder.hpp) | Toàn bộ bộ mã hoá SAT (order encoding, biến phụ gộp theo job, mệnh đề phủ, PBLib cho ràng buộc đếm và PB) và hàm giải mã nghiệm `decode()` (mục 3). |
 | [kissat_solver.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/kissat_solver.hpp) | Wrapper RAII tối giản cho C API của Kissat (`libkissat.a`), bật `quiet=1`, hỗ trợ `add`, `solve`, `val`, `terminate`, `reserve`, `version`. |
 | [bound_manager.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/bound_manager.hpp) | Bộ quản lý khoảng `[LB, UB - 1]` thread-safe, 5 chiến lược chia bound, theo dõi `in_flight`, ghi log `ASSIGN`/`SAT`/`UNSAT`/`ABORT`. |
 | [lns.hpp](lns.hpp) | SAT-LNS: thu hẹp cửa sổ quanh một lịch, chọn vùng lân cận, đọc và kiểm tra lịch JSON ban đầu (mục 8). |
@@ -64,48 +64,66 @@ flowchart LR
 
 ---
 
-## 3. Biến quyết định & các ràng buộc SAT ([sat_encoder.hpp](file:///home/ap/Research/Multi-resource-constraints-FJSSP/multi_process/sat_encoder.hpp))
+## 3. Biến quyết định & các ràng buộc SAT ([sat_encoder.hpp](sat_encoder.hpp))
 
-### 3.1. Các nhóm biến quyết định
+### 3.1. Biến
 
-Tất cả literal hằng được biểu diễn bằng `kFalse = 0` và `kTrue = INT_MAX` để rút gọn mệnh đề ngay khi mã hoá (`add_clause`, `add_clause_vec`).
+Literal hằng là `kFalse = 0` và `kTrue = INT_MAX`, được rút gọn ngay khi thêm mệnh đề. `x_lit(i, t)` và `xf_lit(i, t)` trả hằng khi t nằm ngoài cửa sổ, nên không có biến thừa.
 
-| Biến | Chỉ số | Ý nghĩa |
-| :--- | :--- | :--- |
-| `m(i, k)` | `(op_id, machine)` | Operation `i` chọn mode chạy trên máy `k`. |
-| `x(i, t)` | `(op_id, t ∈ [ES_i, LS_i])` | Order variable: operation `i` bắt đầu tại thời điểm `≤ t`. |
-| `s(i, t)` | `(op_id, t ∈ [ES_i, LS_i])` | Edge variable: operation `i` bắt đầu đúng tại thời điểm `t`. |
-| `xf(i, t)` | `(op_id, t ∈ [EF_i, LF_i])` | Order variable: operation `i` kết thúc tại thời điểm `≤ t`. |
-| `f(i, t)` | `(op_id, t ∈ [EF_i, LF_i])` | Edge variable: operation `i` kết thúc đúng tại thời điểm `t`. |
-| `e(i, t)` | `(op_id, t ∈ [ES_i, LF_i))` | Operation `i` đang thực thi tại khe thời gian `t` (`start ≤ t < end`). |
-| `a(i, k, t)` | `(op_id, machine, t ∈ [ES_i, LF_i))` | Operation `i` đang chạy trên máy `k` tại khe thời gian `t`. |
-| `b(i, k, t)` | `(op_id, machine, t ∈ [EF_i + (pt - p_min), LS_j))` | Operation `i` đã xong trên máy `k` và đang chờ trong buffer máy `k` tại khe `t` (trước khi operation kế tiếp `j` bắt đầu). |
-| `busy(k, t)` | `(machine, t ∈ [ema, lma))` | Có ít nhất một operation đang chạy trên máy `k` tại khe `t`. |
+| Biến | Ý nghĩa |
+| :--- | :--- |
+| `m(i, k)` | Operation i chạy trên máy k. Mode không xếp vừa cửa sổ bị loại; nếu chỉ còn một mode thì `m` là hằng đúng. |
+| `x(i, t)` | Operation i bắt đầu không muộn hơn t. |
+| `xf(j, t)` | Job j xong không muộn hơn t (chỉ cho operation cuối của job). |
+| `A(j, k, t)` | Biến phụ: job j đang gia công trên máy k tại khe t. |
+| `O(j, k, t)` | Biến phụ: job j *chiếm* máy k tại t, tức là đang gia công hoặc đã xong mà operation kế tiếp chưa bắt đầu. |
+| `T(j, r, t)` | Biến phụ: job j đang dùng tool r tại t. |
 
-Hàm `x_lit(i, t)` / `xf_lit(i, t)` tự động trả `kFalse` khi `t < ES/EF` và `kTrue` khi `t ≥ LS/LF` để không tạo biến thừa ngoài cửa sổ.
+Biến phụ gộp theo job, vì mỗi lúc một job ở nhiều nhất một chỗ. Chúng chỉ được suy ra một chiều (điều kiện → biến), đủ cho các ràng buộc dạng "nhiều nhất", và chỉ được tạo ở những thời điểm mà ràng buộc có thể bị vi phạm.
 
-### 3.2. Chi tiết encoding của từng họ ràng buộc
+### 3.2. Ràng buộc
 
-| STT | Họ ràng buộc / Hàm | Kỹ thuật SAT Encoding | Chi tiết triển khai & tối ưu |
-| :---: | :--- | :--- | :--- |
-| 1 | **Ordering** (`encode_ordering`) | **Order Encoding + Edge definition** | Cố định `x(i, LS) = true`, `xf(i, LF) = true`; tính đơn điệu `x(i, t) → x(i, t+1)` và `xf(i, t) → xf(i, t+1)`; liên kết 2 chiều `s(i, t) ↔ (x(i, t) ∧ ¬x(i, t-1))`, `f(i, t) ↔ (xf(i, t) ∧ ¬xf(i, t-1))`. |
-| 2 | **Mode Selection** (`encode_mode_selection`) | **EXACTLYONE (Ladder AMO + ALO)** | `encode_exactly_one_ladder`: 1 mệnh đề ALO (`add_clause_vec`) + **Ladder AMO** (`encode_amo_ladder`, tuyến tính `O(n)` biến phụ và `O(n)` mệnh đề; nếu `n = 2` chỉ sinh 1 mệnh đề nhị phân `¬l₀ ∨ ¬l₁`). |
-| 3 | **Start–Finish Link** (`encode_start_finish_link`) | **Direct implication clauses (Cách 2)** | Với từng mode `(i, k, pt)`: nếu `ES_i + pt > LF_i` thì cấm `¬m(i, k)`. Ngược lại phủ toàn bộ miền `[min(ES_i, EF_i - pt), max(LS_i, LF_i - pt)]` với 2 mệnh đề `m(i,k) → (x_lit(i, t) ↔ xf_lit(i, t + pt))` (không bị hở biên miền finish). |
-| 4 | **Precedence** (`encode_precedence`) | **Order Encoding (1 chiều)** | Với mỗi cung `(i, j)`: tại `t ∈ [max(ES_j, EF_i - 1), min(LS_j, LF_i)]`, thêm `x_lit(j, t) → xf_lit(i, t)`. |
-| 5 | **Transitive Closure** (`encode_transitive_closure`) | **Direct binary conflict clauses** | Với mỗi job có `L ≥ 3` và cặp `(a, b)` với `b ≥ a + 2`: dùng mảng tổng tiền tố `p_min` (`gap_s = pref[b] - pref[a]`, `gap_f = pref[b] - pref[a+1]`) để thêm mệnh đề nhị phân `¬s(ia, t) ∨ ¬x(ib, t + gap_s - 1)` và `¬f(ia, t) ∨ ¬x(ib, t + gap_f - 1)`. |
-| 6 | **Active State** (`encode_active_state`) | **1-directional implication clauses** | Với `t ∈ [ES_i, LF_i)`: `x_lit(i, t) ∧ ¬xf_lit(i, t) → e(i, t)` và `m(i, k) ∧ e(i, t) → a(i, k, t)`. Chỉ mã hoá 1 chiều để giảm kích thước CNF mà vẫn đủ cho các ràng buộc `≤`. |
-| 7 | **Machine No-Overlap** (`encode_machine_no_overlap`) | **Ladder AMO** (`encode_amo_ladder`) | Với từng máy `k` và khe `t ∈ [ema, lma)`: thu thập `{a(i, k, t)}`, nếu có `≥ 2` literal thì áp `encode_amo_ladder` (tuyến tính). |
-| 8 | **Family G — Tools Capacity** (`encode_tools`) | **Sequential Counter AtMostK** (`encode_atmost_seqcounter`) | Chỉ chạy trên các tool qua bộ lọc `active_tools`. Tại mỗi khe `t` có `|lits| > cap`: nếu `cap == 0` thì ép `¬lit`; nếu `cap == 1` thì dùng `encode_amo_ladder`; nếu `cap ≥ 2` thì dùng **Sequential Counter** (`O(n·k)` biến và mệnh đề). |
-| 9 | **Family H — Utilities Capacity** (`encode_utilities`) | **Memoized BDD cho PB (`≤`)** (`encode_pb_leq_bdd`) | Chỉ chạy trên các utility qua bộ lọc `active_utilities`. Tại mỗi khe `t ∈ [0, H)` có `sum_w > cap`: gom `{(w, a(i, k, t))}`, **chuẩn hoá GCD**, sắp xếp trọng số giảm dần, xây BDD có memoization theo `(idx, rem)` và cắt tỉa bằng tổng hậu tố `suf[i] ≤ rem`. |
-| 10 | **Family I — Machine Buffers & Blocking** (`encode_machine_buffers`) | **1-directional Totalizer** (`build_totalizer`) + **Direct binary clauses** | Biến chờ `b(i, k, t)` được mã hoá 2 luật: `m(i,k) ∧ xf_lit(i,t) ∧ ¬x_lit(j,t) → b(i,k,t)` và `x_lit(j,t) → ¬b(i,k,t)`. Với mỗi `(k, t)` có số biến chờ `> y_k`: gom `a(i,k,t) → busy(k,t)`. Nếu `y_k == 0`, dùng mệnh đề nhị phân trực tiếp `¬busy(k,t) ∨ ¬b`. Nếu `y_k ≥ 1`, xây **Totalizer 1 chiều** (`ubound = y_k + 1`) rồi cấm `¬busy(k,t) ∨ ¬out[y_k]`. |
-| 11 | **Non-renewable (`≥ 0`) & WIP Buffers (`≤ W_z`)** (`encode_non_renewable_and_wip`) | **Memoized BDD cho PB (`≤`)** (`encode_pb_leq_bdd`) | Kiểm tra khả thi tĩnh trước bằng `check_wip_feasibility()`. Tại mỗi `t ∈ [0, H]`, chuyển cả hai bất đẳng thức về dạng `∑ w·lit ≤ rhs` (dùng `x_lit(first_op, t)` / `¬xf_lit(last_op, t)` cho stock `≥ 0`, và `xf_lit(last_op, t)` / `¬x_lit(first_op, t)` cho WIP `≤ W_z`), chuẩn hoá GCD rồi mã hoá bằng **Memoized BDD**. |
+| Họ ràng buộc | Mã hoá |
+| :--- | :--- |
+| Thứ tự của `x`, `xf` | `x(i, t) → x(i, t+1)`, tương tự cho `xf` |
+| Chọn mode | Đúng một `m(i, k)` |
+| Hai operation liền kề i → j | `x(j, t + p_min) → x(i, t)`; với mode có `p > p_min` thêm `m(i,k) ∧ x(j, t + p) → x(i, t)` |
+| Xong job | `xf(t + p_min) → x(t)` và `m(i,k) → (xf(t + p) ↔ x(t))` với operation cuối |
+| Không chồng lấn | `m(i,k) ∧ x(i,t) ∧ ¬x(i, t−p) → A(j,k,t)`, tại mỗi (k, t) nhiều nhất một `A` |
+| Buffer của máy | `m(i,k) ∧ x(i,t) ∧ ¬x(succ(i), t) → O(j,k,t)`, `A → O`, và `Σ_j O(j,k,t) ≤ y_k + 1`. Khi `y_k = 0`, riêng `O` đã bao hàm không chồng lấn |
+| Tools (qua `active_tools`) | `x(i,t) ∧ ¬x(i, t−p) → T(j,r,t)`, `Σ_j T(j,r,t) ≤ cap` |
+| Utilities (qua `active_utilities`) | Một biến cho mỗi (operation, mode, t), tổng có trọng số ≤ cap |
+| Tồn kho ≥ 0 và WIP ≤ `W_z` | Tổng có trọng số trên `x(operation đầu)` và `xf(operation cuối)` tại mỗi t |
+
+**Vì sao ràng buộc buffer không cần điều kiện "máy bận".** Luật gốc là: khi máy bận, số operation đang chờ ≤ `y_k`. Khi máy bận, số job chiếm máy là 1 + số đang chờ. Khi máy rảnh, mọi job đang chờ đều đã có mặt ở khe bận gần nhất trước đó, gồm job vừa xong và nhiều nhất `y_k` job chờ. Vậy cận `y_k + 1` đúng tại mọi t.
+
+**Tổng có trọng số.** Sau khi rút gọn hằng và chuẩn hoá GCD, nếu có không quá 20 literal và không quá 400 tập phủ tối thiểu thì mỗi tập (tập tối thiểu có tổng vượt cận) cho một mệnh đề cấm, không cần biến phụ. Ngược lại dùng PBLib (`PB_ENCODER::BEST`). Các ràng buộc đếm dùng mệnh đề trực tiếp khi đủ nhỏ, còn lại dùng PBLib (`AMO_ENCODER::BEST`, `AMK_ENCODER::BEST`).
 
 ### 3.3. Giải mã nghiệm (`decode`)
 
-Khi Kissat trả về `10` (`SAT`), `decode()` quét từng operation `i`:
-- Chọn máy `k` đầu tiên có `solver_.val(m(i, k)) > 0`.
-- Chọn `t ∈ [ES_i, LS_i]` nhỏ nhất có `solver_.val(x(i, t)) > 0` làm `start`, rồi tính `end = start + pt`.
-- Trả về `{Cmax, schedule}`.
+Khi Kissat trả về `10` (`SAT`), với mỗi operation: `start` là t nhỏ nhất có `x(i, t)` đúng, máy là k có `m(i, k)` đúng, và `end = start + p`. Trả về `{Cmax, schedule}`.
+
+### 3.4. So với mã hoá trước đây
+
+Bản trước dùng thêm các biến `s`, `f`, `e`, `a`, `b`, `busy` cho từng operation và bao đóng bắc cầu. Hai bản được đo trên cùng máy (WSL Ubuntu 24.04, 12 luồng CPU), trong cùng điều kiện tải.
+
+- **Kích thước** (6 instance, H = 345): số biến giảm 3,8–6,0 lần, số mệnh đề giảm 2,7–4,1 lần.
+- **Một lần giải, 1 luồng** (6 instance đã biết tối ưu, 3 seed, tối đa 75 giây; trung bình nhân trên các cặp mà cả hai bản đều xong): UNSAT tại H\* − 1 nhanh 6,6 lần (15 cặp), SAT tại H\* nhanh 6,8 lần (17 cặp). Bốn cặp còn lại, đều ở `lcbrtu_7`, bản cũ hết giờ còn bản mới giải xong.
+- **Bài toán con SAT-LNS** (±12 quanh lịch trong `logs/hybrid_4t_1800s_lns3`, H = Cmax − 1, 2 seed): nhanh 2,5 lần. Với ±18 và 60 giây, bản cũ không xong lần nào trong 8 lần, bản mới xong 4 lần.
+
+**Thời gian chứng minh tối ưu** (giây; 4 luồng, `--mode upper`, một lượt mỗi ô):
+
+| Instance | `1` | `2` | `4` | `6` | `7` | `9` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trước | 9,5 | 33,6 | 77,1 | 10,6 | 131,9 | 8,2 |
+| Hiện tại | 2,1 | 9,8 | 16,1 | 2,4 | 62,4 | 2,1 |
+
+**Cmax của SAT-LNS sau 60 giây** (4 luồng, 3 LNS, từ greedy; seed 1 / seed 2):
+
+| Instance | `lcbrtu_0` | `lcbrtu_3` | `lcbrtu_5` | `lcbrtu_8` |
+| :--- | ---: | ---: | ---: | ---: |
+| Trước | 345 / 351 | 423 / 425 | 380 / 382 | 408 / 393 |
+| Hiện tại | 340 / 337 | 385 / 386 | 347 / 345 | 380 / 389 |
 
 ---
 
@@ -145,12 +163,23 @@ Khoảng tìm kiếm còn mở là `[lo, ub - 1]` (chứng minh tối ưu khi `l
 
 ## 5. Biên dịch & chạy thực nghiệm
 
-### Biên dịch `rcfjssp_mt` (với Kissat 4.0.5)
+### Biên dịch `rcfjssp_mt` (với Kissat 4.0.5 và PBLib, trên Linux hoặc WSL)
 
 ```bash
+# Thư viện (chỉ cần một lần; hai thư mục này được .gitignore bỏ qua)
+git clone --depth 1 --branch rel-4.0.5 https://github.com/arminbiere/kissat.git multi_process/kissat
+(cd multi_process/kissat && ./configure && make)
+git clone --depth 1 https://github.com/master-keying/pblib.git multi_process/pblib
+(cd multi_process/pblib && mkdir -p build && \
+  for f in pblib/*.cpp pblib/encoder/*.cpp; do \
+    g++ -std=c++11 -O3 -DNDEBUG -w -I. -c "$f" -o "build/$(basename "$f" .cpp).o"; done && \
+  ar rcs build/libpb.a build/*.o)
+
 g++ -std=c++17 -O3 -pthread -Wall -Wextra \
   -I multi_process -I multi_process/kissat/src \
-  multi_process/main.cpp multi_process/kissat/build/libkissat.a -lm \
+  -isystem multi_process/pblib -isystem multi_process/pblib/pblib \
+  multi_process/main.cpp multi_process/kissat/build/libkissat.a \
+  multi_process/pblib/build/libpb.a -lm \
   -o multi_process/rcfjssp_mt
 ```
 
@@ -244,18 +273,46 @@ Bước lớn hơn 1 chỉ được nửa giới hạn thời gian, vì nếu l�
 
 ### 8.4. Kết quả
 
-**Bốn instance khó.** 4 luồng (3 LNS + 1 chứng minh), 1800 giây, một lượt mỗi instance, log ở `logs/hybrid_4t_1800s_lns3`. Mọi lịch được `checker.py` chấp nhận. Cột SAT thuần lấy từ `logs/upper_4t_1800s` (cùng số luồng và thời gian, khác máy). Cột ALNS-CP là kết quả tốt nhất của 10 lượt, mỗi lượt tối đa 1000 giây, theo bài báo; lượt chạy ALNS-CP cùng điều kiện 1800 giây còn chờ (mục 7 của [IMPROVEMENTS.md](IMPROVEMENTS.md)).
+**Bốn instance khó.** 4 luồng (3 LNS + 1 chứng minh), 1800 giây, một lượt mỗi instance, mã hoá ở mục 3, log ở `logs/hybrid_4t_1800s_lns3_newenc`. Mọi lịch được `checker.py` chấp nhận. Cột SAT thuần lấy từ `logs/upper_4t_1800s` (mã hoá trước đây, cùng số luồng và thời gian, khác máy). Cột ALNS-CP trong paper là kết quả tốt nhất của 10 lượt, mỗi lượt tối đa 1000 giây, theo bài báo. Kết quả ALNS-CP tự chạy cùng điều kiện 1800 giây ở bảng kế tiếp.
 
-| Instance | SAT-LNS | SAT thuần | ALNS-CP trong paper | LB | SAT-LNS đạt mức cuối của SAT thuần sau | Lần cải thiện cuối |
-| :--- | ---: | ---: | ---: | ---: | :--- | ---: |
-| `lcbrtu_0` | **335** | 341 | 345 | 321 | 131 giây (SAT thuần: 1255 giây) | 623 giây |
-| `lcbrtu_3` | **381** | 393 | 405 | 296 | 94 giây (SAT thuần: 1695 giây) | 287 giây |
-| `lcbrtu_5` | 351 | **350** | 356 | 276 | không đạt | 545 giây |
-| `lcbrtu_8` | **364** | 387 | 390 | 256 | 160 giây (SAT thuần: 1694 giây) | 601 giây |
+| Instance | SAT-LNS | SAT thuần | ALNS-CP trong paper | LB | Gap | SAT-LNS đạt mức cuối của SAT thuần sau | Lần cải thiện cuối |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
+| `lcbrtu_0` | **335** | 341 | 345 | 321 | 4,4% | 33 giây (SAT thuần: 1255 giây) | 1778 giây |
+| `lcbrtu_3` | **372** | 393 | 405 | 336 | 10,7% | 100 giây (SAT thuần: 1695 giây) | 502 giây |
+| `lcbrtu_5` | **337** | 350 | 356 | 316 | 6,6% | 16 giây | 197 giây |
+| `lcbrtu_8` | **363** | 387 | 390 | 256 | 41,8% | 22 giây (SAT thuần: 1694 giây) | 1079 giây |
 
-Điểm yếu còn lại là kẹt khi chạy dài, xem mục 1 của [IMPROVEMENTS.md](IMPROVEMENTS.md).
+**So với ALNS-CP cùng điều kiện.** `alns_cp/alns_cp.py` với CP Optimizer, 4 workers, 1800 giây, một lượt mỗi instance (seed 42), `G = 1000000` để thuật toán không dừng sớm; log ở `alns_cp/logs/paper_4w_1r_1800s`. Cùng máy với SAT-LNS, nhưng SAT-LNS chạy trong WSL còn ALNS-CP chạy trực tiếp trên Windows. Mọi lịch được `checker.py` chấp nhận.
 
-**Sáu instance đã biết tối ưu.** Thời gian tới khi chứng minh xong, cùng máy, 4 luồng, một lượt mỗi ô:
+| Instance | SAT-LNS | ALNS-CP | Chênh lệch | LB của SAT-LNS / ALNS-CP | ALNS-CP đạt Cmax cuối sau | SAT-LNS đạt mức đó sau |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lcbrtu_0` | **335** | 343 | 8 | 321 / 293 | 633 giây | 14 giây |
+| `lcbrtu_3` | **372** | 379 | 7 | 336 / 297 | 1782 giây | 151 giây |
+| `lcbrtu_5` | **337** | 349 | 12 | 316 / 276 | 135 giây | 16 giây |
+| `lcbrtu_8` | **363** | 379 | 16 | 256 / 256 | 670 giây | 34 giây |
+| Trung bình | **351,75** | 362,5 | 10,75 | | | |
+
+- SAT-LNS tốt hơn ở cả bốn instance, Cmax trung bình thấp hơn khoảng 3%.
+- Mỗi bên mới chạy một lượt, nên chênh lệch 7–8 đơn vị ở `lcbrtu_0` và `lcbrtu_3` có thể một phần do ngẫu nhiên. Ở `lcbrtu_3`, ALNS-CP vẫn còn cải thiện ngay trước khi hết giờ.
+- Lượt ALNS-CP này cũng tốt hơn số trong paper ở cả bốn instance (343/379/349/379 so với 345/405/356/390), nhưng khác máy và khác cách chạy.
+
+**So với mã hoá trước đây** (cùng tuỳ chọn, log ở `logs/hybrid_4t_1800s_lns3`; một lượt mỗi bên và khác máy, nên chênh lệch vài đơn vị Cmax có thể do ngẫu nhiên):
+
+| Instance | Cmax trước → nay | LB trước → nay | Thời điểm đạt Cmax cuối của lượt trước (giây), trước → nay |
+| :--- | ---: | ---: | ---: |
+| `lcbrtu_0` | 335 → 335 | 321 → 321 | 623 → 1778 |
+| `lcbrtu_3` | 381 → 372 | 296 → 336 | 287 → 144 |
+| `lcbrtu_5` | 351 → 337 | 276 → 316 | 545 → 14 |
+| `lcbrtu_8` | 364 → 363 | 256 → 256 | 601 → 1042 |
+| Trung bình | 357,75 → 351,75 | | |
+
+- Cận dưới của `lcbrtu_3` và `5` do luồng chứng minh nâng: UNSAT tại H = 335 sau 252 giây và tại H = 315 sau 479 giây. Ở lượt trước, H = 315 của `lcbrtu_5` chạy 1346 giây chưa xong. Hai cận này dựa vào câu trả lời UNSAT của Kissat, không kèm chứng chỉ được kiểm độc lập.
+- Ở `lcbrtu_8`, luồng chứng minh dành gần hết 1800 giây cho riêng H = 336 mà không xong, nên cận dưới không đổi.
+- Ở `lcbrtu_0` và `8`, giai đoạn đầu nhanh hơn nhưng sau đó vẫn kẹt lâu, và tới mức cuối của lượt trước muộn hơn.
+
+Điểm yếu còn lại là kẹt khi chạy dài. Đã thử hai cách thoát kẹt nhưng không có lợi, xem mục 1 của [IMPROVEMENTS.md](IMPROVEMENTS.md).
+
+**Sáu instance đã biết tối ưu.** Thời gian tới khi chứng minh xong, cùng máy, 4 luồng, một lượt mỗi ô, đo **với mã hoá trước đây**:
 
 | Instance | `1` | `2` | `4` | `6` | `7` | `9` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

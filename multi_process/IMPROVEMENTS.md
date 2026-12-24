@@ -2,85 +2,64 @@
 
 SAT-LNS đã có trong mã (`lns.hpp`, tuỳ chọn `--lns-threads`, xem mục 8 của `REPORT.md`). Tài liệu này ghi lại những việc **chưa làm**, đủ chi tiết để làm sau mà không phải phân tích lại.
 
-**Cách đọc số đo.** Các con số lấy từ bản thử viết ngoài repo, chạy trên máy 4 nhân, so với log của bản SAT thuần trong `logs/upper_4t_1800s`. Phần lớn chỉ đo 1–3 seed. "Instance khó" là `lcbrtu_0`, `3`, `5`, `8`; sáu instance còn lại đã chứng minh được tối ưu.
+**Cách đọc số đo.** Các con số lấy từ bản thử viết ngoài repo, chạy trên máy 4 nhân, so với log của bản SAT thuần trong `logs/upper_4t_1800s`. Phần lớn chỉ đo 1–3 seed, và đo **với mã hoá cũ** (trước mục 2), trừ chỗ ghi khác. "Instance khó" là `lcbrtu_0`, `3`, `5`, `8`; sáu instance còn lại đã chứng minh được tối ưu.
 
 | Hạng | Việc | Tác dụng đo được | Công sức (ước lượng) |
 | :---: | :--- | :--- | :--- |
-| 1 | [Thoát kẹt khi SAT-LNS chạy dài](#1-thoát-kẹt-khi-sat-lns-chạy-dài) | Chưa đo. Bằng chứng: cả bốn instance khó ngừng cải thiện sau 5–10 phút của lượt 30 phút | ~50 dòng `lns.hpp`, cần thử nghiệm |
-| 2 | [Viết lại mã hoá](#2-viết-lại-mã-hoá) | Nhanh 5–6 lần khi chạy 1 luồng; bài toán con của SAT-LNS nhanh 2,5 lần | ~200 dòng `sat_encoder.hpp` |
-| 3 | [Cận dưới bằng LP năng lượng](#3-cận-dưới-bằng-lp-năng-lượng) | `lcbrtu_8`: 256 → 320; `lcbrtu_3`: 296 → 311; `lcbrtu_5`: 276 → 290 | ~70 dòng Python |
+| — | [Thoát kẹt khi SAT-LNS chạy dài](#1-thoát-kẹt-khi-sat-lns-chạy-dài) | **Đã thử hai cách, không có lợi**, đã gỡ khỏi mã | — |
+| — | [Viết lại mã hoá](#2-viết-lại-mã-hoá) | **Đã làm** | — |
+| 3 | [Cận dưới bằng LP năng lượng](#3-cận-dưới-bằng-lp-năng-lượng) | `lcbrtu_8`: 256 → 320. Ở `lcbrtu_3` và `5`, luồng chứng minh nay tự đạt cận tốt hơn LP | ~70 dòng Python |
 | 4 | [Cấu hình `unsat` cho luồng chứng minh](#4-cấu-hình-unsat-cho-luồng-chứng-minh) | Nhanh khoảng 1,3 lần | Vài dòng |
 
 Bước "giải thô để lấy lịch xuất phát" từng được xếp hạng 3 nay **không còn cần**: SAT-LNS xuất phát từ greedy đã đạt cùng mức trong cùng thời gian (xem [mục 6](#6-đã-thử-không-đáng-làm)).
 
-Ngoài ra còn [các lỗi nên sửa](#5-lỗi-nên-sửa), [các hướng đã thử và nên bỏ](#6-đã-thử-không-đáng-làm) và [lượt chạy ALNS-CP đang chờ](#7-đang-chờ-chạy-trên-máy-có-cp-optimizer).
+Ngoài ra còn [các lỗi nên sửa](#5-lỗi-nên-sửa), [các hướng đã thử và nên bỏ](#6-đã-thử-không-đáng-làm) và [lượt chạy ALNS-CP để so sánh](#7-lượt-chạy-alns-cp-để-so-sánh).
 
 ---
 
 ## 1. Thoát kẹt khi SAT-LNS chạy dài
 
-**Vì sao.** Mọi luồng LNS luôn bám lịch tốt nhất và chỉ nhận lịch tốt hơn hẳn. Khi mọi vùng giải được trong `--lns-time` quanh lịch đó đều rỗng, tìm kiếm đứng yên. Log `logs/hybrid_4t_1800s_lns3` cho thấy:
+**Vì sao.** Mọi luồng LNS luôn bám lịch tốt nhất và chỉ nhận lịch tốt hơn hẳn. Khi mọi vùng giải được trong `--lns-time` quanh lịch đó đều rỗng, tìm kiếm đứng yên. Log `logs/hybrid_4t_1800s_lns3_newenc` (mã hoá mới) cho thấy:
 
-| Instance | Lần cải thiện cuối (giây) | Cmax của lượt 1800 giây | Cmax tốt nhất từng tìm được khi thử nghiệm |
-| :--- | ---: | ---: | ---: |
-| `lcbrtu_0` | 623 | 335 | 335 |
-| `lcbrtu_3` | 287 | 381 | 378 |
-| `lcbrtu_5` | 545 | 351 | 345 |
-| `lcbrtu_8` | 601 | 364 | 364 |
+| Instance | Lần cải thiện cuối (giây) | Quãng đứng yên dài nhất (giây) | Cmax của lượt 1800 giây | Cmax lượt trước, mã hoá cũ |
+| :--- | ---: | ---: | ---: | ---: |
+| `lcbrtu_0` | 1778 | 954 | 335 | 335 |
+| `lcbrtu_3` | 502 | 1298 | 372 | 381 |
+| `lcbrtu_5` | 197 | 1603 | 337 | 351 |
+| `lcbrtu_8` | 1079 | 721 | 363 | 364 |
 
-Khoảng hai phần ba thời gian không đem lại gì. Ở `lcbrtu_5`, kết quả còn kém SAT thuần 1 đơn vị (351 so với 350). Cột cuối, lấy từ các lượt thử nối tiếp với điểm xuất phát khác, cho thấy vẫn có lịch tốt hơn.
+Mã hoá mới đi xuống nhanh hơn nhưng không hết kẹt. Khoảng 24–28% số lần thử kiểu `jobs` và `span` hết giờ (lượt trước 19–26%), có lẽ vì độ rộng vùng tự nới cho tới khi chạm `--lns-time`.
 
-**Hướng nên thử trước.** Khi một luồng không cải thiện sau một khoảng (ví dụ 60–120 giây):
+**Đã thử, không có lợi** (đo với mã hoá mới, 3 luồng LNS, 4 lượt chạy song song trên máy 6 nhân; mã đã gỡ):
 
-1. *Đá:* tìm một lịch khác trong vùng rất rộng (5–6 job tự do) với H = Cmax + 2–3%, rồi đi xuống lại từ đó. Luồng này tạm không bám lịch tốt nhất.
-2. *Chạy lại từ đầu* từ `greedy2.py` với seed khác. Một lượt đi xuống tới mức kẹt mất 5–10 phút với 3 luồng.
+- *Đá:* sau 12–60 giây không cải thiện, luồng LNS buộc một operation ngẫu nhiên dời 1–3 lần thời gian gia công trung bình, các operation khác dời tối đa ±1,5 lần, với H = Cmax + 5%, rồi đi xuống lại mà không bám lịch tốt nhất. Mỗi chuyến chỉ mất 5–25 giây nhưng gần như luôn về lại mức cũ, nhiều khi đúng lịch cũ. Hai dạng khác hỏng ngay: chỉ thả tự do 4–6 job với +2,5% thì SAT trả về gần như chính lịch cũ; buộc từ ba operation dời thì gần như luôn vô nghiệm.
+- *Kiên nhẫn:* giới hạn mỗi bài toán con tăng dần từ 10 lên 80 giây khi luồng đứng yên.
 
-Để một luồng theo lịch xấu hơn UB, `should_abort_horizon` phải bỏ qua điều kiện `H ≥ UB` cho bài toán con của luồng đó.
+Tổng Cmax của bốn instance khó, 2 seed mỗi biến thể (thấp hơn là tốt hơn):
 
-**Đã thử và không ăn thua:** đi ngang (nhận lịch khác có cùng Cmax, xếp lại tự do vài job) trong 9 phút, 1 luồng, ở `lcbrtu_5` và `8`.
+| Xuất phát, thời gian mỗi lượt | Như hiện nay | Đá | Giới hạn 40 giây | Giới hạn tăng dần | Giới hạn tăng dần + đá |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Lịch sau 100 giây, 150 giây | 2854 | 2847–2858 | | | |
+| Lịch kẹt (340/372/337/363), 240 giây | 2821 | 2823 | 2820 | | |
+| Lịch kẹt (340/372/337/363), 480 giây | 2816 | | | 2819 | 2818 |
+
+Chênh lệch giữa các biến thể nhỏ hơn chênh lệch giữa hai seed của cùng một biến thể (`lcbrtu_0`: 335 và 340). Với cỡ mẫu này chỉ loại trừ được tác dụng lớn, không loại trừ được tác dụng nhỏ.
+
+**Rút ra:**
+
+- Từ 372 ở `lcbrtu_3` và 337 ở `lcbrtu_5`, không lượt nào trong 14 lượt (tổng 80 phút × 3 luồng cho mỗi instance) tìm được lịch tốt hơn. Có thể hai mức này đã gần tối ưu, nên phần gap còn lại nên tìm ở cận dưới.
+- `lcbrtu_0` và `8` vẫn thoát kẹt được, nhưng tuỳ may rủi: `lcbrtu_8` xuống **360** (tốt nhất tới nay, lịch ở `logs/best/lcbrtu_8_360.json`) ở ba lượt, hai trong đó là bản hiện nay.
+- Chưa thử: chạy lại từ đầu với lịch greedy khác. Các lượt độc lập dừng ở mức khác nhau 1–2%, nên cách này có thể có ích khi ngân sách thời gian dài.
+
+**Đã thử với mã hoá cũ và không ăn thua:** đi ngang (nhận lịch khác có cùng Cmax, xếp lại tự do vài job) trong 9 phút, 1 luồng, ở `lcbrtu_5` và `8`.
 
 ---
 
 ## 2. Viết lại mã hoá
 
-**Vì sao.** Công thức hiện tại to gấp 3 lần mức cần thiết: ở một instance điển hình, 79,7 nghìn biến và 254 nghìn mệnh đề giảm còn 22,4 nghìn biến và 78 nghìn mệnh đề.
+**Đã làm.** Mô tả ở mục 3 của [REPORT.md](REPORT.md), số đo ở mục 3.4.
 
-**Đo được.**
-
-- Cùng H, 1 luồng, 36 cặp đo (6 instance dễ × {H\*, H\*−1} × 3 seed): UNSAT nhanh 5,4 lần, SAT nhanh 6,0 lần.
-- Thời gian chứng minh tối ưu với 4 luồng: `lcbrtu_1` 7,1 → 1,7 giây; `2` 24,6 → 5,3; `4` 59,5 → 11,8; `6` 8,6 → 2,0; `7` 96,1 → 45,5; `9` 6,8 → 1,8.
-- Bài toán con của SAT-LNS (±25): nhanh 2,5 lần.
-
-**Biến cần giữ.** `m(i,k)`; `x(i,t)` = "operation i bắt đầu không muộn hơn t"; và `xf(j,t)` = "job j xong không muộn hơn t", chỉ cho operation cuối của mỗi job. Bỏ `s`, `f`, `e`, `b`, `busy` và bao đóng bắc cầu.
-
-**Bốn bước, theo thứ tự** (tốc độ cộng dồn so với bản hiện tại):
-
-1. **Nối trực tiếp hai operation liền kề i → j (1,9 lần).**
-   - `x(j, t + p_min) → x(i, t)` với mọi t.
-   - `m(i,k) ∧ x(j, t + p) → x(i, t)` với mỗi mode có `p > p_min`.
-   - Operation cuối: `xf(t + p_min) → x(t)` và `m(i,k) → (xf(t + p) ↔ x(t))`.
-   - *Bẫy:* chỉ bỏ bao đóng bắc cầu mà không thêm vế `p_min` thì **chậm đi** (0,82 lần).
-2. **Đếm job chiếm máy thay cho `busy` + `b` (2,7 lần).** Một operation *chiếm* máy k từ lúc bắt đầu tới lúc operation kế tiếp của job bắt đầu. Khi đó ràng buộc buffer trở thành, tại mọi t và **không cần điều kiện máy bận**:
-
-   `Σ_i chiếm(i,k,t) ≤ y_k + 1`
-
-   Hai dạng tương đương: khi máy bận, vế trái là 1 + số đang chờ. Khi máy rảnh, xét khe bận gần nhất trước đó: operation vừa xong cộng với số chờ lúc ấy (≤ y_k) cho đúng cận y_k + 1.
-3. **Gộp literal theo job (5,6 lần).** Mỗi lúc một job chiếm nhiều nhất một chỗ, nên chỉ cần một biến cho mỗi (job, máy, t):
-   - `m(i,k) ∧ x(i,t) ∧ ¬x(i, t−p) → A(j,k,t)`, và tối đa một job có `A` trên máy k tại t.
-   - `m(i,k) ∧ x(i,t) ∧ ¬x(succ(i), t) → O(j,k,t)` (operation cuối dùng `¬x(i, t−p)`), `A → O`, và `Σ_j O(j,k,t) ≤ y_k + 1`.
-   - Khi `y_k = 0` chỉ cần `O`: nó đã bao hàm không chồng lấn.
-   - Tools: gộp theo job tương tự, chỉ với các tool qua `active_tools`.
-4. **Mệnh đề phủ cho tồn kho và WIP (6,1 lần).** Với mỗi kho WIP, liệt kê các tập job tối thiểu làm tồn kho âm: C đã bắt đầu tiêu thụ, U chưa sản xuất xong. Mỗi tập cho một mệnh đề tại mỗi t, không cần biến phụ:
-
-   `⋁_{c∈C} ¬x(đầu(c), t) ∨ ⋁_{u∈U} xf(u, t)`
-
-   Vượt trần `W_z` làm tương tự với P đã sản xuất xong, N chưa tiêu thụ: `⋁_{p∈P} ¬xf(p, t) ∨ ⋁_{n∈N} x(đầu(n), t)`. Liệt kê tốn 2^N nên khi N (số job liên quan tới kho) lớn hơn khoảng 20 thì giữ PBLib như hiện nay.
-
-**Phải nhớ.**
-
-- Bản thử **chưa mã hoá utilities** vì không instance nào trong `Experiment/` chạm tới. Bản chính thức phải giữ `encode_utilities`, và chỉ sinh `a(i,k,t)` khi `active_utilities` khác rỗng.
-- Mọi lời gọi PBLib, kể cả hàm dựng, phải giữ `pblib_mutex()`.
-- Kiểm chứng bằng instance ngẫu nhiên nhỏ: so mã hoá cũ và mới tại H\*−1, H\*, H\*+1, rồi so trong vùng ±0..2 quanh một lịch *vi phạm* ràng buộc. Cách thứ hai cần thiết vì trần WIP gần như không bao giờ quyết định giá trị tối ưu của instance ngẫu nhiên.
+Khi sửa tiếp mã hoá, kiểm chứng bằng instance ngẫu nhiên nhỏ: so với bản trước tại các H quanh H\*, rồi so trong vùng ±0..2 quanh một lịch *chỉ vi phạm một họ ràng buộc* (lấy bằng cách giải khi bỏ riêng họ đó). Cách thứ hai cần thiết vì trần WIP và utilities ít khi quyết định giá trị tối ưu.
 
 ---
 
@@ -101,6 +80,8 @@ Hệ số là phần gia công tối thiểu mà operation i buộc phải nằm
 | `compute_lb` | 288 | 294 | 255 | 296 | 279 | 276 | 282 | 261 | 256 | 284 |
 | LP năng lượng | 294 | 295 | 255 | 311 | 281 | 290 | 282 | 261 | 320 | 288 |
 
+**So với lượt 1800 giây dùng mã hoá mới:** luồng chứng minh đạt 336 ở `lcbrtu_3` và 316 ở `lcbrtu_5`, hơn LP; ở `lcbrtu_0` cũng vậy (321). Chỉ `lcbrtu_8` còn cần LP: luồng chứng minh kẹt ở H = 336 suốt lượt chạy và cận vẫn là 256. Nên kèm giới hạn thời gian cho mỗi H của luồng này, hết giờ thì thử H thấp hơn.
+
 Truyền qua `--lb` có sẵn. Không làm Cmax tốt hơn, chỉ siết gap. Đã kiểm: 677.476 bất đẳng thức đều đúng trên 14 lịch được chấp nhận, và cận không vượt giá trị tối ưu đã biết nào.
 
 ---
@@ -118,10 +99,8 @@ Các lỗi này chưa làm sai kết quả nào đã có.
 | Chỗ | Lỗi | Hậu quả |
 | :--- | :--- | :--- |
 | `run_experiments.py`, `run_alns_cp.py` | Không xoá JSON của lần chạy trước; `run_checker` chỉ xem file có tồn tại | Chạy lại mà không cải thiện thì `ACCEPTED` có thể thuộc về lịch cũ. Nên xoá JSON trước khi chạy và so Cmax trong JSON với `Final UB`. SAT-LNS không bị vì luôn ghi lại JSON khi bắt đầu |
-| `sat_encoder.hpp`, `add_clause_vec` | Đã đẩy literal vào Kissat rồi mới gặp `kTrue` và thoát | Để lại mệnh đề dở dang, dính vào mệnh đề sau. Hiện chưa có đường nào kích hoạt. Sửa: dò `kTrue` trước khi đẩy |
 | `run_experiments.py`, `--threads` | Mặc định 12, phần trợ giúp và tài liệu ghi 4 | Dễ chạy nhầm số luồng |
 | `greedy2.py`, `--restarts` | Phần chạy nhiều lần đã bị chú thích, tuỳ chọn không có tác dụng | Gây hiểu nhầm |
-| `REPORT.md`, mục 3 và 5 | Mô tả ladder/sequential counter/totalizer/BDD, trong khi mã dùng PBLib `BEST`; lệnh `g++` thiếu PBLib nên không liên kết được | Tài liệu sai so với mã |
 | `bound_manager.hpp`, `BoundTerminator` | Mã chết | Chỉ gây rối |
 
 ---
@@ -139,14 +118,18 @@ Các lỗi này chưa làm sai kết quả nào đã có.
 
 ---
 
-## 7. Đang chờ chạy trên máy có CP Optimizer
+## 7. Lượt chạy ALNS-CP để so sánh
 
-So sánh công bằng với SAT-LNS: bốn instance khó, 4 luồng, một lượt 1800 giây mỗi instance. Dùng Python của venv có `docplex`:
+**Đã chạy** (24/12/2026): Cmax 343/379/349/379 ở `lcbrtu_0`, `3`, `5`, `8`, so với 335/372/337/363 của SAT-LNS. Bảng đầy đủ ở mục 8.4 của [REPORT.md](REPORT.md).
+
+Cách chạy lại, cùng điều kiện với SAT-LNS: bốn instance khó, 4 luồng, một lượt 1800 giây mỗi instance. Dùng Python của venv có `docplex`:
 
 ```bash
 python3 alns_cp/run_alns_cp.py --instances lcbrtu_0 lcbrtu_3 lcbrtu_5 lcbrtu_8 --workers 4 --runs 1 --time-limit 1800 --G 1000000
 ```
 
 - `--G 1000000` để thuật toán chạy hết 1800 giây. Với mặc định 50 của paper, nó dừng sau 50 vòng không cải thiện.
-- Kết quả nằm ở `alns_cp/logs/paper_4w_1r_1800s/summary.md`. Đối chiếu với `multi_process/logs/hybrid_4t_1800s_lns3/summary.md`.
+- Trên Windows, đặt `PYTHONUTF8=1` và thêm `--execfile <đường dẫn tới cpoptimizer.exe>`.
+- Còn thiếu: mỗi bên mới có một seed. Chạy thêm vài seed (`--seed`, kèm `--output-dir` riêng để không ghi đè) thì mới kết luận chắc về chênh lệch nhỏ.
+- Kết quả nằm ở `alns_cp/logs/paper_4w_1r_1800s/summary.md`. Đối chiếu với `multi_process/logs/hybrid_4t_1800s_lns3_newenc/summary.md`.
 - Log cũ `alns_cp/logs/paper_4w_10r_1000s` **không dùng được**: `lcbrtu_0` bị dừng sau 0,9 giây, các instance khác lỗi thiếu `docplex`.

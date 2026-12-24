@@ -1,0 +1,490 @@
+# Command: C:\Users\HOME\venvs\fjssp-cp\Scripts\python.exe D:\Multi-resource-constraints-FJSSP\alns_cp\alns_cp.py D:\Multi-resource-constraints-FJSSP\Experiment\lcbrtu_3.fjs --workers 4 --time-limit 1800 --runs 1 --NE 200 --NT 25 --G 1000000 --delta 0.1 --gamma 20 --lam 0.5 --init-rho 0.2 --init-theta 10.0 --seed 42 --schedule-output D:\Multi-resource-constraints-FJSSP\alns_cp\logs\paper_4w_1r_1800s\lcbrtu_3.json --execfile D:/cpoptimizer/bin/x64_win64/cpoptimizer.exe
+# Started: 2026-12-24T19:07:52
+
+[INST] D:\Multi-resource-constraints-FJSSP\Experiment\lcbrtu_3.fjs: 15 jobs, 156 ops, 10 machines, flex=2.95, 1 tools, 3 utils, 2 wip, 8 resources
+Algorithm       : ALNS-CP (Kasapidis et al., EJOR 2025)
+Params (5.2)    : NE=200, NT=25, G=1000000, delta=0.1, gamma=20, lam=0.5
+Initial bounds  : [LB_base=139, H=5122] | workers=4 | runs=1 | limit=1800.0s/run
+[INIT] t=10.16s | status=Feasible | Cmax=408 | LB=297.00 | rho=0.20 | theta=10s
+[IT    1] t= 30.41s | MAO-II         | |C'|=  31 | |S|=12 | s= 388 | best= 388 | g= 0/1000000 | rho=0.20 | th=   9s | |RE|= 13 | |RT|= 1 | opt=0 | NEW BEST
+[IT    2] t= 39.54s | TimeWindow     | |C'|= 234 | |S|= 8 | s= 390 | best= 388 | g= 1/1000000 | rho=0.20 | th=   8s | |RE|= 21 | |RT|= 2 | opt=0 | ELITE
+[IT    3] t= 41.74s | Block          | |C'|= 244 | |S|= 6 | s= 390 | best= 388 | g= 2/1000000 | rho=0.20 | th=   9s | |RE|= 27 | |RT|= 3 | opt=1 | ELITE
+[IT    4] t= 42.18s | MachineRemoval | |C'|= 170 | |S|= 8 | s= 390 | best= 388 | g= 3/1000000 | rho=0.20 | th=  10s | |RE|= 35 | |RT|= 4 | opt=1 | ELITE
+[IT    5] t= 52.34s | MAO-I          | |C'|=  48 | |S|= 2 | s= 388 | best= 388 | g= 4/1000000 | rho=0.20 | th=   9s | |RE|= 37 | |RT|= 5 | opt=0 | ELITE
+[IT    6] t= 57.14s | TimeWindow     | |C'|= 240 | |S|= 9 | s= 388 | best= 388 | g= 5/1000000 | rho=0.20 | th=  10s | |RE|= 46 | |RT|= 6 | opt=1 | ELITE
+[IT    7] t= 67.31s | MAO-II         | |C'|=  22 | |S|= 1 | s= 388 | best= 388 | g= 6/1000000 | rho=0.20 | th=   9s | |RE|= 47 | |RT|= 7 | opt=0 | ELITE
+[IT    8] t= 70.15s | MachineRemoval | |C'|= 160 | |S|= 4 | s= 388 | best= 388 | g= 7/1000000 | rho=0.20 | th=  10s | |RE|= 51 | |RT|= 8 | opt=1 | ELITE
+[IT    9] t= 70.52s | MachineRemoval | |C'|= 172 | |S|= 2 | s= 388 | best= 388 | g= 8/1000000 | rho=0.20 | th=  11s | |RE|= 53 | |RT|= 9 | opt=1 | ELITE
+[IT   10] t= 81.71s | Block          | |C'|= 244 | |S|= 5 | s= 390 | best= 388 | g= 9/1000000 | rho=0.20 | th=  10s | |RE|= 58 | |RT|=10 | opt=0 | ELITE
+[IT   11] t= 92.05s | ORO            | |C'|=1258 | |S|= 3 | s= 388 | best= 388 | g=10/1000000 | rho=0.20 | th=   9s | |RE|= 61 | |RT|=11 | opt=0 | ELITE
+[IT   12] t=101.29s | MAO-II         | |C'|=  24 | |S|= 2 | s= 388 | best= 388 | g=11/1000000 | rho=0.20 | th=   8s | |RE|= 63 | |RT|=12 | opt=0 | ELITE
+[IT   13] t=101.76s | MachineRemoval | |C'|= 212 | |S|= 4 | s= 388 | best= 388 | g=12/1000000 | rho=0.20 | th=   9s | |RE|= 67 | |RT|=13 | opt=1 | ELITE
+[IT   14] t=106.64s | Block          | |C'|= 244 | |S|= 8 | s= 388 | best= 388 | g=13/1000000 | rho=0.20 | th=  10s | |RE|= 75 | |RT|=14 | opt=1 | ELITE
+[IT   15] t=114.00s | TimeWindow     | |C'|= 234 | |S|= 9 | s= 388 | best= 388 | g=14/1000000 | rho=0.20 | th=  11s | |RE|= 84 | |RT|=15 | opt=1 | ELITE
+[IT   16] t=136.38s | MAO-II         | |C'|=  23 | |S|= 4 | s= 386 | best= 386 | g= 0/1000000 | rho=0.20 | th=  10s | |RE|= 88 | |RT|= 1 | opt=0 | NEW BEST
+[IT   17] t=146.53s | MAO-I          | |C'|=  57 | |S|=31 | s= 417 | best= 386 | g= 1/1000000 | rho=0.20 | th=   9s | |RE|=119 | |RT|= 2 | opt=0 | ELITE
+[IT   18] t=155.75s | ORO            | |C'|= 611 | |S|= 8 | s= 408 | best= 386 | g= 2/1000000 | rho=0.20 | th=   8s | |RE|=127 | |RT|= 3 | opt=0 | ELITE
+[IT   19] t=163.88s | MachineRemoval | |C'|= 305 | |S|= 0 | s= 408 | best= 386 | g= 3/1000000 | rho=0.20 | th=   7s | |RE|=127 | |RT|= 3 | opt=0 | -
+[IT   20] t=171.04s | MAO-II         | |C'|=  15 | |S|=29 | s= 414 | best= 386 | g= 4/1000000 | rho=0.18 | th=   6s | |RE|=156 | |RT|= 4 | opt=0 | ELITE
+[IT   21] t=177.22s | MAO-II         | |C'|=  11 | |S|= 9 | s= 410 | best= 386 | g= 5/1000000 | rho=0.18 | th=   5s | |RE|=165 | |RT|= 5 | opt=0 | ELITE
+[IT   22] t=182.43s | MAO-III        | |C'|=  54 | |S|= 9 | s= 406 | best= 386 | g= 6/1000000 | rho=0.18 | th=   4s | |RE|=174 | |RT|= 6 | opt=0 | ELITE
+[IT   23] t=186.58s | TimeWindow     | |C'|= 240 | |S|= 8 | s= 400 | best= 386 | g= 7/1000000 | rho=0.18 | th=   3s | |RE|=182 | |RT|= 7 | opt=0 | ELITE
+[IT   24] t=189.80s | MAO-III        | |C'|=  44 | |S|= 3 | s= 400 | best= 386 | g= 8/1000000 | rho=0.18 | th=   2s | |RE|=185 | |RT|= 8 | opt=0 | ELITE
+[IT   25] t=191.96s | TimeWindow     | |C'|= 239 | |S|= 9 | s= 398 | best= 386 | g= 9/1000000 | rho=0.18 | th=   1s | |RE|=194 | |RT|= 9 | opt=0 | ELITE
+[IT   26] t=193.59s | TimeWindow     | |C'|= 234 | |S|= 7 | s= 396 | best= 386 | g=10/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=10 | opt=0 | ELITE
+[IT   27] t=201.50s | TimeWindow     | |C'|= 248 | |S|=14 | s= 409 | best= 386 | g=11/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | ELITE
+[IT   28] t=205.34s | MAO-I          | |C'|=  36 | |S|= 5 | s= 405 | best= 386 | g=12/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=12 | opt=0 | ELITE
+[IT   29] t=209.07s | MAO-III        | |C'|=  39 | |S|= 5 | s= 403 | best= 386 | g=13/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=13 | opt=0 | ELITE
+[IT   30] t=212.79s | MAO-I          | |C'|=  32 | |S|= 6 | s= 407 | best= 386 | g=14/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=14 | opt=0 | ELITE
+[IT   31] t=216.44s | MAO-I          | |C'|=  35 | |S|= 5 | s= 404 | best= 386 | g=15/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=15 | opt=0 | ELITE
+[IT   32] t=219.57s | MAO-I          | |C'|=  35 | |S|= 4 | s= 402 | best= 386 | g=16/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=16 | opt=0 | ELITE
+[IT   33] t=222.88s | TimeWindow     | |C'|= 250 | |S|= 4 | s= 403 | best= 386 | g=17/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=17 | opt=0 | ELITE
+[IT   34] t=224.41s | Block          | |C'|= 251 | |S|= 2 | s= 403 | best= 386 | g=18/1000000 | rho=0.18 | th=   2s | |RE|=200 | |RT|=18 | opt=1 | ELITE
+[IT   35] t=229.26s | MAO-I          | |C'|=  38 | |S|= 5 | s= 410 | best= 386 | g=19/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=19 | opt=0 | ELITE
+[IT   36] t=231.96s | MAO-I          | |C'|=  38 | |S|= 3 | s= 410 | best= 386 | g=20/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=20 | opt=0 | ELITE
+[IT   37] t=233.23s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 410 | best= 386 | g=21/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=20 | opt=0 | -
+[IT   38] t=234.93s | MachineRemoval | |C'|= 273 | |S|= 3 | s= 409 | best= 386 | g=22/1000000 | rho=0.18 | th=   2s | |RE|=200 | |RT|=21 | opt=1 | ELITE
+[IT   39] t=242.45s | Block          | |C'|= 250 | |S|=11 | s= 398 | best= 386 | g=23/1000000 | rho=0.18 | th=   1s | |RE|=200 | |RT|=22 | opt=0 | ELITE
+[IT   40] t=245.66s | TimeWindow     | |C'|= 248 | |S|= 4 | s= 398 | best= 386 | g=24/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=23 | opt=0 | ELITE
+[IT   41] t=249.13s | ORO            | |C'|= 227 | |S|= 3 | s= 398 | best= 386 | g=25/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=24 | opt=0 | ELITE
+[IT   42] t=253.47s | MachineRemoval | |C'|= 231 | |S|= 5 | s= 398 | best= 386 | g=26/1000000 | rho=0.10 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   43] t=260.74s | Block          | |C'|= 274 | |S|= 9 | s= 400 | best= 386 | g=27/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   44] t=262.10s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 400 | best= 386 | g=28/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   45] t=265.03s | ORO            | |C'|= 279 | |S|= 3 | s= 400 | best= 386 | g=29/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   46] t=268.91s | MachineRemoval | |C'|= 247 | |S|= 6 | s= 399 | best= 386 | g=30/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   47] t=272.18s | MAO-III        | |C'|=  32 | |S|= 4 | s= 399 | best= 386 | g=31/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   48] t=275.58s | ORO            | |C'|= 115 | |S|= 5 | s= 401 | best= 386 | g=32/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   49] t=281.84s | TimeWindow     | |C'|= 266 | |S|=10 | s= 409 | best= 386 | g=33/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   50] t=286.96s | TimeWindow     | |C'|= 266 | |S|= 8 | s= 413 | best= 386 | g=34/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   51] t=292.54s | TimeWindow     | |C'|= 268 | |S|= 9 | s= 412 | best= 386 | g=35/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   52] t=296.27s | MAO-I          | |C'|=  21 | |S|= 5 | s= 409 | best= 386 | g=36/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   53] t=298.52s | MAO-I          | |C'|=  19 | |S|= 2 | s= 409 | best= 386 | g=37/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   54] t=301.48s | ORO            | |C'|= 366 | |S|= 3 | s= 409 | best= 386 | g=38/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   55] t=304.32s | MAO-II         | |C'|=   4 | |S|= 3 | s= 409 | best= 386 | g=39/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   56] t=305.73s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 409 | best= 386 | g=40/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   57] t=311.51s | Block          | |C'|= 274 | |S|= 9 | s= 408 | best= 386 | g=41/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   58] t=314.44s | MAO-I          | |C'|=  19 | |S|= 3 | s= 408 | best= 386 | g=42/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   59] t=317.84s | MAO-III        | |C'|=  22 | |S|= 4 | s= 405 | best= 386 | g=43/1000000 | rho=0.10 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   60] t=320.69s | Block          | |C'|= 274 | |S|= 4 | s= 402 | best= 386 | g=44/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   61] t=323.21s | Block          | |C'|= 290 | |S|= 5 | s= 399 | best= 386 | g=45/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   62] t=328.06s | MAO-I          | |C'|=  11 | |S|= 3 | s= 399 | best= 386 | g=46/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   63] t=332.34s | ORO            | |C'|= 191 | |S|= 4 | s= 399 | best= 386 | g=47/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   64] t=334.44s | TimeWindow     | |C'|= 280 | |S|= 3 | s= 399 | best= 386 | g=48/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   65] t=337.84s | MAO-III        | |C'|=  11 | |S|= 2 | s= 399 | best= 386 | g=49/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   66] t=340.22s | TimeWindow     | |C'|= 282 | |S|= 2 | s= 400 | best= 386 | g=50/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   67] t=343.59s | MAO-II         | |C'|=   2 | |S|= 4 | s= 399 | best= 386 | g=51/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   68] t=347.95s | ORO            | |C'|= 335 | |S|= 6 | s= 399 | best= 386 | g=52/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   69] t=350.40s | ORO            | |C'|= 487 | |S|= 2 | s= 399 | best= 386 | g=53/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   70] t=352.34s | MAO-III        | |C'|=  10 | |S|= 1 | s= 412 | best= 386 | g=54/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   71] t=354.80s | ORO            | |C'|= 480 | |S|= 2 | s= 412 | best= 386 | g=55/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   72] t=359.69s | TimeWindow     | |C'|= 282 | |S|= 9 | s= 412 | best= 386 | g=56/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   73] t=364.40s | MAO-II         | |C'|=   3 | |S|= 5 | s= 404 | best= 386 | g=57/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   74] t=365.75s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 404 | best= 386 | g=58/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   75] t=368.18s | MAO-I          | |C'|=   8 | |S|= 2 | s= 404 | best= 386 | g=59/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   76] t=370.49s | MAO-II         | |C'|=   4 | |S|= 2 | s= 404 | best= 386 | g=60/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   77] t=373.45s | ORO            | |C'|= 427 | |S|= 3 | s= 404 | best= 386 | g=61/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   78] t=376.35s | TimeWindow     | |C'|= 284 | |S|= 5 | s= 402 | best= 386 | g=62/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   79] t=378.69s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 402 | best= 386 | g=63/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   80] t=383.13s | TimeWindow     | |C'|= 286 | |S|= 8 | s= 399 | best= 386 | g=64/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   81] t=386.45s | MAO-II         | |C'|=   4 | |S|= 2 | s= 399 | best= 386 | g=65/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   82] t=390.40s | TimeWindow     | |C'|= 280 | |S|= 6 | s= 398 | best= 386 | g=66/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   83] t=393.32s | ORO            | |C'|= 458 | |S|= 2 | s= 397 | best= 386 | g=67/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   84] t=399.87s | Block          | |C'|= 291 | |S|=12 | s= 397 | best= 386 | g=68/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   85] t=404.26s | Block          | |C'|= 290 | |S|= 4 | s= 398 | best= 386 | g=69/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   86] t=406.87s | ORO            | |C'|= 341 | |S|= 2 | s= 397 | best= 386 | g=70/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   87] t=409.57s | MAO-I          | |C'|=  13 | |S|= 2 | s= 397 | best= 386 | g=71/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   88] t=413.91s | TimeWindow     | |C'|= 284 | |S|= 7 | s= 397 | best= 386 | g=72/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   89] t=420.41s | TimeWindow     | |C'|= 286 | |S|= 9 | s= 399 | best= 386 | g=73/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   90] t=423.67s | MAO-I          | |C'|=  10 | |S|= 4 | s= 399 | best= 386 | g=74/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   91] t=426.15s | MAO-I          | |C'|=  13 | |S|= 2 | s= 399 | best= 386 | g=75/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   92] t=427.49s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 399 | best= 386 | g=76/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   93] t=430.43s | MAO-I          | |C'|=   8 | |S|= 3 | s= 399 | best= 386 | g=77/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   94] t=432.84s | MAO-III        | |C'|=  15 | |S|= 2 | s= 399 | best= 386 | g=78/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   95] t=435.66s | MAO-I          | |C'|=   9 | |S|= 3 | s= 399 | best= 386 | g=79/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   96] t=437.11s | TimeWindow     | |C'|= 282 | |S|= 0 | s= 399 | best= 386 | g=80/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT   97] t=439.01s | MAO-I          | |C'|=  11 | |S|= 1 | s= 399 | best= 386 | g=81/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT   98] t=442.83s | TimeWindow     | |C'|= 278 | |S|= 7 | s= 398 | best= 386 | g=82/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT   99] t=446.22s | ORO            | |C'|= 391 | |S|= 2 | s= 398 | best= 386 | g=83/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  100] t=449.14s | MAO-I          | |C'|=  11 | |S|= 3 | s= 398 | best= 386 | g=84/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  101] t=451.00s | MAO-III        | |C'|=  14 | |S|= 1 | s= 398 | best= 386 | g=85/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  102] t=454.78s | TimeWindow     | |C'|= 274 | |S|= 7 | s= 397 | best= 386 | g=86/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  103] t=459.49s | ORO            | |C'|= 280 | |S|= 5 | s= 393 | best= 386 | g=87/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  104] t=461.97s | ORO            | |C'|= 346 | |S|= 2 | s= 393 | best= 386 | g=88/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  105] t=464.42s | MAO-III        | |C'|=  14 | |S|= 2 | s= 393 | best= 386 | g=89/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  106] t=468.39s | Block          | |C'|= 290 | |S|= 5 | s= 394 | best= 386 | g=90/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  107] t=471.72s | MAO-II         | |C'|=   5 | |S|= 4 | s= 394 | best= 386 | g=91/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  108] t=475.22s | MAO-II         | |C'|=   6 | |S|= 4 | s= 393 | best= 386 | g=92/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  109] t=478.14s | MAO-I          | |C'|=  10 | |S|= 3 | s= 393 | best= 386 | g=93/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  110] t=480.01s | MachineRemoval | |C'|= 305 | |S|= 1 | s= 406 | best= 386 | g=94/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  111] t=482.39s | MAO-I          | |C'|=  12 | |S|= 2 | s= 406 | best= 386 | g=95/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  112] t=484.72s | MAO-III        | |C'|=  16 | |S|= 2 | s= 406 | best= 386 | g=96/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  113] t=488.73s | Block          | |C'|= 291 | |S|= 7 | s= 406 | best= 386 | g=97/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  114] t=493.15s | ORO            | |C'|= 318 | |S|= 4 | s= 398 | best= 386 | g=98/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  115] t=496.12s | ORO            | |C'|= 270 | |S|= 3 | s= 398 | best= 386 | g=99/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  116] t=500.08s | MAO-I          | |C'|=  13 | |S|= 5 | s= 398 | best= 386 | g=100/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  117] t=502.52s | MAO-II         | |C'|=   5 | |S|= 2 | s= 398 | best= 386 | g=101/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  118] t=504.91s | ORO            | |C'|= 263 | |S|= 2 | s= 398 | best= 386 | g=102/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  119] t=507.24s | MAO-III        | |C'|=  13 | |S|= 2 | s= 398 | best= 386 | g=103/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  120] t=510.89s | TimeWindow     | |C'|= 284 | |S|= 6 | s= 398 | best= 386 | g=104/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  121] t=514.70s | MAO-II         | |C'|=   3 | |S|= 3 | s= 397 | best= 386 | g=105/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  122] t=517.61s | Block          | |C'|= 290 | |S|= 5 | s= 397 | best= 386 | g=106/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  123] t=519.98s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 397 | best= 386 | g=107/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  124] t=522.50s | ORO            | |C'|= 393 | |S|= 2 | s= 397 | best= 386 | g=108/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  125] t=525.04s | TimeWindow     | |C'|= 288 | |S|= 4 | s= 397 | best= 386 | g=109/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  126] t=529.39s | ORO            | |C'|= 372 | |S|= 4 | s= 397 | best= 386 | g=110/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  127] t=531.69s | MAO-I          | |C'|=  10 | |S|= 2 | s= 397 | best= 386 | g=111/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  128] t=534.61s | MAO-II         | |C'|=   3 | |S|= 3 | s= 397 | best= 386 | g=112/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  129] t=538.30s | Block          | |C'|= 290 | |S|= 7 | s= 397 | best= 386 | g=113/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  130] t=541.64s | TimeWindow     | |C'|= 284 | |S|= 5 | s= 397 | best= 386 | g=114/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  131] t=547.54s | MAO-III        | |C'|=  16 | |S|= 5 | s= 396 | best= 386 | g=115/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  132] t=552.35s | Block          | |C'|= 290 | |S|= 8 | s= 396 | best= 386 | g=116/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  133] t=558.17s | TimeWindow     | |C'|= 278 | |S|= 5 | s= 397 | best= 386 | g=117/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  134] t=561.99s | MAO-III        | |C'|=  14 | |S|= 3 | s= 396 | best= 386 | g=118/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  135] t=565.04s | MachineRemoval | |C'|= 231 | |S|= 5 | s= 396 | best= 386 | g=119/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  136] t=569.28s | MAO-I          | |C'|=  14 | |S|= 4 | s= 396 | best= 386 | g=120/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  137] t=575.89s | TimeWindow     | |C'|= 278 | |S|=13 | s= 396 | best= 386 | g=121/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  138] t=579.97s | Block          | |C'|= 290 | |S|= 7 | s= 396 | best= 386 | g=122/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  139] t=585.68s | MAO-II         | |C'|=   3 | |S|= 5 | s= 396 | best= 386 | g=123/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  140] t=589.56s | MAO-I          | |C'|=  10 | |S|= 3 | s= 396 | best= 386 | g=124/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  141] t=592.92s | ORO            | |C'|= 528 | |S|= 4 | s= 396 | best= 386 | g=125/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  142] t=597.48s | TimeWindow     | |C'|= 280 | |S|= 8 | s= 396 | best= 386 | g=126/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  143] t=601.07s | MAO-I          | |C'|=  13 | |S|= 2 | s= 396 | best= 386 | g=127/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  144] t=604.07s | MAO-III        | |C'|=  13 | |S|= 3 | s= 396 | best= 386 | g=128/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  145] t=607.13s | MAO-II         | |C'|=   5 | |S|= 3 | s= 396 | best= 386 | g=129/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  146] t=612.38s | TimeWindow     | |C'|= 284 | |S|= 8 | s= 397 | best= 386 | g=130/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  147] t=613.61s | TimeWindow     | |C'|= 284 | |S|= 1 | s= 397 | best= 386 | g=131/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  148] t=618.40s | MAO-I          | |C'|=  12 | |S|= 4 | s= 397 | best= 386 | g=132/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  149] t=621.88s | ORO            | |C'|= 508 | |S|= 3 | s= 397 | best= 386 | g=133/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  150] t=625.21s | MAO-III        | |C'|=  18 | |S|= 3 | s= 397 | best= 386 | g=134/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  151] t=628.17s | ORO            | |C'|= 532 | |S|= 2 | s= 397 | best= 386 | g=135/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  152] t=629.56s | Block          | |C'|= 290 | |S|= 0 | s= 397 | best= 386 | g=136/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  153] t=632.86s | MAO-I          | |C'|=  13 | |S|= 3 | s= 397 | best= 386 | g=137/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  154] t=636.00s | MAO-I          | |C'|=  11 | |S|= 4 | s= 397 | best= 386 | g=138/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  155] t=639.63s | MAO-I          | |C'|=   6 | |S|= 5 | s= 397 | best= 386 | g=139/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  156] t=640.97s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 397 | best= 386 | g=140/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  157] t=644.28s | MAO-III        | |C'|=  16 | |S|= 3 | s= 397 | best= 386 | g=141/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  158] t=647.01s | ORO            | |C'|= 436 | |S|= 2 | s= 397 | best= 386 | g=142/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  159] t=649.73s | MAO-II         | |C'|=   3 | |S|= 3 | s= 397 | best= 386 | g=143/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  160] t=650.89s | MachineRemoval | |C'|= 249 | |S|= 1 | s= 397 | best= 386 | g=144/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  161] t=654.55s | ORO            | |C'|= 669 | |S|= 3 | s= 397 | best= 386 | g=145/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  162] t=657.29s | MAO-I          | |C'|=  11 | |S|= 3 | s= 397 | best= 386 | g=146/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  163] t=660.53s | MAO-I          | |C'|=  10 | |S|= 4 | s= 397 | best= 386 | g=147/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  164] t=663.28s | MAO-III        | |C'|=  21 | |S|= 3 | s= 397 | best= 386 | g=148/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  165] t=666.67s | MAO-I          | |C'|=  10 | |S|= 4 | s= 397 | best= 386 | g=149/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  166] t=670.56s | Block          | |C'|= 290 | |S|= 7 | s= 397 | best= 386 | g=150/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  167] t=674.91s | ORO            | |C'|= 646 | |S|= 4 | s= 397 | best= 386 | g=151/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  168] t=676.78s | MAO-I          | |C'|=  12 | |S|= 1 | s= 397 | best= 386 | g=152/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  169] t=679.14s | MAO-III        | |C'|=  16 | |S|= 2 | s= 397 | best= 386 | g=153/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  170] t=680.53s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 397 | best= 386 | g=154/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  171] t=682.90s | MAO-III        | |C'|=  12 | |S|= 2 | s= 397 | best= 386 | g=155/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  172] t=685.36s | TimeWindow     | |C'|= 284 | |S|= 4 | s= 397 | best= 386 | g=156/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  173] t=689.45s | ORO            | |C'|= 583 | |S|= 3 | s= 397 | best= 386 | g=157/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  174] t=692.24s | MAO-I          | |C'|=  16 | |S|= 3 | s= 397 | best= 386 | g=158/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  175] t=694.07s | MAO-I          | |C'|=  11 | |S|= 1 | s= 397 | best= 386 | g=159/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  176] t=696.78s | MAO-III        | |C'|=  14 | |S|= 3 | s= 397 | best= 386 | g=160/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  177] t=699.18s | MAO-III        | |C'|=  15 | |S|= 2 | s= 397 | best= 386 | g=161/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  178] t=701.17s | MAO-I          | |C'|=  13 | |S|= 1 | s= 397 | best= 386 | g=162/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  179] t=704.02s | Block          | |C'|= 290 | |S|= 3 | s= 409 | best= 386 | g=163/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  180] t=706.91s | MAO-I          | |C'|=  14 | |S|= 3 | s= 408 | best= 386 | g=164/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  181] t=709.80s | MAO-III        | |C'|=  23 | |S|= 3 | s= 408 | best= 386 | g=165/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  182] t=712.71s | MAO-III        | |C'|=  16 | |S|= 3 | s= 408 | best= 386 | g=166/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  183] t=715.12s | ORO            | |C'|= 676 | |S|= 2 | s= 408 | best= 386 | g=167/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  184] t=717.49s | MachineRemoval | |C'|= 305 | |S|= 1 | s= 422 | best= 386 | g=168/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  185] t=719.96s | MAO-II         | |C'|=   6 | |S|= 2 | s= 422 | best= 386 | g=169/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  186] t=722.16s | TimeWindow     | |C'|= 283 | |S|= 3 | s= 408 | best= 386 | g=170/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  187] t=725.56s | Block          | |C'|= 290 | |S|= 5 | s= 408 | best= 386 | g=171/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  188] t=731.90s | MAO-II         | |C'|=   3 | |S|= 6 | s= 402 | best= 386 | g=172/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  189] t=735.75s | MAO-I          | |C'|=  11 | |S|= 3 | s= 401 | best= 386 | g=173/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  190] t=738.76s | ORO            | |C'|= 449 | |S|= 3 | s= 401 | best= 386 | g=174/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  191] t=740.83s | MAO-II         | |C'|=   4 | |S|= 1 | s= 401 | best= 386 | g=175/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  192] t=743.33s | TimeWindow     | |C'|= 282 | |S|= 2 | s= 400 | best= 386 | g=176/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  193] t=746.21s | MAO-I          | |C'|=  11 | |S|= 3 | s= 400 | best= 386 | g=177/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  194] t=748.28s | Block          | |C'|= 290 | |S|= 1 | s= 421 | best= 386 | g=178/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  195] t=751.73s | ORO            | |C'|= 435 | |S|= 4 | s= 400 | best= 386 | g=179/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  196] t=753.10s | TimeWindow     | |C'|= 280 | |S|= 0 | s= 400 | best= 386 | g=180/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  197] t=754.97s | TimeWindow     | |C'|= 282 | |S|= 1 | s= 400 | best= 386 | g=181/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  198] t=758.39s | ORO            | |C'|= 671 | |S|= 4 | s= 400 | best= 386 | g=182/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  199] t=760.74s | MAO-I          | |C'|=  14 | |S|= 2 | s= 400 | best= 386 | g=183/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  200] t=763.61s | ORO            | |C'|= 629 | |S|= 3 | s= 400 | best= 386 | g=184/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  201] t=765.97s | MAO-I          | |C'|=  15 | |S|= 2 | s= 400 | best= 386 | g=185/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  202] t=767.35s | TimeWindow     | |C'|= 286 | |S|= 0 | s= 400 | best= 386 | g=186/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  203] t=770.34s | ORO            | |C'|= 684 | |S|= 3 | s= 400 | best= 386 | g=187/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  204] t=771.74s | Block          | |C'|= 290 | |S|= 0 | s= 400 | best= 386 | g=188/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  205] t=774.20s | TimeWindow     | |C'|= 286 | |S|= 4 | s= 398 | best= 386 | g=189/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  206] t=778.23s | MAO-III        | |C'|=  14 | |S|= 3 | s= 398 | best= 386 | g=190/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  207] t=779.61s | TimeWindow     | |C'|= 282 | |S|= 0 | s= 398 | best= 386 | g=191/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  208] t=782.56s | ORO            | |C'|= 556 | |S|= 3 | s= 398 | best= 386 | g=192/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  209] t=783.95s | Block          | |C'|= 290 | |S|= 0 | s= 398 | best= 386 | g=193/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  210] t=785.26s | TimeWindow     | |C'|= 282 | |S|= 1 | s= 397 | best= 386 | g=194/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  211] t=791.08s | TimeWindow     | |C'|= 280 | |S|= 7 | s= 398 | best= 386 | g=195/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  212] t=793.54s | ORO            | |C'|= 379 | |S|= 2 | s= 398 | best= 386 | g=196/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  213] t=795.91s | MAO-I          | |C'|=   9 | |S|= 2 | s= 398 | best= 386 | g=197/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  214] t=801.11s | Block          | |C'|= 290 | |S|= 9 | s= 397 | best= 386 | g=198/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  215] t=805.19s | Block          | |C'|= 290 | |S|= 9 | s= 397 | best= 386 | g=199/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  216] t=810.00s | ORO            | |C'|= 596 | |S|= 5 | s= 394 | best= 386 | g=200/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  217] t=810.91s | Block          | |C'|= 290 | |S|= 1 | s= 393 | best= 386 | g=201/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  218] t=811.95s | MachineRemoval | |C'|= 269 | |S|= 1 | s= 393 | best= 386 | g=202/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  219] t=816.37s | ORO            | |C'|= 457 | |S|= 2 | s= 392 | best= 386 | g=203/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  220] t=820.18s | MAO-III        | |C'|=  17 | |S|= 3 | s= 392 | best= 386 | g=204/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  221] t=826.12s | Block          | |C'|= 290 | |S|= 9 | s= 393 | best= 386 | g=205/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  222] t=829.35s | ORO            | |C'|= 635 | |S|= 4 | s= 393 | best= 386 | g=206/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  223] t=832.17s | TimeWindow     | |C'|= 282 | |S|= 5 | s= 393 | best= 386 | g=207/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  224] t=836.50s | MAO-III        | |C'|=  18 | |S|= 4 | s= 392 | best= 386 | g=208/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  225] t=839.01s | MAO-III        | |C'|=  11 | |S|= 2 | s= 392 | best= 386 | g=209/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  226] t=842.33s | ORO            | |C'|= 382 | |S|= 4 | s= 391 | best= 386 | g=210/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  227] t=844.60s | MAO-II         | |C'|=   5 | |S|= 2 | s= 391 | best= 386 | g=211/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  228] t=846.54s | MAO-III        | |C'|=  14 | |S|= 1 | s= 397 | best= 386 | g=212/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  229] t=851.82s | TimeWindow     | |C'|= 276 | |S|= 8 | s= 400 | best= 386 | g=213/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  230] t=855.58s | MAO-III        | |C'|=  17 | |S|= 5 | s= 396 | best= 386 | g=214/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  231] t=858.35s | MAO-II         | |C'|=   5 | |S|= 3 | s= 396 | best= 386 | g=215/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  232] t=860.79s | MAO-III        | |C'|=  22 | |S|= 2 | s= 396 | best= 386 | g=216/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  233] t=863.29s | ORO            | |C'|= 688 | |S|= 2 | s= 396 | best= 386 | g=217/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  234] t=867.66s | TimeWindow     | |C'|= 282 | |S|= 9 | s= 395 | best= 386 | g=218/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  235] t=873.41s | TimeWindow     | |C'|= 280 | |S|=12 | s= 394 | best= 386 | g=219/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  236] t=878.44s | ORO            | |C'|= 592 | |S|= 3 | s= 393 | best= 386 | g=220/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  237] t=883.64s | Block          | |C'|= 290 | |S|= 6 | s= 395 | best= 386 | g=221/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  238] t=886.64s | TimeWindow     | |C'|= 280 | |S|= 5 | s= 394 | best= 386 | g=222/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  239] t=889.67s | MAO-I          | |C'|=  10 | |S|= 1 | s= 394 | best= 386 | g=223/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  240] t=894.28s | Block          | |C'|= 290 | |S|= 7 | s= 397 | best= 386 | g=224/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  241] t=897.11s | MAO-III        | |C'|=  21 | |S|= 3 | s= 396 | best= 386 | g=225/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  242] t=898.01s | MachineRemoval | |C'|= 251 | |S|= 1 | s= 395 | best= 386 | g=226/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  243] t=901.10s | MachineRemoval | |C'|= 231 | |S|= 5 | s= 395 | best= 386 | g=227/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  244] t=906.91s | ORO            | |C'|= 393 | |S|= 5 | s= 393 | best= 386 | g=228/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  245] t=910.85s | ORO            | |C'|= 530 | |S|= 3 | s= 393 | best= 386 | g=229/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  246] t=914.20s | MachineRemoval | |C'|= 239 | |S|= 6 | s= 392 | best= 386 | g=230/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  247] t=918.37s | ORO            | |C'|= 506 | |S|= 3 | s= 392 | best= 386 | g=231/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  248] t=924.84s | TimeWindow     | |C'|= 282 | |S|=12 | s= 388 | best= 386 | g=232/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  249] t=928.83s | MAO-III        | |C'|=  18 | |S|= 3 | s= 388 | best= 386 | g=233/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  250] t=931.87s | MAO-III        | |C'|=  18 | |S|= 3 | s= 388 | best= 386 | g=234/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  251] t=934.71s | MAO-I          | |C'|=  11 | |S|= 3 | s= 388 | best= 386 | g=235/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  252] t=939.35s | TimeWindow     | |C'|= 286 | |S|= 8 | s= 387 | best= 386 | g=236/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  253] t=943.71s | MAO-II         | |C'|=   3 | |S|= 4 | s= 387 | best= 386 | g=237/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  254] t=947.52s | ORO            | |C'|= 656 | |S|= 5 | s= 387 | best= 386 | g=238/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  255] t=948.65s | TimeWindow     | |C'|= 280 | |S|= 1 | s= 387 | best= 386 | g=239/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  256] t=952.53s | MAO-III        | |C'|=  10 | |S|= 3 | s= 387 | best= 386 | g=240/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  257] t=956.01s | MAO-III        | |C'|=  14 | |S|= 4 | s= 387 | best= 386 | g=241/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  258] t=959.52s | MAO-I          | |C'|=  15 | |S|= 4 | s= 387 | best= 386 | g=242/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  259] t=961.43s | Block          | |C'|= 290 | |S|= 1 | s= 435 | best= 386 | g=243/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  260] t=962.83s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 435 | best= 386 | g=244/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  261] t=969.98s | TimeWindow     | |C'|= 278 | |S|=11 | s= 429 | best= 386 | g=245/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  262] t=971.82s | MachineRemoval | |C'|= 305 | |S|= 1 | s= 443 | best= 386 | g=246/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  263] t=976.58s | MAO-II         | |C'|=   2 | |S|= 7 | s= 434 | best= 386 | g=247/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  264] t=980.46s | Block          | |C'|= 291 | |S|= 6 | s= 432 | best= 386 | g=248/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  265] t=985.55s | Block          | |C'|= 291 | |S|= 8 | s= 431 | best= 386 | g=249/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  266] t=990.14s | MachineRemoval | |C'|= 250 | |S|= 5 | s= 431 | best= 386 | g=250/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  267] t=997.31s | MAO-II         | |C'|=   4 | |S|= 9 | s= 412 | best= 386 | g=251/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  268] t=1003.19s | ORO            | |C'|= 476 | |S|= 8 | s= 402 | best= 386 | g=252/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  269] t=1005.64s | ORO            | |C'|= 487 | |S|= 2 | s= 402 | best= 386 | g=253/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  270] t=1008.89s | MAO-I          | |C'|=  12 | |S|= 4 | s= 402 | best= 386 | g=254/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  271] t=1016.02s | TimeWindow     | |C'|= 282 | |S|=12 | s= 403 | best= 386 | g=255/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  272] t=1018.55s | MachineRemoval | |C'|= 229 | |S|= 3 | s= 403 | best= 386 | g=256/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  273] t=1022.20s | TimeWindow     | |C'|= 284 | |S|= 6 | s= 402 | best= 386 | g=257/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  274] t=1026.07s | MAO-I          | |C'|=   8 | |S|= 1 | s= 398 | best= 386 | g=258/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  275] t=1030.09s | ORO            | |C'|= 570 | |S|= 3 | s= 398 | best= 386 | g=259/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  276] t=1034.40s | TimeWindow     | |C'|= 280 | |S|= 8 | s= 398 | best= 386 | g=260/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  277] t=1043.68s | TimeWindow     | |C'|= 282 | |S|=15 | s= 398 | best= 386 | g=261/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  278] t=1047.96s | TimeWindow     | |C'|= 282 | |S|= 7 | s= 394 | best= 386 | g=262/1000000 | rho=0.05 | th=   4s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  279] t=1055.36s | MAO-III        | |C'|=  13 | |S|= 6 | s= 392 | best= 386 | g=263/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  280] t=1056.94s | MachineRemoval | |C'|= 231 | |S|= 3 | s= 390 | best= 386 | g=264/1000000 | rho=0.05 | th=   4s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  281] t=1063.89s | MAO-I          | |C'|=  13 | |S|= 5 | s= 388 | best= 386 | g=265/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  282] t=1069.88s | TimeWindow     | |C'|= 280 | |S|= 5 | s= 399 | best= 386 | g=266/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  283] t=1074.89s | TimeWindow     | |C'|= 278 | |S|= 8 | s= 399 | best= 386 | g=267/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  284] t=1084.76s | MAO-III        | |C'|=  17 | |S|=13 | s= 396 | best= 386 | g=268/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  285] t=1088.66s | MAO-III        | |C'|=  17 | |S|= 5 | s= 392 | best= 386 | g=269/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  286] t=1090.53s | MAO-I          | |C'|=  14 | |S|= 1 | s= 392 | best= 386 | g=270/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  287] t=1093.49s | ORO            | |C'|= 427 | |S|= 3 | s= 392 | best= 386 | g=271/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  288] t=1098.28s | TimeWindow     | |C'|= 284 | |S|= 9 | s= 392 | best= 386 | g=272/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  289] t=1101.88s | Block          | |C'|= 290 | |S|= 6 | s= 390 | best= 386 | g=273/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  290] t=1107.65s | MAO-I          | |C'|=  13 | |S|= 5 | s= 387 | best= 386 | g=274/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  291] t=1114.23s | MAO-III        | |C'|=  15 | |S|= 3 | s= 384 | best= 384 | g= 0/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 1 | opt=0 | NEW BEST
+[IT  292] t=1115.58s | MachineRemoval | |C'|= 271 | |S|= 2 | s= 384 | best= 384 | g= 1/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 2 | opt=1 | ELITE
+[IT  293] t=1119.16s | MAO-III        | |C'|=  16 | |S|= 3 | s= 384 | best= 384 | g= 2/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 3 | opt=0 | ELITE
+[IT  294] t=1121.98s | MAO-III        | |C'|=   8 | |S|= 3 | s= 384 | best= 384 | g= 3/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | ELITE
+[IT  295] t=1125.45s | MAO-III        | |C'|=  15 | |S|= 5 | s= 384 | best= 384 | g= 4/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 5 | opt=0 | ELITE
+[IT  296] t=1128.17s | MAO-II         | |C'|=   5 | |S|= 3 | s= 384 | best= 384 | g= 5/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 6 | opt=0 | ELITE
+[IT  297] t=1130.31s | MAO-II         | |C'|=   3 | |S|= 2 | s= 384 | best= 384 | g= 6/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 7 | opt=0 | ELITE
+[IT  298] t=1133.15s | TimeWindow     | |C'|= 282 | |S|= 5 | s= 384 | best= 384 | g= 7/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 8 | opt=1 | ELITE
+[IT  299] t=1136.74s | MAO-III        | |C'|=  16 | |S|= 3 | s= 384 | best= 384 | g= 8/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 9 | opt=0 | ELITE
+[IT  300] t=1138.97s | MAO-I          | |C'|=  10 | |S|= 2 | s= 384 | best= 384 | g= 9/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=10 | opt=0 | ELITE
+[IT  301] t=1141.84s | Block          | |C'|= 290 | |S|= 4 | s= 386 | best= 384 | g=10/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | ELITE
+[IT  302] t=1144.17s | MAO-I          | |C'|=   9 | |S|= 2 | s= 386 | best= 384 | g=11/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=12 | opt=0 | ELITE
+[IT  303] t=1146.84s | MAO-I          | |C'|=  10 | |S|= 3 | s= 386 | best= 384 | g=12/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=13 | opt=0 | ELITE
+[IT  304] t=1149.71s | MAO-III        | |C'|=  20 | |S|= 3 | s= 386 | best= 384 | g=13/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=14 | opt=0 | ELITE
+[IT  305] t=1156.70s | MachineRemoval | |C'|= 247 | |S|=12 | s= 384 | best= 384 | g=14/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=15 | opt=1 | ELITE
+[IT  306] t=1162.76s | TimeWindow     | |C'|= 286 | |S|=10 | s= 384 | best= 384 | g=15/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=16 | opt=1 | ELITE
+[IT  307] t=1166.32s | TimeWindow     | |C'|= 280 | |S|= 6 | s= 384 | best= 384 | g=16/1000000 | rho=0.05 | th=   4s | |RE|=200 | |RT|=17 | opt=1 | ELITE
+[IT  308] t=1172.69s | MAO-III        | |C'|=  18 | |S|= 4 | s= 384 | best= 384 | g=17/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=18 | opt=0 | ELITE
+[IT  309] t=1181.17s | Block          | |C'|= 290 | |S|=11 | s= 386 | best= 384 | g=18/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=19 | opt=0 | ELITE
+[IT  310] t=1184.98s | MAO-III        | |C'|=   9 | |S|= 3 | s= 384 | best= 384 | g=19/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=20 | opt=0 | ELITE
+[IT  311] t=1189.76s | Block          | |C'|= 290 | |S|= 7 | s= 387 | best= 384 | g=20/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=21 | opt=0 | ELITE
+[IT  312] t=1192.12s | MAO-I          | |C'|=   8 | |S|= 2 | s= 387 | best= 384 | g=21/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=22 | opt=0 | ELITE
+[IT  313] t=1195.34s | Block          | |C'|= 290 | |S|= 3 | s= 407 | best= 384 | g=22/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=23 | opt=0 | ELITE
+[IT  314] t=1198.38s | ORO            | |C'|= 800 | |S|= 3 | s= 406 | best= 384 | g=23/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=24 | opt=0 | ELITE
+[IT  315] t=1202.41s | MAO-I          | |C'|=   9 | |S|= 4 | s= 405 | best= 384 | g=24/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  316] t=1205.46s | ORO            | |C'|= 570 | |S|= 4 | s= 401 | best= 384 | g=25/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  317] t=1209.37s | Block          | |C'|= 290 | |S|= 5 | s= 402 | best= 384 | g=26/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  318] t=1215.73s | TimeWindow     | |C'|= 284 | |S|=11 | s= 396 | best= 384 | g=27/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  319] t=1220.22s | ORO            | |C'|= 388 | |S|= 4 | s= 394 | best= 384 | g=28/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  320] t=1222.32s | ORO            | |C'|= 549 | |S|= 1 | s= 394 | best= 384 | g=29/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  321] t=1225.41s | MachineRemoval | |C'|= 235 | |S|= 5 | s= 394 | best= 384 | g=30/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  322] t=1228.82s | Block          | |C'|= 290 | |S|= 6 | s= 394 | best= 384 | g=31/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  323] t=1233.25s | TimeWindow     | |C'|= 280 | |S|= 8 | s= 390 | best= 384 | g=32/1000000 | rho=0.05 | th=   4s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  324] t=1239.13s | ORO            | |C'|= 695 | |S|= 3 | s= 389 | best= 384 | g=33/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  325] t=1245.35s | MAO-II         | |C'|=   5 | |S|= 5 | s= 389 | best= 384 | g=34/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  326] t=1248.80s | ORO            | |C'|= 541 | |S|= 2 | s= 389 | best= 384 | g=35/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  327] t=1253.82s | TimeWindow     | |C'|= 280 | |S|= 7 | s= 390 | best= 384 | g=36/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  328] t=1258.37s | TimeWindow     | |C'|= 276 | |S|= 8 | s= 390 | best= 384 | g=37/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  329] t=1261.79s | MAO-III        | |C'|=  16 | |S|= 2 | s= 390 | best= 384 | g=38/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  330] t=1264.61s | MAO-III        | |C'|=  17 | |S|= 3 | s= 390 | best= 384 | g=39/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  331] t=1268.84s | MAO-I          | |C'|=  13 | |S|= 6 | s= 389 | best= 384 | g=40/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  332] t=1271.20s | MAO-II         | |C'|=   4 | |S|= 2 | s= 389 | best= 384 | g=41/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  333] t=1274.45s | MAO-II         | |C'|=   3 | |S|= 4 | s= 389 | best= 384 | g=42/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  334] t=1276.45s | MAO-II         | |C'|=   4 | |S|= 1 | s= 389 | best= 384 | g=43/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  335] t=1280.42s | MAO-III        | |C'|=  15 | |S|= 5 | s= 389 | best= 384 | g=44/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  336] t=1284.35s | Block          | |C'|= 290 | |S|= 5 | s= 391 | best= 384 | g=45/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  337] t=1287.84s | MAO-III        | |C'|=  15 | |S|= 4 | s= 391 | best= 384 | g=46/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  338] t=1290.28s | MAO-II         | |C'|=   2 | |S|= 2 | s= 391 | best= 384 | g=47/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  339] t=1293.71s | MAO-I          | |C'|=   9 | |S|= 4 | s= 391 | best= 384 | g=48/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  340] t=1296.13s | MAO-III        | |C'|=  20 | |S|= 2 | s= 391 | best= 384 | g=49/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  341] t=1298.69s | ORO            | |C'|= 419 | |S|= 2 | s= 391 | best= 384 | g=50/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  342] t=1303.41s | TimeWindow     | |C'|= 278 | |S|= 8 | s= 389 | best= 384 | g=51/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  343] t=1305.87s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 389 | best= 384 | g=52/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  344] t=1310.10s | MAO-II         | |C'|=   3 | |S|= 6 | s= 389 | best= 384 | g=53/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  345] t=1314.39s | TimeWindow     | |C'|= 284 | |S|= 8 | s= 389 | best= 384 | g=54/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  346] t=1317.82s | ORO            | |C'|= 672 | |S|= 2 | s= 389 | best= 384 | g=55/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  347] t=1321.22s | MachineRemoval | |C'|= 249 | |S|= 6 | s= 388 | best= 384 | g=56/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  348] t=1324.63s | MAO-III        | |C'|=  14 | |S|= 2 | s= 388 | best= 384 | g=57/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  349] t=1328.04s | ORO            | |C'|= 700 | |S|= 4 | s= 388 | best= 384 | g=58/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  350] t=1330.45s | MAO-III        | |C'|=  10 | |S|= 2 | s= 388 | best= 384 | g=59/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  351] t=1333.92s | MAO-III        | |C'|=  17 | |S|= 4 | s= 388 | best= 384 | g=60/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  352] t=1335.14s | TimeWindow     | |C'|= 284 | |S|= 1 | s= 388 | best= 384 | g=61/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  353] t=1340.51s | MAO-I          | |C'|=   6 | |S|= 5 | s= 388 | best= 384 | g=62/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  354] t=1341.96s | TimeWindow     | |C'|= 282 | |S|= 1 | s= 388 | best= 384 | g=63/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  355] t=1345.24s | ORO            | |C'|= 491 | |S|= 1 | s= 388 | best= 384 | g=64/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  356] t=1351.45s | TimeWindow     | |C'|= 276 | |S|=11 | s= 388 | best= 384 | g=65/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  357] t=1355.80s | MAO-II         | |C'|=   3 | |S|= 4 | s= 384 | best= 384 | g=66/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  358] t=1358.57s | MAO-III        | |C'|=  18 | |S|= 3 | s= 384 | best= 384 | g=67/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  359] t=1361.61s | Block          | |C'|= 290 | |S|= 6 | s= 384 | best= 384 | g=68/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  360] t=1368.50s | MAO-III        | |C'|=  14 | |S|= 5 | s= 383 | best= 383 | g= 0/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 1 | opt=0 | NEW BEST
+[IT  361] t=1371.04s | MachineRemoval | |C'|= 235 | |S|= 3 | s= 386 | best= 383 | g= 1/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 2 | opt=0 | ELITE
+[IT  362] t=1374.73s | MAO-III        | |C'|=  19 | |S|= 5 | s= 383 | best= 383 | g= 2/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 3 | opt=0 | ELITE
+[IT  363] t=1381.10s | MachineRemoval | |C'|= 235 | |S|=10 | s= 384 | best= 383 | g= 3/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | ELITE
+[IT  364] t=1383.44s | MAO-I          | |C'|=  11 | |S|= 2 | s= 384 | best= 383 | g= 4/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 5 | opt=0 | ELITE
+[IT  365] t=1385.62s | MAO-II         | |C'|=   4 | |S|= 2 | s= 384 | best= 383 | g= 5/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 6 | opt=0 | ELITE
+[IT  366] t=1388.53s | MachineRemoval | |C'|= 269 | |S|= 6 | s= 384 | best= 383 | g= 6/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 7 | opt=1 | ELITE
+[IT  367] t=1392.17s | MAO-III        | |C'|=  17 | |S|= 4 | s= 383 | best= 383 | g= 7/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 8 | opt=0 | ELITE
+[IT  368] t=1395.24s | MAO-III        | |C'|=  16 | |S|= 4 | s= 383 | best= 383 | g= 8/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 9 | opt=0 | ELITE
+[IT  369] t=1397.59s | MAO-III        | |C'|=  19 | |S|= 2 | s= 383 | best= 383 | g= 9/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=10 | opt=0 | ELITE
+[IT  370] t=1403.27s | Block          | |C'|= 290 | |S|= 8 | s= 384 | best= 383 | g=10/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | ELITE
+[IT  371] t=1407.95s | Block          | |C'|= 290 | |S|= 9 | s= 384 | best= 383 | g=11/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=12 | opt=1 | ELITE
+[IT  372] t=1411.75s | MAO-I          | |C'|=  14 | |S|= 3 | s= 384 | best= 383 | g=12/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=13 | opt=0 | ELITE
+[IT  373] t=1414.95s | MAO-I          | |C'|=  11 | |S|= 4 | s= 384 | best= 383 | g=13/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=14 | opt=0 | ELITE
+[IT  374] t=1419.04s | MAO-III        | |C'|=  19 | |S|= 6 | s= 383 | best= 383 | g=14/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=15 | opt=0 | ELITE
+[IT  375] t=1424.25s | Block          | |C'|= 290 | |S|= 9 | s= 384 | best= 383 | g=15/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=16 | opt=0 | ELITE
+[IT  376] t=1427.01s | ORO            | |C'|= 726 | |S|= 3 | s= 384 | best= 383 | g=16/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=17 | opt=0 | ELITE
+[IT  377] t=1429.89s | MAO-I          | |C'|=   9 | |S|= 3 | s= 384 | best= 383 | g=17/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=18 | opt=0 | ELITE
+[IT  378] t=1432.70s | ORO            | |C'|= 784 | |S|= 3 | s= 384 | best= 383 | g=18/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=19 | opt=0 | ELITE
+[IT  379] t=1435.04s | MAO-I          | |C'|=  16 | |S|= 2 | s= 384 | best= 383 | g=19/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=20 | opt=0 | ELITE
+[IT  380] t=1437.53s | ORO            | |C'|= 542 | |S|= 2 | s= 384 | best= 383 | g=20/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=21 | opt=0 | ELITE
+[IT  381] t=1442.93s | TimeWindow     | |C'|= 280 | |S|= 9 | s= 384 | best= 383 | g=21/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=22 | opt=1 | ELITE
+[IT  382] t=1448.81s | TimeWindow     | |C'|= 282 | |S|=10 | s= 384 | best= 383 | g=22/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=23 | opt=1 | ELITE
+[IT  383] t=1453.65s | MAO-I          | |C'|=  13 | |S|= 3 | s= 384 | best= 383 | g=23/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=24 | opt=0 | ELITE
+[IT  384] t=1460.51s | MAO-III        | |C'|=  19 | |S|= 6 | s= 381 | best= 381 | g= 0/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 1 | opt=0 | NEW BEST
+[IT  385] t=1463.83s | MAO-I          | |C'|=  16 | |S|= 4 | s= 381 | best= 381 | g= 1/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 2 | opt=0 | ELITE
+[IT  386] t=1468.09s | ORO            | |C'|= 774 | |S|= 6 | s= 402 | best= 381 | g= 2/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 3 | opt=0 | ELITE
+[IT  387] t=1471.74s | ORO            | |C'|= 550 | |S|= 5 | s= 396 | best= 381 | g= 3/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | ELITE
+[IT  388] t=1472.85s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 396 | best= 381 | g= 4/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | -
+[IT  389] t=1475.83s | MAO-II         | |C'|=   7 | |S|= 4 | s= 396 | best= 381 | g= 5/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 5 | opt=0 | ELITE
+[IT  390] t=1482.22s | TimeWindow     | |C'|= 276 | |S|=13 | s= 396 | best= 381 | g= 6/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 6 | opt=1 | ELITE
+[IT  391] t=1485.75s | Block          | |C'|= 290 | |S|= 7 | s= 390 | best= 381 | g= 7/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|= 7 | opt=1 | ELITE
+[IT  392] t=1490.81s | MAO-I          | |C'|=  12 | |S|= 4 | s= 389 | best= 381 | g= 8/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 8 | opt=0 | ELITE
+[IT  393] t=1493.65s | ORO            | |C'|= 510 | |S|= 1 | s= 389 | best= 381 | g= 9/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 9 | opt=0 | ELITE
+[IT  394] t=1497.51s | TimeWindow     | |C'|= 284 | |S|= 7 | s= 388 | best= 381 | g=10/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=10 | opt=1 | ELITE
+[IT  395] t=1500.73s | TimeWindow     | |C'|= 280 | |S|= 6 | s= 388 | best= 381 | g=11/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=11 | opt=1 | ELITE
+[IT  396] t=1503.89s | TimeWindow     | |C'|= 278 | |S|= 0 | s= 388 | best= 381 | g=12/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=11 | opt=0 | -
+[IT  397] t=1506.19s | Block          | |C'|= 290 | |S|= 0 | s= 388 | best= 381 | g=13/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | -
+[IT  398] t=1507.49s | TimeWindow     | |C'|= 282 | |S|= 0 | s= 388 | best= 381 | g=14/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | -
+[IT  399] t=1516.58s | MachineRemoval | |C'|= 229 | |S|=17 | s= 394 | best= 381 | g=15/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=12 | opt=0 | ELITE
+[IT  400] t=1519.60s | Block          | |C'|= 291 | |S|= 6 | s= 394 | best= 381 | g=16/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=13 | opt=1 | ELITE
+[IT  401] t=1522.43s | ORO            | |C'|= 731 | |S|= 2 | s= 386 | best= 381 | g=17/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=14 | opt=0 | ELITE
+[IT  402] t=1526.18s | ORO            | |C'|= 541 | |S|= 5 | s= 386 | best= 381 | g=18/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=15 | opt=0 | ELITE
+[IT  403] t=1527.48s | TimeWindow     | |C'|= 280 | |S|= 0 | s= 386 | best= 381 | g=19/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=15 | opt=0 | -
+[IT  404] t=1529.77s | ORO            | |C'|= 639 | |S|= 2 | s= 386 | best= 381 | g=20/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=16 | opt=0 | ELITE
+[IT  405] t=1532.06s | MAO-II         | |C'|=   4 | |S|= 2 | s= 417 | best= 381 | g=21/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=17 | opt=0 | ELITE
+[IT  406] t=1534.76s | MAO-I          | |C'|=   8 | |S|= 5 | s= 413 | best= 381 | g=22/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=18 | opt=0 | ELITE
+[IT  407] t=1539.25s | TimeWindow     | |C'|= 280 | |S|= 7 | s= 415 | best= 381 | g=23/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=19 | opt=0 | ELITE
+[IT  408] t=1541.99s | ORO            | |C'|= 650 | |S|= 3 | s= 413 | best= 381 | g=24/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=20 | opt=0 | ELITE
+[IT  409] t=1546.36s | Block          | |C'|= 290 | |S|= 8 | s= 410 | best= 381 | g=25/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=21 | opt=1 | ELITE
+[IT  410] t=1551.66s | MAO-III        | |C'|=  16 | |S|= 6 | s= 395 | best= 381 | g=26/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=22 | opt=0 | ELITE
+[IT  411] t=1556.98s | Block          | |C'|= 290 | |S|= 9 | s= 391 | best= 381 | g=27/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=23 | opt=1 | ELITE
+[IT  412] t=1561.20s | TimeWindow     | |C'|= 280 | |S|= 9 | s= 389 | best= 381 | g=28/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=24 | opt=1 | ELITE
+[IT  413] t=1564.07s | MachineRemoval | |C'|= 233 | |S|= 5 | s= 389 | best= 381 | g=29/1000000 | rho=0.05 | th=   4s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  414] t=1572.51s | Block          | |C'|= 291 | |S|= 9 | s= 390 | best= 381 | g=30/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  415] t=1578.19s | MAO-II         | |C'|=   6 | |S|= 5 | s= 386 | best= 381 | g=31/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  416] t=1581.05s | Block          | |C'|= 290 | |S|= 5 | s= 386 | best= 381 | g=32/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  417] t=1584.43s | Block          | |C'|= 290 | |S|= 0 | s= 386 | best= 381 | g=33/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  418] t=1590.54s | MAO-III        | |C'|=  20 | |S|= 9 | s= 385 | best= 381 | g=34/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  419] t=1592.51s | TimeWindow     | |C'|= 286 | |S|= 3 | s= 385 | best= 381 | g=35/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  420] t=1595.32s | Block          | |C'|= 290 | |S|= 5 | s= 382 | best= 381 | g=36/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  421] t=1601.46s | Block          | |C'|= 290 | |S|= 6 | s= 384 | best= 381 | g=37/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  422] t=1605.85s | MAO-III        | |C'|=  19 | |S|= 4 | s= 384 | best= 381 | g=38/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  423] t=1608.20s | MAO-I          | |C'|=  16 | |S|= 2 | s= 384 | best= 381 | g=39/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  424] t=1610.53s | MAO-III        | |C'|=  16 | |S|= 2 | s= 384 | best= 381 | g=40/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  425] t=1615.73s | MachineRemoval | |C'|= 269 | |S|= 8 | s= 388 | best= 381 | g=41/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  426] t=1618.29s | MAO-II         | |C'|=   5 | |S|= 2 | s= 388 | best= 381 | g=42/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  427] t=1620.64s | ORO            | |C'|= 664 | |S|= 2 | s= 388 | best= 381 | g=43/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  428] t=1622.93s | MAO-III        | |C'|=  16 | |S|= 2 | s= 388 | best= 381 | g=44/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  429] t=1627.55s | MAO-I          | |C'|=  16 | |S|= 7 | s= 385 | best= 381 | g=45/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  430] t=1633.84s | Block          | |C'|= 290 | |S|=11 | s= 388 | best= 381 | g=46/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  431] t=1636.68s | MAO-III        | |C'|=  13 | |S|= 3 | s= 388 | best= 381 | g=47/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  432] t=1640.34s | MAO-II         | |C'|=   6 | |S|= 5 | s= 386 | best= 381 | g=48/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  433] t=1641.71s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 386 | best= 381 | g=49/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | -
+[IT  434] t=1645.08s | MAO-II         | |C'|=   6 | |S|= 4 | s= 386 | best= 381 | g=50/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  435] t=1647.45s | ORO            | |C'|= 648 | |S|= 2 | s= 386 | best= 381 | g=51/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  436] t=1649.79s | MAO-III        | |C'|=  16 | |S|= 2 | s= 386 | best= 381 | g=52/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  437] t=1652.66s | MAO-III        | |C'|=  14 | |S|= 3 | s= 386 | best= 381 | g=53/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  438] t=1655.11s | MAO-I          | |C'|=  12 | |S|= 2 | s= 386 | best= 381 | g=54/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  439] t=1657.86s | MAO-III        | |C'|=  16 | |S|= 3 | s= 386 | best= 381 | g=55/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  440] t=1662.91s | MachineRemoval | |C'|= 233 | |S|= 8 | s= 390 | best= 381 | g=56/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  441] t=1668.50s | Block          | |C'|= 290 | |S|=11 | s= 390 | best= 381 | g=57/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  442] t=1673.78s | TimeWindow     | |C'|= 278 | |S|=10 | s= 390 | best= 381 | g=58/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  443] t=1682.61s | MAO-I          | |C'|=  15 | |S|= 5 | s= 380 | best= 380 | g= 0/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 1 | opt=0 | NEW BEST
+[IT  444] t=1685.65s | MAO-I          | |C'|=  14 | |S|= 2 | s= 380 | best= 380 | g= 1/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 2 | opt=0 | ELITE
+[IT  445] t=1687.92s | ORO            | |C'|= 679 | |S|= 2 | s= 380 | best= 380 | g= 2/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 3 | opt=0 | ELITE
+[IT  446] t=1690.49s | MAO-I          | |C'|=  13 | |S|= 3 | s= 380 | best= 380 | g= 3/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | ELITE
+[IT  447] t=1694.05s | MAO-II         | |C'|=   3 | |S|= 5 | s= 380 | best= 380 | g= 4/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 5 | opt=0 | ELITE
+[IT  448] t=1698.05s | TimeWindow     | |C'|= 282 | |S|= 6 | s= 384 | best= 380 | g= 5/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 6 | opt=0 | ELITE
+[IT  449] t=1699.86s | ORO            | |C'|= 536 | |S|= 1 | s= 384 | best= 380 | g= 6/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 7 | opt=0 | ELITE
+[IT  450] t=1705.31s | Block          | |C'|= 290 | |S|=10 | s= 384 | best= 380 | g= 7/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 8 | opt=1 | ELITE
+[IT  451] t=1709.00s | ORO            | |C'|= 868 | |S|= 3 | s= 384 | best= 380 | g= 8/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 9 | opt=0 | ELITE
+[IT  452] t=1711.71s | MAO-I          | |C'|=  12 | |S|= 3 | s= 384 | best= 380 | g= 9/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=10 | opt=0 | ELITE
+[IT  453] t=1717.54s | Block          | |C'|= 290 | |S|=10 | s= 381 | best= 380 | g=10/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=11 | opt=0 | ELITE
+[IT  454] t=1720.02s | Block          | |C'|= 290 | |S|= 4 | s= 381 | best= 380 | g=11/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=12 | opt=1 | ELITE
+[IT  455] t=1723.54s | TimeWindow     | |C'|= 281 | |S|= 7 | s= 380 | best= 380 | g=12/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=13 | opt=1 | ELITE
+[IT  456] t=1727.78s | ORO            | |C'|= 552 | |S|= 2 | s= 380 | best= 380 | g=13/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=14 | opt=0 | ELITE
+[IT  457] t=1730.10s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 380 | best= 380 | g=14/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=14 | opt=0 | -
+[IT  458] t=1732.82s | MAO-III        | |C'|=  15 | |S|= 3 | s= 380 | best= 380 | g=15/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=15 | opt=0 | ELITE
+[IT  459] t=1735.10s | ORO            | |C'|= 809 | |S|= 2 | s= 380 | best= 380 | g=16/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=16 | opt=0 | ELITE
+[IT  460] t=1737.39s | ORO            | |C'|= 729 | |S|= 2 | s= 380 | best= 380 | g=17/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=17 | opt=0 | ELITE
+[IT  461] t=1738.71s | MachineRemoval | |C'|= 306 | |S|= 0 | s= 380 | best= 380 | g=18/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=17 | opt=0 | -
+[IT  462] t=1741.05s | ORO            | |C'|= 564 | |S|= 2 | s= 383 | best= 380 | g=19/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=18 | opt=0 | ELITE
+[IT  463] t=1743.74s | MAO-I          | |C'|=  12 | |S|= 3 | s= 380 | best= 380 | g=20/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=19 | opt=0 | ELITE
+[IT  464] t=1745.32s | Block          | |C'|= 290 | |S|= 2 | s= 380 | best= 380 | g=21/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=20 | opt=1 | ELITE
+[IT  465] t=1749.20s | ORO            | |C'|= 577 | |S|= 3 | s= 380 | best= 380 | g=22/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=21 | opt=0 | ELITE
+[IT  466] t=1752.59s | MAO-II         | |C'|=   7 | |S|= 4 | s= 380 | best= 380 | g=23/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=22 | opt=0 | ELITE
+[IT  467] t=1755.33s | MAO-III        | |C'|=  12 | |S|= 3 | s= 380 | best= 380 | g=24/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|=23 | opt=0 | ELITE
+[IT  468] t=1760.73s | TimeWindow     | |C'|= 280 | |S|=10 | s= 380 | best= 380 | g=25/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=24 | opt=1 | ELITE
+[IT  469] t=1764.30s | MachineRemoval | |C'|= 251 | |S|= 6 | s= 380 | best= 380 | g=26/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  470] t=1769.14s | MAO-II         | |C'|=   2 | |S|= 3 | s= 380 | best= 380 | g=27/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|=25 | opt=0 | ELITE
+[IT  471] t=1773.97s | TimeWindow     | |C'|= 282 | |S|= 6 | s= 380 | best= 380 | g=28/1000000 | rho=0.05 | th=   3s | |RE|=200 | |RT|=25 | opt=1 | ELITE
+[IT  472] t=1781.97s | MAO-III        | |C'|=  19 | |S|= 3 | s= 379 | best= 379 | g= 0/1000000 | rho=0.05 | th=   2s | |RE|=200 | |RT|= 1 | opt=0 | NEW BEST
+[IT  473] t=1784.55s | MAO-I          | |C'|=  10 | |S|= 1 | s= 379 | best= 379 | g= 1/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 2 | opt=0 | ELITE
+[IT  474] t=1790.24s | MachineRemoval | |C'|= 233 | |S|=10 | s= 380 | best= 379 | g= 2/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 3 | opt=0 | ELITE
+[IT  475] t=1795.31s | TimeWindow     | |C'|= 278 | |S|= 8 | s= 381 | best= 379 | g= 3/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 4 | opt=0 | ELITE
+[IT  476] t=1797.52s | MachineRemoval | |C'|= 305 | |S|= 2 | s= 388 | best= 379 | g= 4/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 5 | opt=0 | ELITE
+[IT  477] t=1799.54s | MAO-III        | |C'|=  22 | |S|= 2 | s= 388 | best= 379 | g= 5/1000000 | rho=0.05 | th=   1s | |RE|=200 | |RT|= 6 | opt=0 | ELITE
+[RESULT] Cmax=379 | LB=297.00 | OPTIMAL=false | gap=27.61% | elapsed=1799.55s
+[OUT] Saved best schedule to D:\Multi-resource-constraints-FJSSP\alns_cp\logs\paper_4w_1r_1800s\lcbrtu_3.json
+
+# Finished: 2026-12-24T19:37:52
+# Wall time: 1800.23s | Exit code: 0
