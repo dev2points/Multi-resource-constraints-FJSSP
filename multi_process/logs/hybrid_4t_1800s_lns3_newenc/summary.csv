@@ -1,0 +1,5 @@
+instance,init_lb,init_ub,final_lb,final_ub,optimal,gap_pct,elapsed_s,sat_events,unsat_events,abort_events,lns_events,checker,paper_lb,paper_cp_ub,paper_alns_ub,exit_code
+lcbrtu_0,288,554,321,335,false,4.36,1800.01,2,1,6,58,ACCEPTED,293,352,345,0
+lcbrtu_3,296,622,336,372,false,10.71,1800.06,0,1,3,99,ACCEPTED,297,411,405,0
+lcbrtu_5,276,602,316,337,false,6.65,1800.04,1,1,2,78,ACCEPTED,276,359,356,0
+lcbrtu_8,256,581,256,363,false,41.80,1800.04,0,0,2,81,ACCEPTED,256,406,390,0

@@ -35,7 +35,6 @@ struct Config {
   int seed = 0;
   int lns_threads = 0;            // số luồng chạy SAT-LNS; 0 = SAT thuần
   double lns_time = 10.0;         // giới hạn cho mỗi bài toán con LNS (giây)
-  bool transitive_closure = true;
   rcfjssp::Rules rules;
 };
 
@@ -88,18 +87,13 @@ Config parse_args(int argc, char** argv) {
       cfg.rules.machine_buffers = false;
     } else if (arg == "--no-resources") {
       cfg.rules.resources = false;
-    } else if (arg == "--no-transitive-closure") {
-      cfg.transitive_closure = false;
-    } else if (arg == "--transitive-closure") {
-      cfg.transitive_closure = true;
     } else if (arg == "--help" || arg == "-h") {
       std::cout << "Usage: rcfjssp_mt INSTANCE.fjs [--ub N] [--lb N] [--threads T]\n"
                 << "                  [--mode equidistant|bisect|upper|linear|hybrid]\n"
                 << "                  [--gap-threshold G] [--time-limit SEC]\n"
                 << "                  [--schedule-output OUT.json] [--init-schedule IN.json]\n"
                 << "                  [--seed S] [--lns-threads L] [--lns-time SEC]\n"
-                << "                  [--no-tools] [--no-utilities] [--no-machine-buffers] [--no-resources]\n"
-                << "                  [--no-transitive-closure | --transitive-closure]\n";
+                << "                  [--no-tools] [--no-utilities] [--no-machine-buffers] [--no-resources]\n";
       std::exit(0);
     } else if (!arg.empty() && arg[0] != '-' && cfg.instance_path.empty()) {
       cfg.instance_path = arg;
@@ -158,7 +152,6 @@ int main(int argc, char** argv) {
             << "Threads         : " << cfg.threads << "\n"
             << "Split mode      : " << rcfjssp::split_mode_name(cfg.mode) << "\n"
             << "Gap threshold   : " << (cfg.gap_threshold * 100.0) << "%\n"
-            << "Transitive clos.: " << (cfg.transitive_closure ? "on" : "off") << "\n"
             << "Time limit      : " << cfg.time_limit << "s\n";
   if (cfg.lns_threads > 0) {
     std::cout << "SAT-LNS         : " << cfg.lns_threads << " threads, "
@@ -247,7 +240,7 @@ int main(int argc, char** argv) {
     Outcome out;
     rcfjssp::KissatSolver solver;
     solver.set_seed(seed);
-    rcfjssp::SATEncoder enc(inst, win, cfg.rules, solver, cfg.transitive_closure);
+    rcfjssp::SATEncoder enc(inst, win, cfg.rules, solver);
     if (!enc.build()) {
       out.status = 20;
       return out;
