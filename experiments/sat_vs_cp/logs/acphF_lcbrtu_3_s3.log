@@ -1,0 +1,60 @@
+[INST] /mnt/d/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_3.fjs: 15 jobs, 156 ops, 10 machines, 1 tools, 3 utils, 2 wip, 8 resources
+Kissat version  : 4.0.5
+Initial bounds  : [296, 622]
+Threads         : 3
+Split mode      : hybrid
+Gap threshold   : 10%
+Time limit      : 180s
+SAT-LNS         : 3 threads, 10s/subproblem
+[t=0.62s] [W1] LNS-SAT H=620 -> [LB=296, UB=620] gap=109.46% decoded=620 [NEW UB] kind=Block step=2 dt=0.0s
+[t=0.63s] [W2] LNS-SAT H=614 -> [LB=296, UB=614] gap=107.43% decoded=614 [NEW UB] kind=TimeWindow step=8 dt=0.0s
+[t=0.83s] [W2] LNS-SAT H=598 -> [LB=296, UB=598] gap=102.03% decoded=598 [NEW UB] kind=TimeWindow step=16 dt=0.0s
+[t=1.02s] [W2] LNS-SAT H=596 -> [LB=296, UB=596] gap=101.35% decoded=596 [NEW UB] kind=TimeWindow step=2 dt=0.0s
+[t=1.05s] [W0] LNS-SAT H=590 -> [LB=296, UB=590] gap=99.32% decoded=590 [NEW UB] kind=TimeWindow step=8 dt=0.0s
+[t=1.23s] [W0] LNS-SAT H=574 -> [LB=296, UB=574] gap=93.92% decoded=574 [NEW UB] kind=TimeWindow step=16 dt=0.0s
+[t=1.26s] [W1] LNS-SAT H=574 -> [LB=296, UB=573] gap=93.58% decoded=573 [NEW UB] kind=TimeWindow step=16 dt=0.0s
+[t=1.45s] [W0] LNS-SAT H=566 -> [LB=296, UB=566] gap=91.22% decoded=566 [NEW UB] kind=TimeWindow step=8 dt=0.0s
+[t=1.47s] [W1] LNS-SAT H=565 -> [LB=296, UB=565] gap=90.88% decoded=565 [NEW UB] kind=TimeWindow step=8 dt=0.0s
+[t=1.69s] [W0] LNS-SAT H=562 -> [LB=296, UB=562] gap=89.86% decoded=562 [NEW UB] kind=TimeWindow step=4 dt=0.0s
+[t=1.77s] [W2] LNS-SAT H=558 -> [LB=296, UB=558] gap=88.51% decoded=558 [NEW UB] kind=MAO-III step=8 dt=0.2s
+[t=2.05s] [W0] LNS-SAT H=542 -> [LB=296, UB=538] gap=81.76% decoded=538 [NEW UB] kind=TimeWindow step=16 dt=0.0s
+[t=2.49s] [W0] LNS-SAT H=506 -> [LB=296, UB=505] gap=70.61% decoded=505 [NEW UB] kind=TimeWindow step=32 dt=0.3s
+[t=2.73s] [W2] LNS-SAT H=501 -> [LB=296, UB=501] gap=69.26% decoded=501 [NEW UB] kind=Block step=4 dt=0.0s
+[t=3.07s] [W2] LNS-SAT H=499 -> [LB=296, UB=498] gap=68.24% decoded=498 [NEW UB] kind=Block step=2 dt=0.0s
+[t=3.35s] [W0] LNS-SAT H=493 -> [LB=296, UB=493] gap=66.55% decoded=493 [NEW UB] kind=TimeWindow step=8 dt=0.0s
+[t=4.42s] [W2] LNS-SAT H=485 -> [LB=296, UB=465] gap=57.09% decoded=465 [NEW UB] kind=MAO-II step=8 dt=1.0s
+[t=5.30s] [W1] LNS-SAT H=457 -> [LB=296, UB=456] gap=54.05% decoded=456 [NEW UB] kind=Block step=8 dt=0.8s
+[t=5.61s] [W2] LNS-SAT H=449 -> [LB=296, UB=449] gap=51.69% decoded=449 [NEW UB] kind=MAO-II step=16 dt=1.2s
+[t=5.69s] [W0] LNS-SAT H=448 -> [LB=296, UB=447] gap=51.01% decoded=447 [NEW UB] kind=ORO step=8 dt=0.3s
+[t=8.64s] [W2] LNS-SAT H=439 -> [LB=296, UB=439] gap=48.31% decoded=439 [NEW UB] kind=MachineRemoval step=8 dt=0.1s
+[t=9.67s] [W1] LNS-SAT H=431 -> [LB=296, UB=431] gap=45.61% decoded=431 [NEW UB] kind=MAO-I step=8 dt=0.9s
+[t=10.56s] [W1] LNS-SAT H=430 -> [LB=296, UB=430] gap=45.27% decoded=430 [NEW UB] kind=Full step=1 dt=0.5s
+[t=10.82s] [W1] LNS-SAT H=428 -> [LB=296, UB=428] gap=44.59% decoded=428 [NEW UB] kind=Full step=2 dt=0.1s
+[t=12.81s] [W1] LNS-SAT H=420 -> [LB=296, UB=420] gap=41.89% decoded=420 [NEW UB] kind=Block step=8 dt=0.4s
+[t=15.61s] [W2] LNS-SAT H=416 -> [LB=296, UB=416] gap=40.54% decoded=416 [NEW UB] kind=Block step=4 dt=0.1s
+[t=16.03s] [W1] LNS-SAT H=412 -> [LB=296, UB=411] gap=38.85% decoded=411 [NEW UB] kind=Block step=4 dt=0.1s
+[t=16.29s] [W2] LNS-SAT H=407 -> [LB=296, UB=407] gap=37.50% decoded=407 [NEW UB] kind=Block step=4 dt=0.0s
+[t=17.19s] [W2] LNS-SAT H=406 -> [LB=296, UB=405] gap=36.82% decoded=405 [NEW UB] kind=Full step=1 dt=0.2s
+[t=18.09s] [W0] LNS-SAT H=403 -> [LB=296, UB=403] gap=36.15% decoded=403 [NEW UB] kind=MAO-II step=2 dt=0.5s
+[t=18.33s] [W2] LNS-SAT H=399 -> [LB=296, UB=399] gap=34.80% decoded=399 [NEW UB] kind=TimeWindow step=4 dt=0.1s
+[t=22.06s] [W0] LNS-SAT H=397 -> [LB=296, UB=397] gap=34.12% decoded=397 [NEW UB] kind=TimeWindow step=2 dt=0.0s
+[t=22.27s] [W0] LNS-SAT H=396 -> [LB=296, UB=396] gap=33.78% decoded=396 [NEW UB] kind=TimeWindow step=4 dt=0.0s
+[t=22.72s] [W0] LNS-SAT H=395 -> [LB=296, UB=395] gap=33.45% decoded=395 [NEW UB] kind=Full step=1 dt=0.4s
+[t=23.30s] [W0] LNS-SAT H=393 -> [LB=296, UB=393] gap=32.77% decoded=393 [NEW UB] kind=Full step=2 dt=0.5s
+[t=30.19s] [W1] LNS-SAT H=392 -> [LB=296, UB=392] gap=32.43% decoded=392 [NEW UB] kind=MAO-III step=1 dt=1.0s
+[t=57.83s] [W1] LNS-SAT H=391 -> [LB=296, UB=391] gap=32.09% decoded=391 [NEW UB] kind=TimeWindow step=1 dt=0.1s
+[t=59.50s] [W2] LNS-SAT H=390 -> [LB=296, UB=390] gap=31.76% decoded=390 [NEW UB] kind=TimeWindow step=1 dt=0.5s
+[t=59.73s] [W1] LNS-SAT H=389 -> [LB=296, UB=389] gap=31.42% decoded=389 [NEW UB] kind=Block step=1 dt=0.0s
+[t=59.95s] [W0] LNS-SAT H=388 -> [LB=296, UB=388] gap=31.08% decoded=388 [NEW UB] kind=TimeWindow step=1 dt=0.0s
+[t=75.64s] [W2] LNS-SAT H=387 -> [LB=296, UB=387] gap=30.74% decoded=387 [NEW UB] kind=Block step=1 dt=0.0s
+[t=126.59s] [W2] LNS-SAT H=386 -> [LB=296, UB=386] gap=30.41% decoded=386 [NEW UB] kind=TimeWindow step=1 dt=9.6s
+[t=153.23s] [W0] LNS-SAT H=385 -> [LB=296, UB=385] gap=30.07% decoded=385 [NEW UB] kind=Block step=1 dt=0.1s
+[t=153.46s] [W1] LNS-SAT H=384 -> [LB=296, UB=384] gap=29.73% decoded=384 [NEW UB] kind=TimeWindow step=1 dt=0.1s
+[t=170.46s] [W2] LNS-SAT H=382 -> [LB=296, UB=382] gap=29.05% decoded=382 [NEW UB] kind=TimeWindow step=2 dt=3.0s
+[t=178.77s] [W2] LNS-SAT H=380 -> [LB=296, UB=380] gap=28.38% decoded=380 [NEW UB] kind=TimeWindow step=2 dt=2.2s
+[t=178.96s] [W2] LNS-SAT H=379 -> [LB=296, UB=379] gap=28.04% decoded=379 [NEW UB] kind=TimeWindow step=4 dt=0.1s
+[LNS] all: 0 tried, 0 improved, 0 unsat, 0 timeout | jobs: 0 tried, 0 improved, 0 unsat, 0 timeout | span: 0 tried, 0 improved, 0 unsat, 0 timeout
+[ALNS] rho=0.12 theta=18 solver_share=1.01053 | TimeWindow: 30 tried, 13 improved, 13 unsat, 4 timeout | Block: 29 tried, 10 improved, 17 unsat, 2 timeout | MachineRemoval: 19 tried, 1 improved, 18 unsat, 0 timeout | MAO-I: 14 tried, 1 improved, 0 unsat, 13 timeout | MAO-II: 11 tried, 2 improved, 0 unsat, 9 timeout | MAO-III: 15 tried, 2 improved, 0 unsat, 13 timeout | ORO: 7 tried, 1 improved, 0 unsat, 6 timeout
+[RESULT] Cmax=379 | LB=296 | OPTIMAL=false | gap=28.0405% | elapsed=180.018s
+[OUT] Saved best schedule to /mnt/d/Multi-resource-constraints-FJSSP/experiments/sat_vs_cp/logs/acphF_lcbrtu_3_s3.json
+ACCEPTED

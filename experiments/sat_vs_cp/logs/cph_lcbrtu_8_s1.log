@@ -1,0 +1,46 @@
+[INST] /mnt/d/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_8.fjs: 15 jobs, 146 ops, 6 machines, 3 tools, 1 utils, 2 wip, 8 resources
+Kissat version  : 4.0.5
+Initial bounds  : [256, 581]
+Threads         : 3
+Split mode      : hybrid
+Gap threshold   : 10%
+Time limit      : 180s
+SAT-LNS         : 3 threads, 10s/subproblem
+[t=0.83s] [W0] LNS-SAT H=571 -> [LB=256, UB=571] gap=123.05% decoded=571 [NEW UB] kind=all size=10 dt=0.8s
+[t=0.90s] [W2] LNS-SAT H=569 -> [LB=256, UB=569] gap=122.27% decoded=569 [NEW UB] kind=all size=12 dt=0.9s
+[t=1.03s] [W0] LNS-SAT H=561 -> [LB=256, UB=561] gap=119.14% decoded=561 [NEW UB] kind=all size=10 dt=0.2s
+[t=1.10s] [W2] LNS-SAT H=557 -> [LB=256, UB=557] gap=117.58% decoded=557 [NEW UB] kind=all size=12 dt=0.2s
+[t=1.22s] [W0] LNS-SAT H=556 -> [LB=256, UB=556] gap=117.19% decoded=556 [NEW UB] kind=span size=144 dt=0.2s
+[t=1.33s] [W1] LNS-SAT H=553 -> [LB=256, UB=553] gap=116.02% decoded=553 [NEW UB] kind=span size=152 dt=0.2s
+[t=1.41s] [W0] LNS-SAT H=546 -> [LB=256, UB=546] gap=113.28% decoded=546 [NEW UB] kind=all size=10 dt=0.2s
+[t=1.60s] [W0] LNS-SAT H=536 -> [LB=256, UB=536] gap=109.38% decoded=536 [NEW UB] kind=all size=10 dt=0.2s
+[t=1.81s] [W2] LNS-SAT H=530 -> [LB=256, UB=530] gap=107.03% decoded=530 [NEW UB] kind=span size=55 dt=0.2s
+[t=1.83s] [W1] LNS-SAT H=528 -> [LB=256, UB=528] gap=106.25% decoded=528 [NEW UB] kind=all size=8 dt=0.2s
+[t=1.85s] [W0] LNS-SAT H=526 -> [LB=256, UB=526] gap=105.47% decoded=526 [NEW UB] kind=all size=10 dt=0.2s
+[t=2.03s] [W0] LNS-SAT H=516 -> [LB=256, UB=516] gap=101.56% decoded=516 [NEW UB] kind=all size=10 dt=0.2s
+[t=2.19s] [W0] LNS-SAT H=506 -> [LB=256, UB=506] gap=97.66% decoded=506 [NEW UB] kind=all size=10 dt=0.2s
+[t=2.26s] [W2] LNS-SAT H=504 -> [LB=256, UB=504] gap=96.88% decoded=504 [NEW UB] kind=all size=12 dt=0.2s
+[t=2.39s] [W0] LNS-SAT H=496 -> [LB=256, UB=496] gap=93.75% decoded=496 [NEW UB] kind=all size=10 dt=0.2s
+[t=2.46s] [W2] LNS-SAT H=492 -> [LB=256, UB=492] gap=92.19% decoded=492 [NEW UB] kind=all size=12 dt=0.2s
+[t=2.63s] [W0] LNS-SAT H=486 -> [LB=256, UB=486] gap=89.84% decoded=486 [NEW UB] kind=all size=10 dt=0.2s
+[t=2.64s] [W2] LNS-SAT H=480 -> [LB=256, UB=480] gap=87.50% decoded=480 [NEW UB] kind=all size=12 dt=0.2s
+[t=2.84s] [W1] LNS-SAT H=472 -> [LB=256, UB=472] gap=84.38% decoded=472 [NEW UB] kind=all size=8 dt=0.1s
+[t=3.24s] [W2] LNS-SAT H=466 -> [LB=256, UB=466] gap=82.03% decoded=466 [NEW UB] kind=span size=45 dt=0.4s
+[t=3.49s] [W0] LNS-SAT H=461 -> [LB=256, UB=461] gap=80.08% decoded=461 [NEW UB] kind=all size=10 dt=0.2s
+[t=3.70s] [W1] LNS-SAT H=457 -> [LB=256, UB=457] gap=78.52% decoded=457 [NEW UB] kind=jobs size=3 dt=0.2s
+[t=3.85s] [W1] LNS-SAT H=453 -> [LB=256, UB=453] gap=76.95% decoded=453 [NEW UB] kind=span size=111 dt=0.1s
+[t=4.17s] [W2] LNS-SAT H=447 -> [LB=256, UB=445] gap=73.83% decoded=445 [NEW UB] kind=all size=12 dt=0.3s
+[t=7.04s] [W1] LNS-SAT H=444 -> [LB=256, UB=444] gap=73.44% decoded=444 [NEW UB] kind=span size=68 dt=0.2s
+[t=7.20s] [W1] LNS-SAT H=440 -> [LB=256, UB=438] gap=71.09% decoded=438 [NEW UB] kind=all size=8 dt=0.1s
+[t=7.40s] [W1] LNS-SAT H=434 -> [LB=256, UB=434] gap=69.53% decoded=434 [NEW UB] kind=jobs size=1 dt=0.2s
+[t=21.43s] [W2] LNS-SAT H=433 -> [LB=256, UB=433] gap=69.14% decoded=433 [NEW UB] kind=all size=11 dt=0.2s
+[t=132.35s] [W2] LNS-SAT H=432 -> [LB=256, UB=432] gap=68.75% decoded=432 [NEW UB] kind=span size=34 dt=2.8s
+[t=133.16s] [W0] LNS-SAT H=431 -> [LB=256, UB=431] gap=68.36% decoded=431 [NEW UB] kind=span size=83 dt=0.8s
+[t=166.97s] [W0] LNS-SAT H=430 -> [LB=256, UB=430] gap=67.97% decoded=430 [NEW UB] kind=jobs size=1 dt=6.2s
+[t=168.72s] [W0] LNS-SAT H=429 -> [LB=256, UB=429] gap=67.58% decoded=429 [NEW UB] kind=span size=64 dt=1.8s
+[t=173.93s] [W0] LNS-SAT H=428 -> [LB=256, UB=428] gap=67.19% decoded=428 [NEW UB] kind=all size=6 dt=0.6s
+[t=174.80s] [W0] LNS-SAT H=426 -> [LB=256, UB=426] gap=66.41% decoded=426 [NEW UB] kind=all size=6 dt=0.9s
+[LNS] all: 62 tried, 22 improved, 8 unsat, 11 timeout | jobs: 51 tried, 3 improved, 25 unsat, 16 timeout | span: 59 tried, 9 improved, 28 unsat, 12 timeout
+[RESULT] Cmax=426 | LB=256 | OPTIMAL=false | gap=66.4062% | elapsed=180.049s
+[OUT] Saved best schedule to /mnt/d/Multi-resource-constraints-FJSSP/experiments/sat_vs_cp/logs/cph_lcbrtu_8_s1.json
+ACCEPTED
