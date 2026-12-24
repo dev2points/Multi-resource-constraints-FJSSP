@@ -241,3 +241,25 @@ Bước lớn hơn 1 chỉ được nửa giới hạn thời gian, vì nếu l�
 - Trong log, dòng `LNS-SAT` là lịch mới do LNS tìm được; dòng `[LNS]` cuối log tổng kết số lần thử theo từng kiểu vùng.
 
 `run_experiments.py --lns-threads L` tự lấy lịch của `greedy2.py` làm lịch xuất phát, dùng `--mode hybrid` cho các luồng chứng minh, và ghi vào thư mục log riêng (hậu tố `_lnsL`).
+
+### 8.4. Kết quả
+
+**Bốn instance khó.** 4 luồng (3 LNS + 1 chứng minh), 1800 giây, một lượt mỗi instance, log ở `logs/hybrid_4t_1800s_lns3`. Mọi lịch được `checker.py` chấp nhận. Cột SAT thuần lấy từ `logs/upper_4t_1800s` (cùng số luồng và thời gian, khác máy). Cột ALNS-CP là kết quả tốt nhất của 10 lượt, mỗi lượt tối đa 1000 giây, theo bài báo; lượt chạy ALNS-CP cùng điều kiện 1800 giây còn chờ (mục 7 của [IMPROVEMENTS.md](IMPROVEMENTS.md)).
+
+| Instance | SAT-LNS | SAT thuần | ALNS-CP trong paper | LB | SAT-LNS đạt mức cuối của SAT thuần sau | Lần cải thiện cuối |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: |
+| `lcbrtu_0` | **335** | 341 | 345 | 321 | 131 giây (SAT thuần: 1255 giây) | 623 giây |
+| `lcbrtu_3` | **381** | 393 | 405 | 296 | 94 giây (SAT thuần: 1695 giây) | 287 giây |
+| `lcbrtu_5` | 351 | **350** | 356 | 276 | không đạt | 545 giây |
+| `lcbrtu_8` | **364** | 387 | 390 | 256 | 160 giây (SAT thuần: 1694 giây) | 601 giây |
+
+Điểm yếu còn lại là kẹt khi chạy dài, xem mục 1 của [IMPROVEMENTS.md](IMPROVEMENTS.md).
+
+**Sáu instance đã biết tối ưu.** Thời gian tới khi chứng minh xong, cùng máy, 4 luồng, một lượt mỗi ô:
+
+| Instance | `1` | `2` | `4` | `6` | `7` | `9` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SAT thuần (giây) | 8,2 | 26,9 | 60,8 | 9,1 | 114,6 | 7,0 |
+| SAT-LNS (giây) | 6,1 | 20,4 | 38,1 | 9,3 | 153,4 | 5,6 |
+
+`lcbrtu_7` chậm hơn vì chỉ còn một luồng làm phần chứng minh.

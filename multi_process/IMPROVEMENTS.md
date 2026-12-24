@@ -6,8 +6,8 @@ SAT-LNS đã có trong mã (`lns.hpp`, tuỳ chọn `--lns-threads`, xem mục 8
 
 | Hạng | Việc | Tác dụng đo được | Công sức (ước lượng) |
 | :---: | :--- | :--- | :--- |
-| 1 | [Viết lại mã hoá](#1-viết-lại-mã-hoá) | Nhanh 5–6 lần khi chạy 1 luồng; bài toán con của SAT-LNS nhanh 2,5 lần | ~200 dòng `sat_encoder.hpp` |
-| 2 | [Thoát kẹt khi SAT-LNS chạy dài](#2-thoát-kẹt-khi-sat-lns-chạy-dài) | Chưa đo. Bằng chứng: ở `lcbrtu_3`, 1500 giây cuối của lượt 1800 giây không cải thiện gì | ~50 dòng `lns.hpp`, cần thử nghiệm |
+| 1 | [Thoát kẹt khi SAT-LNS chạy dài](#1-thoát-kẹt-khi-sat-lns-chạy-dài) | Chưa đo. Bằng chứng: cả bốn instance khó ngừng cải thiện sau 5–10 phút của lượt 30 phút | ~50 dòng `lns.hpp`, cần thử nghiệm |
+| 2 | [Viết lại mã hoá](#2-viết-lại-mã-hoá) | Nhanh 5–6 lần khi chạy 1 luồng; bài toán con của SAT-LNS nhanh 2,5 lần | ~200 dòng `sat_encoder.hpp` |
 | 3 | [Cận dưới bằng LP năng lượng](#3-cận-dưới-bằng-lp-năng-lượng) | `lcbrtu_8`: 256 → 320; `lcbrtu_3`: 296 → 311; `lcbrtu_5`: 276 → 290 | ~70 dòng Python |
 | 4 | [Cấu hình `unsat` cho luồng chứng minh](#4-cấu-hình-unsat-cho-luồng-chứng-minh) | Nhanh khoảng 1,3 lần | Vài dòng |
 
@@ -17,7 +17,31 @@ Ngoài ra còn [các lỗi nên sửa](#5-lỗi-nên-sửa), [các hướng đã
 
 ---
 
-## 1. Viết lại mã hoá
+## 1. Thoát kẹt khi SAT-LNS chạy dài
+
+**Vì sao.** Mọi luồng LNS luôn bám lịch tốt nhất và chỉ nhận lịch tốt hơn hẳn. Khi mọi vùng giải được trong `--lns-time` quanh lịch đó đều rỗng, tìm kiếm đứng yên. Log `logs/hybrid_4t_1800s_lns3` cho thấy:
+
+| Instance | Lần cải thiện cuối (giây) | Cmax của lượt 1800 giây | Cmax tốt nhất từng tìm được khi thử nghiệm |
+| :--- | ---: | ---: | ---: |
+| `lcbrtu_0` | 623 | 335 | 335 |
+| `lcbrtu_3` | 287 | 381 | 378 |
+| `lcbrtu_5` | 545 | 351 | 345 |
+| `lcbrtu_8` | 601 | 364 | 364 |
+
+Khoảng hai phần ba thời gian không đem lại gì. Ở `lcbrtu_5`, kết quả còn kém SAT thuần 1 đơn vị (351 so với 350). Cột cuối, lấy từ các lượt thử nối tiếp với điểm xuất phát khác, cho thấy vẫn có lịch tốt hơn.
+
+**Hướng nên thử trước.** Khi một luồng không cải thiện sau một khoảng (ví dụ 60–120 giây):
+
+1. *Đá:* tìm một lịch khác trong vùng rất rộng (5–6 job tự do) với H = Cmax + 2–3%, rồi đi xuống lại từ đó. Luồng này tạm không bám lịch tốt nhất.
+2. *Chạy lại từ đầu* từ `greedy2.py` với seed khác. Một lượt đi xuống tới mức kẹt mất 5–10 phút với 3 luồng.
+
+Để một luồng theo lịch xấu hơn UB, `should_abort_horizon` phải bỏ qua điều kiện `H ≥ UB` cho bài toán con của luồng đó.
+
+**Đã thử và không ăn thua:** đi ngang (nhận lịch khác có cùng Cmax, xếp lại tự do vài job) trong 9 phút, 1 luồng, ở `lcbrtu_5` và `8`.
+
+---
+
+## 2. Viết lại mã hoá
 
 **Vì sao.** Công thức hiện tại to gấp 3 lần mức cần thiết: ở một instance điển hình, 79,7 nghìn biến và 254 nghìn mệnh đề giảm còn 22,4 nghìn biến và 78 nghìn mệnh đề.
 
@@ -57,21 +81,6 @@ Ngoài ra còn [các lỗi nên sửa](#5-lỗi-nên-sửa), [các hướng đã
 - Bản thử **chưa mã hoá utilities** vì không instance nào trong `Experiment/` chạm tới. Bản chính thức phải giữ `encode_utilities`, và chỉ sinh `a(i,k,t)` khi `active_utilities` khác rỗng.
 - Mọi lời gọi PBLib, kể cả hàm dựng, phải giữ `pblib_mutex()`.
 - Kiểm chứng bằng instance ngẫu nhiên nhỏ: so mã hoá cũ và mới tại H\*−1, H\*, H\*+1, rồi so trong vùng ±0..2 quanh một lịch *vi phạm* ràng buộc. Cách thứ hai cần thiết vì trần WIP gần như không bao giờ quyết định giá trị tối ưu của instance ngẫu nhiên.
-
----
-
-## 2. Thoát kẹt khi SAT-LNS chạy dài
-
-**Vì sao.** Mọi luồng LNS luôn bám lịch tốt nhất và chỉ nhận lịch tốt hơn hẳn. Khi mọi vùng giải được trong `--lns-time` quanh lịch đó đều rỗng, tìm kiếm đứng yên. Trong log `hybrid_4t_1800s_lns3`, lần cải thiện cuối của `lcbrtu_3` ở giây 287, của `lcbrtu_0` ở giây 623. Trong khi đó, các lượt thử khác từ điểm xuất phát khác từng đạt 378 ở `lcbrtu_3`, thấp hơn 381 của lượt này.
-
-**Hướng nên thử trước.** Khi một luồng không cải thiện sau một khoảng (ví dụ 60–120 giây):
-
-1. *Đá:* tìm một lịch khác trong vùng rất rộng (5–6 job tự do) với H = Cmax + 2–3%, rồi đi xuống lại từ đó. Luồng này tạm không bám lịch tốt nhất.
-2. *Chạy lại từ đầu* từ `greedy2.py` với seed khác. Một lượt đi xuống tới mức kẹt mất khoảng 5 phút với 3 luồng.
-
-Để một luồng theo lịch xấu hơn UB, `should_abort_horizon` phải bỏ qua điều kiện `H ≥ UB` cho bài toán con của luồng đó.
-
-**Đã thử và không ăn thua:** đi ngang (nhận lịch khác có cùng Cmax, xếp lại tự do vài job) trong 9 phút, 1 luồng, ở `lcbrtu_5` và `8`.
 
 ---
 
