@@ -1,0 +1,95 @@
+[INST] /mnt/d/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_5.fjs: 14 jobs, 143 ops, 10 machines, 5 tools, 3 utils, 2 wip, 8 resources
+Kissat version  : 4.0.5
+Initial bounds  : [276, 602]
+Threads         : 3
+Split mode      : hybrid
+Gap threshold   : 10%
+Time limit      : 180s
+SAT-LNS         : 3 threads, 10s/subproblem
+[t=0.10s] [W1] LNS-SAT H=594 -> [LB=276, UB=594] gap=115.22% decoded=594 [NEW UB] kind=all size=8 dt=0.1s
+[t=0.11s] [W0] LNS-SAT H=592 -> [LB=276, UB=592] gap=114.49% decoded=592 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.12s] [W2] LNS-SAT H=590 -> [LB=276, UB=590] gap=113.77% decoded=590 [NEW UB] kind=all size=12 dt=0.1s
+[t=0.18s] [W1] LNS-SAT H=586 -> [LB=276, UB=586] gap=112.32% decoded=586 [NEW UB] kind=all size=8 dt=0.1s
+[t=0.19s] [W0] LNS-SAT H=582 -> [LB=276, UB=582] gap=110.87% decoded=582 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.24s] [W2] LNS-SAT H=578 -> [LB=276, UB=578] gap=109.42% decoded=578 [NEW UB] kind=all size=12 dt=0.1s
+[t=0.33s] [W0] LNS-SAT H=577 -> [LB=276, UB=577] gap=109.06% decoded=577 [NEW UB] kind=span size=149 dt=0.1s
+[t=0.33s] [W1] LNS-SAT H=570 -> [LB=276, UB=570] gap=106.52% decoded=570 [NEW UB] kind=all size=8 dt=0.1s
+[t=0.43s] [W1] LNS-SAT H=562 -> [LB=276, UB=562] gap=103.62% decoded=562 [NEW UB] kind=all size=8 dt=0.1s
+[t=0.44s] [W0] LNS-SAT H=560 -> [LB=276, UB=560] gap=102.90% decoded=560 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.49s] [W1] LNS-SAT H=558 -> [LB=276, UB=558] gap=102.17% decoded=558 [NEW UB] kind=span size=110 dt=0.1s
+[t=0.53s] [W0] LNS-SAT H=550 -> [LB=276, UB=550] gap=99.28% decoded=550 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.62s] [W0] LNS-SAT H=540 -> [LB=276, UB=540] gap=95.65% decoded=540 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.70s] [W0] LNS-SAT H=530 -> [LB=276, UB=530] gap=92.03% decoded=530 [NEW UB] kind=all size=10 dt=0.1s
+[t=0.70s] [W2] LNS-SAT H=528 -> [LB=276, UB=528] gap=91.30% decoded=528 [NEW UB] kind=all size=12 dt=0.1s
+[t=0.81s] [W2] LNS-SAT H=516 -> [LB=276, UB=516] gap=86.96% decoded=516 [NEW UB] kind=all size=12 dt=0.1s
+[t=0.93s] [W2] LNS-SAT H=504 -> [LB=276, UB=504] gap=82.61% decoded=504 [NEW UB] kind=all size=12 dt=0.1s
+[t=1.12s] [W1] LNS-SAT H=500 -> [LB=276, UB=500] gap=81.16% decoded=500 [NEW UB] kind=jobs size=4 dt=0.1s
+[t=1.15s] [W2] LNS-SAT H=498 -> [LB=276, UB=498] gap=80.43% decoded=498 [NEW UB] kind=jobs size=2 dt=0.1s
+[t=1.23s] [W1] LNS-SAT H=496 -> [LB=276, UB=496] gap=79.71% decoded=496 [NEW UB] kind=span size=122 dt=0.1s
+[t=1.26s] [W0] LNS-SAT H=493 -> [LB=276, UB=493] gap=78.62% decoded=493 [NEW UB] kind=all size=10 dt=0.1s
+[t=1.26s] [W2] LNS-SAT H=492 -> [LB=276, UB=492] gap=78.26% decoded=492 [NEW UB] kind=all size=12 dt=0.1s
+[t=1.34s] [W0] LNS-SAT H=483 -> [LB=276, UB=483] gap=75.00% decoded=483 [NEW UB] kind=all size=10 dt=0.1s
+[t=1.36s] [W2] LNS-SAT H=480 -> [LB=276, UB=480] gap=73.91% decoded=480 [NEW UB] kind=all size=12 dt=0.1s
+[t=1.42s] [W0] LNS-SAT H=473 -> [LB=276, UB=473] gap=71.38% decoded=473 [NEW UB] kind=all size=10 dt=0.1s
+[t=1.50s] [W1] LNS-SAT H=469 -> [LB=276, UB=469] gap=69.93% decoded=469 [NEW UB] kind=span size=72 dt=0.1s
+[t=1.53s] [W0] LNS-SAT H=463 -> [LB=276, UB=463] gap=67.75% decoded=463 [NEW UB] kind=all size=10 dt=0.1s
+[t=1.54s] [W2] LNS-SAT H=461 -> [LB=276, UB=461] gap=67.03% decoded=461 [NEW UB] kind=all size=12 dt=0.1s
+[t=1.73s] [W1] LNS-SAT H=457 -> [LB=276, UB=457] gap=65.58% decoded=457 [NEW UB] kind=all size=8 dt=0.1s
+[t=1.84s] [W1] LNS-SAT H=455 -> [LB=276, UB=455] gap=64.86% decoded=455 [NEW UB] kind=jobs size=3 dt=0.1s
+[t=1.97s] [W0] LNS-SAT H=450 -> [LB=276, UB=450] gap=63.04% decoded=450 [NEW UB] kind=jobs size=2 dt=0.1s
+[t=2.00s] [W2] LNS-SAT H=449 -> [LB=276, UB=449] gap=62.68% decoded=449 [NEW UB] kind=all size=12 dt=0.1s
+[t=2.08s] [W0] LNS-SAT H=445 -> [LB=276, UB=445] gap=61.23% decoded=445 [NEW UB] kind=all size=10 dt=0.1s
+[t=2.09s] [W2] LNS-SAT H=437 -> [LB=276, UB=437] gap=58.33% decoded=437 [NEW UB] kind=all size=12 dt=0.1s
+[t=2.27s] [W0] LNS-SAT H=435 -> [LB=276, UB=435] gap=57.61% decoded=435 [NEW UB] kind=span size=74 dt=0.1s
+[t=2.33s] [W1] LNS-SAT H=433 -> [LB=276, UB=433] gap=56.88% decoded=433 [NEW UB] kind=all size=8 dt=0.1s
+[t=2.34s] [W0] LNS-SAT H=431 -> [LB=276, UB=431] gap=56.16% decoded=431 [NEW UB] kind=span size=99 dt=0.1s
+[t=2.74s] [W0] LNS-SAT H=426 -> [LB=276, UB=426] gap=54.35% decoded=426 [NEW UB] kind=jobs size=4 dt=0.4s
+[t=2.75s] [W2] LNS-SAT H=425 -> [LB=276, UB=425] gap=53.99% decoded=425 [NEW UB] kind=all size=12 dt=0.4s
+[t=2.87s] [W1] LNS-SAT H=424 -> [LB=276, UB=424] gap=53.62% decoded=424 [NEW UB] kind=span size=48 dt=0.1s
+[t=3.19s] [W1] LNS-SAT H=423 -> [LB=276, UB=423] gap=53.26% decoded=423 [NEW UB] kind=all size=8 dt=0.3s
+[t=3.25s] [W1] LNS-SAT H=421 -> [LB=276, UB=421] gap=52.54% decoded=421 [NEW UB] kind=span size=84 dt=0.1s
+[t=3.29s] [W0] LNS-SAT H=420 -> [LB=276, UB=420] gap=52.17% decoded=420 [NEW UB] kind=jobs size=3 dt=0.5s
+[t=3.39s] [W0] LNS-SAT H=410 -> [LB=276, UB=410] gap=48.55% decoded=410 [NEW UB] kind=all size=10 dt=0.1s
+[t=3.55s] [W2] LNS-SAT H=407 -> [LB=276, UB=407] gap=47.46% decoded=407 [NEW UB] kind=span size=101 dt=0.2s
+[t=3.77s] [W0] LNS-SAT H=405 -> [LB=276, UB=405] gap=46.74% decoded=405 [NEW UB] kind=jobs size=4 dt=0.2s
+[t=4.58s] [W1] LNS-SAT H=403 -> [LB=276, UB=403] gap=46.01% decoded=403 [NEW UB] kind=span size=105 dt=0.8s
+[t=4.70s] [W1] LNS-SAT H=401 -> [LB=276, UB=401] gap=45.29% decoded=401 [NEW UB] kind=span size=38 dt=0.1s
+[t=5.29s] [W0] LNS-SAT H=397 -> [LB=276, UB=397] gap=43.84% decoded=397 [NEW UB] kind=span size=79 dt=0.5s
+[t=6.22s] [W0] LNS-SAT H=395 -> [LB=276, UB=395] gap=43.12% decoded=395 [NEW UB] kind=all size=10 dt=0.9s
+[t=7.48s] [W1] LNS-SAT H=393 -> [LB=276, UB=393] gap=42.39% decoded=393 [NEW UB] kind=span size=79 dt=0.1s
+[t=8.07s] [W0] LNS-SAT H=391 -> [LB=276, UB=391] gap=41.67% decoded=391 [NEW UB] kind=all size=10 dt=1.8s
+[t=8.16s] [W0] LNS-SAT H=387 -> [LB=276, UB=387] gap=40.22% decoded=387 [NEW UB] kind=span size=33 dt=0.1s
+[t=9.42s] [W1] LNS-SAT H=386 -> [LB=276, UB=386] gap=39.86% decoded=386 [NEW UB] kind=all size=9 dt=1.3s
+[t=15.14s] [W1] LNS-SAT H=385 -> [LB=276, UB=385] gap=39.49% decoded=385 [NEW UB] kind=span size=114 dt=2.7s
+[t=18.31s] [W1] LNS-SAT H=384 -> [LB=276, UB=384] gap=39.13% decoded=384 [NEW UB] kind=jobs size=4 dt=0.4s
+[t=19.56s] [W1] LNS-SAT H=383 -> [LB=276, UB=383] gap=38.77% decoded=383 [NEW UB] kind=span size=137 dt=1.2s
+[t=21.22s] [W1] LNS-SAT H=382 -> [LB=276, UB=382] gap=38.41% decoded=382 [NEW UB] kind=all size=10 dt=1.7s
+[t=21.97s] [W1] LNS-SAT H=380 -> [LB=276, UB=380] gap=37.68% decoded=380 [NEW UB] kind=all size=10 dt=0.7s
+[t=24.14s] [W1] LNS-SAT H=378 -> [LB=276, UB=378] gap=36.96% decoded=378 [NEW UB] kind=jobs size=4 dt=0.5s
+[t=28.16s] [W2] LNS-SAT H=377 -> [LB=276, UB=377] gap=36.59% decoded=377 [NEW UB] kind=all size=12 dt=4.0s
+[t=28.69s] [W0] LNS-SAT H=375 -> [LB=276, UB=375] gap=35.87% decoded=375 [NEW UB] kind=jobs size=4 dt=0.5s
+[t=29.36s] [W1] LNS-SAT H=374 -> [LB=276, UB=374] gap=35.51% decoded=374 [NEW UB] kind=all size=10 dt=0.7s
+[t=29.44s] [W1] LNS-SAT H=373 -> [LB=276, UB=373] gap=35.14% decoded=373 [NEW UB] kind=span size=133 dt=0.1s
+[t=29.61s] [W1] LNS-SAT H=371 -> [LB=276, UB=371] gap=34.42% decoded=371 [NEW UB] kind=span size=72 dt=0.2s
+[t=30.59s] [W1] LNS-SAT H=367 -> [LB=276, UB=367] gap=32.97% decoded=367 [NEW UB] kind=span size=76 dt=1.0s
+[t=32.33s] [W2] LNS-SAT H=366 -> [LB=276, UB=366] gap=32.61% decoded=366 [NEW UB] kind=span size=49 dt=1.7s
+[t=34.35s] [W2] LNS-SAT H=364 -> [LB=276, UB=364] gap=31.88% decoded=364 [NEW UB] kind=span size=79 dt=1.4s
+[t=35.09s] [W1] LNS-SAT H=363 -> [LB=276, UB=363] gap=31.52% decoded=363 [NEW UB] kind=jobs size=4 dt=0.5s
+[t=45.53s] [W1] LNS-SAT H=362 -> [LB=276, UB=362] gap=31.16% decoded=362 [NEW UB] kind=jobs size=6 dt=4.9s
+[t=45.69s] [W1] LNS-SAT H=361 -> [LB=276, UB=361] gap=30.80% decoded=361 [NEW UB] kind=span size=86 dt=0.2s
+[t=47.42s] [W0] LNS-SAT H=360 -> [LB=276, UB=360] gap=30.43% decoded=360 [NEW UB] kind=span size=89 dt=0.4s
+[t=61.80s] [W1] LNS-SAT H=359 -> [LB=276, UB=359] gap=30.07% decoded=359 [NEW UB] kind=jobs size=5 dt=4.5s
+[t=62.51s] [W0] LNS-SAT H=358 -> [LB=276, UB=358] gap=29.71% decoded=358 [NEW UB] kind=all size=10 dt=0.7s
+[t=63.83s] [W0] LNS-SAT H=356 -> [LB=276, UB=356] gap=28.99% decoded=356 [NEW UB] kind=all size=10 dt=1.3s
+[t=64.06s] [W1] LNS-SAT H=355 -> [LB=276, UB=355] gap=28.62% decoded=355 [NEW UB] kind=jobs size=3 dt=0.2s
+[t=65.30s] [W2] LNS-SAT H=354 -> [LB=276, UB=354] gap=28.26% decoded=354 [NEW UB] kind=span size=68 dt=1.2s
+[t=67.32s] [W2] LNS-SAT H=353 -> [LB=276, UB=353] gap=27.90% decoded=353 [NEW UB] kind=all size=11 dt=2.0s
+[t=68.58s] [W0] LNS-SAT H=351 -> [LB=276, UB=351] gap=27.17% decoded=351 [NEW UB] kind=all size=10 dt=0.8s
+[t=68.74s] [W0] LNS-SAT H=350 -> [LB=276, UB=350] gap=26.81% decoded=350 [NEW UB] kind=jobs size=1 dt=0.2s
+[t=71.47s] [W1] LNS-SAT H=349 -> [LB=276, UB=349] gap=26.45% decoded=349 [NEW UB] kind=jobs size=5 dt=2.2s
+[t=71.88s] [W1] LNS-SAT H=348 -> [LB=276, UB=348] gap=26.09% decoded=348 [NEW UB] kind=span size=107 dt=0.4s
+[t=94.25s] [W1] LNS-SAT H=347 -> [LB=276, UB=347] gap=25.72% decoded=347 [NEW UB] kind=span size=112 dt=2.4s
+[LNS] all: 132 tried, 41 improved, 41 unsat, 1 timeout | jobs: 121 tried, 16 improved, 71 unsat, 10 timeout | span: 130 tried, 26 improved, 80 unsat, 8 timeout | TimeWindow: 0 tried, 0 improved, 0 unsat, 0 timeout | Block: 0 tried, 0 improved, 0 unsat, 0 timeout | MachineRemoval: 0 tried, 0 improved, 0 unsat, 0 timeout
+[RESULT] Cmax=347 | LB=276 | OPTIMAL=false | gap=25.7246% | elapsed=180.041s
+[OUT] Saved best schedule to /mnt/d/Multi-resource-constraints-FJSSP/experiments/sat_vs_cp/logs/mix_greedy/sat_lcbrtu_5_s1.json
+ACCEPTED

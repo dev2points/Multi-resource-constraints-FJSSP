@@ -1,0 +1,12 @@
+[INST] /mnt/d/Multi-resource-constraints-FJSSP/Experiment/lcbrtu_5.fjs: 14 jobs, 143 ops, 10 machines, 5 tools, 3 utils, 2 wip, 8 resources
+Kissat version  : 4.0.5
+Initial bounds  : [276, 337]
+Threads         : 3
+Split mode      : hybrid
+Gap threshold   : 10%
+Time limit      : 180s
+SAT-LNS         : 3 threads, 10s/subproblem
+[LNS] all: 12 tried, 0 improved, 10 unsat, 2 timeout | jobs: 88 tried, 0 improved, 69 unsat, 16 timeout | span: 89 tried, 0 improved, 74 unsat, 15 timeout | TimeWindow: 0 tried, 0 improved, 0 unsat, 0 timeout | Block: 0 tried, 0 improved, 0 unsat, 0 timeout | MachineRemoval: 0 tried, 0 improved, 0 unsat, 0 timeout
+[RESULT] Cmax=337 | LB=276 | OPTIMAL=false | gap=22.1014% | elapsed=180.038s
+[OUT] Saved best schedule to /mnt/d/Multi-resource-constraints-FJSSP/experiments/sat_vs_cp/logs/mix_stuck/sat_lcbrtu_5_s1.json
+ACCEPTED

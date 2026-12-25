@@ -52,6 +52,22 @@ Không có bài nào hai bộ giải cho đáp án mâu thuẫn.
   (SAT tốt hơn ở 7/12 cặp cùng seed).
 - Với CP, vùng ALNS tốt hơn cửa sổ hẹp.
 
+## Thêm ba toán tử khoá cứng vào SAT-LNS
+
+`mix` = SAT-LNS hiện tại (`sat`) thêm TimeWindow, Block, MachineRemoval làm ba kiểu vùng mới, dùng chung
+luật tự chỉnh độ rộng và giới hạn 10 giây. `all` vẫn chiếm một nửa số lần thử tới khi kẹt; phần còn lại
+chia đều cho năm kiểu kia. Hai biến thể chạy song song, 180 giây, 3 luồng mỗi bên. Cả 40 lịch cuối hợp lệ.
+
+| Xuất phát | Cặp | `sat` | `mix` | Chênh lệch | `mix` tốt hơn / hoà / kém |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| Greedy, seed 1–3 | 12 | 356,5 | 357,6 | +1,1 (độ lệch chuẩn 7,5) | 5 / 0 / 7 |
+| Lịch cuối của lượt 1800 giây, seed 1–2 | 8 | 351,0 | 351,8 | +0,8 | 0 / 6 / 2 |
+
+- Từ greedy: không thấy khác biệt. 12 cặp chỉ loại trừ được tác dụng lớn (cỡ trên 5 đơn vị), không loại trừ được tác dụng nhỏ.
+- Từ lịch đã kẹt: ba toán tử thử 1302 lần, **không cải thiện lần nào**. Hai lượt `sat` ở `lcbrtu_8` xuống được 360
+  nhờ `jobs`, `span` và `all`; hai lượt `mix` đứng ở 363.
+- Kết luận: không đưa ba toán tử vào `multi_process/`.
+
 ## Giới hạn
 
 - 3 seed, 180 giây, bốn instance.
@@ -69,5 +85,6 @@ có `docplex`; mã chính trong `multi_process/` không bị sửa (`make_main.p
 bash build.sh ~/satcp
 bash run_all.sh  ~/satcp 180 1 2 3   # cửa sổ hẹp
 bash run_alns.sh ~/satcp 180 1 2 3   # ALNS
-python3 analyze.py; python3 analyze_alns.py
+bash run_mix.sh  ~/satcp 180 1 2 3   # SAT-LNS thêm ba toán tử
+python3 analyze.py; python3 analyze_alns.py; python3 analyze_mix.py
 ```

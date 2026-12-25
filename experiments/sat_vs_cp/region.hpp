@@ -116,6 +116,13 @@ class AlnsState {
     }
     return t;
   }
+  // Vùng của một trong ba toán tử khoá cứng (op 0..2) với độ phá huỷ cho trước.
+  Region hard_fix(int op, const Solution& s, double destroy, std::mt19937& rng) {
+    rho = destroy;
+    Region r;
+    if (op == 0) time_window(r, s, rng); else if (op == 1) block(r, s, rng); else machine_removal(r, s, rng);
+    return r;
+  }
   // result: 1 = giải trọn vùng ("Optimal"), 0 = hết giờ.
   void finish(const Task& t, bool improved, bool optimal, bool first_ok) {
     std::lock_guard<std::mutex> lk(mu_);

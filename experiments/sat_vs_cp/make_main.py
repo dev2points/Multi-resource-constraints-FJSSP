@@ -197,6 +197,47 @@ sub('''  auto snap = mgr.snapshot();
   }
   auto snap = mgr.snapshot();
   std::cout << "[RESULT]''')
+# EXP_MIX=1: SAT-LNS chọn thêm ba toán tử khoá cứng của paper (TimeWindow, Block,
+# MachineRemoval), dùng chung luật tự chỉnh step/scale với các kiểu vùng có sẵn.
+sub("  auto run_lns = [&](int wid, rcfjssp::LnsSearch& search, int seed) {", "  auto run_lns_plain = [&](int wid, rcfjssp::LnsSearch& search, int seed) {")
+a = s.index("  auto run_lns_plain = [&]("); b = s.index("  // ALNS của paper (EXP_ALNS=1")
+plain = s[a:b]
+end = plain.rindex("  };\n") + 5
+plain, rest = plain[:end], plain[end:]
+mixed = plain.replace("run_lns_plain", "run_lns")
+def msub(x, y):
+    global mixed
+    assert mixed.count(x) == 1, x
+    mixed = mixed.replace(x, y)
+msub("    auto sub = rcfjssp::restrict_windows(inst, *win, search.current().sched, task.nb, cfg.rules);\n",
+     "    const int op = int(task.kind) - int(Kind::kTimeWindow);\n    std::optional<rcfjssp::TimeWindow> sub;\n"
+     "    if (op < 0) sub = rcfjssp::restrict_windows(inst, *win, search.current().sched, task.nb, cfg.rules);\n")
+msub("    Outcome res;\n    if (sub.has_value()) {", """    Outcome res;
+    if (op >= 0) {
+      // `sub` để trống: UNSAT trong vùng này không bao giờ được báo thành cận dưới.
+      const auto& cur = search.current().sched;
+      const auto reg = mix_ops[wid]->hard_fix(op, search.current(), std::clamp(task.size / 100.0, 0.05, 0.95), mix_rng[wid]);
+      const auto small = reg.restrict(inst);
+      double used = 0;
+      if (alns_check) {
+        const auto r = small ? solve_region(wid, reg, *small, search.current().cmax, seed, 60.0, cur, used) : Outcome{};
+        if (!reg.contains(cur) || r.status == 20) { std::cerr << "CHECK FAILED " << op << "\\n"; std::exit(6); }
+        ++mix_checked;
+      }
+      if (small) res = solve_region(wid, reg, *small, H, seed, task.time_factor * cfg.lns_time, cur, used);
+      else res.status = 20;
+    } else if (sub.has_value()) {""")
+s = s[:a] + s[b:]
+sub("  std::vector<std::thread> workers;\n", """  std::vector<std::unique_ptr<rcfjssp::AlnsState>> mix_ops;
+  std::vector<std::mt19937> mix_rng;
+  std::atomic<int> mix_checked{0};
+  for (int w = 0; w < cfg.threads; ++w) {
+    mix_ops.emplace_back(new rcfjssp::AlnsState(inst));
+    mix_rng.emplace_back(cfg.seed * 7919u + w);
+  }
+""" + mixed + "\n  std::vector<std::thread> workers;\n")
+sub("  if (cfg.lns_threads > 0) {\n    std::cout << \"[LNS]\";", "  if (alns_check) std::cout << \"[CHECK] \" << mix_checked << \" regions ok\\n\";\n  if (cfg.lns_threads > 0) {\n    std::cout << \"[LNS]\";")
+
 out = Path(sys.argv[1]); here = Path(__file__).resolve().parent; mp = here.parents[1] / "multi_process"
 for h in ("bound_manager", "instance", "kissat_solver", "lns", "sat_encoder"):
     t = (mp / f"{h}.hpp").read_text(encoding="utf-8")
@@ -222,6 +263,19 @@ for h in ("bound_manager", "instance", "kissat_solver", "lns", "sat_encoder"):
   }
 
 ''' + a)
+    if h == "lns":
+        for x, y in (
+            ("enum Kind { kAll, kJobs, kSpan, kNumKinds };", "enum Kind { kAll, kJobs, kSpan, kTimeWindow, kBlock, kMachine, kNumKinds };"),
+            ('{"all", "jobs", "span"}', '{"all", "jobs", "span", "TimeWindow", "Block", "MachineRemoval"}'),
+            ("      case kSpan: free_span(task); break;\n", "      case kSpan: free_span(task); break;\n"
+             "      case kTimeWindow: case kBlock: case kMachine:   // phần trăm bị phá, vùng do run_lns dựng\n"
+             "        task.size = static_cast<int>(std::lround(20 * scale_[task.kind])); break;\n"),
+            ("    return rng_() % 2 ? kJobs : kSpan;", "    if (mix_) return static_cast<Kind>(kJobs + rng_() % 5);\n    return rng_() % 2 ? kJobs : kSpan;"),
+            ("  std::mt19937 rng_;\n", "  std::mt19937 rng_;\n  const bool mix_ = std::getenv(\"EXP_MIX\") != nullptr;\n"),
+            ("#include <cmath>\n", "#include <cmath>\n#include <cstdlib>\n"),
+        ):
+            assert t.count(x) == 1, x
+            t = t.replace(x, y)
     (out.parent / f"{h}.hpp").write_text(t, encoding="utf-8", newline="\n")
 (out.parent / "region.hpp").write_text((here / "region.hpp").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 (out.parent / "replay.cpp").write_text((here / "replay.cpp").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
