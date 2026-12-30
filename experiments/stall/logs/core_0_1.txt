@@ -1,0 +1,5 @@
+round 0 UNSAT 0.18s bounds 127/216 ops 99/136 left 41 total 0.18s
+round 1 UNSAT 1.44s bounds 136/208 ops 104/136 left 47 total 1.63s
+round 2 UNSAT 1.45s bounds 122/187 ops 90/136 left 56 total 3.08s
+round 3 UNSAT 5.32s bounds 122/180 ops 92/136 left 59 total 8.40s
+round 4 UNSAT 50.99s bounds 73/118 ops 68/136 left 47 total 59.40s
