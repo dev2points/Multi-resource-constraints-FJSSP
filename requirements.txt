@@ -1,0 +1,16 @@
+# Python dependencies for RCFJSSP solvers and benchmark scripts
+# Install: pip install -r requirements.txt
+
+# SAT solver (main.py)
+python-sat>=1.8.dev18
+
+# Google OR-Tools CP-SAT solver (cp/cp-sat.py)
+ortools>=9.10
+
+# IBM ILOG CP Optimizer Python API (cp/cp.py, alns_cp/alns_cp.py)
+# Lưu ý: cần cài đặt thêm binary IBM ILOG CP Optimizer (`cpoptimizer`) trên hệ thống
+# và truyền --execfile nếu binary chưa nằm trong PATH.
+docplex>=2.27
+
+# Ghi chú về C++ solver (`multi_process/rcfjssp_mt`):
+# Không cài qua pip; cần build từ mã nguồn C++17 (g++ / make, pthread, Kissat + PBLib).
